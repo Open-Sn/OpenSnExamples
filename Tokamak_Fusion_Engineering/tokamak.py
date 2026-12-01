@@ -25,10 +25,11 @@ Outputs:
     are printed by rank 0. The scalar flux in every group is written to tokamak_flux.pvtu.
 """
 
-if "opensn_console" not in globals():
-    from mpi4py import MPI
+from mpi4py import MPI
 
-    rank = MPI.COMM_WORLD.rank
+rank = MPI.COMM_WORLD.rank
+
+if "opensn_console" not in globals():
     from pyopensn.aquad import GLCProductQuadrature3DXYZ
     from pyopensn.fieldfunc import FieldFunctionGridBased
     from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator

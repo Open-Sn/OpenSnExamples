@@ -8,8 +8,9 @@ import math
 import os
 from pathlib import Path
 
+from mpi4py import MPI
+
 if "opensn_console" not in globals():
-    from mpi4py import MPI
     from pyopensn.aquad import LebedevQuadrature3DXYZ
     from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
     from pyopensn.logvol import RPPLogicalVolume
@@ -84,7 +85,7 @@ def precice_averaging_group(block_id, x, _y, _z):
 
 
 def main():
-    run_rank = globals()["rank"] if "opensn_console" in globals() else MPI.COMM_WORLD.rank
+    run_rank = MPI.COMM_WORLD.rank
     case_dir = Path(__file__).resolve().parent
     mesh = FromFileMeshGenerator(
         filename=str(case_dir / "waterblock.msh"), replicated_mesh=False

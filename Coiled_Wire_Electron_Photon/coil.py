@@ -20,8 +20,9 @@ import math
 import os
 from pathlib import Path
 
+from mpi4py import MPI
+
 if "opensn_console" not in globals():
-    from mpi4py import MPI
     from pyopensn.aquad import LebedevQuadrature3DXYZ
     from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
     from pyopensn.logvol import RPPLogicalVolume
@@ -110,7 +111,7 @@ def integrate_by_region(field_function):
 
 
 def main():
-    rank = globals()["rank"] if "opensn_console" in globals() else MPI.COMM_WORLD.rank
+    rank = MPI.COMM_WORLD.rank
     here = Path(os.path.abspath(__file__)).parent if "__file__" in globals() else Path.cwd()
     groups = json.loads((here / "xs" / "groups.json").read_text())
     num_photon_groups = len(groups["photon"])
