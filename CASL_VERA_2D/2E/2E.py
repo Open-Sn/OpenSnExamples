@@ -185,15 +185,8 @@ phys = DiscreteOrdinatesProblem(
 
 cmfd = CMFDAcceleration(
     problem=phys,
-    current_closure="partial",
-    relaxation=0.75,
-    coarse_mesh="local_aggregation",
-    coarse_solver_policy="direct",
-    aggregation_size=32,
-    group_aggregation_size=(num_groups + 31) // 32,
-    update_wgs_max_its=1,
-    update_wgs_abs_tol=1.0e-12,
-    balance_residual_tolerance=1.0e-6,
+    coarse_mesh={"type": "local_aggregation", "size": 32},
+    coarse_groups=31,
 )
 
 k_solver = PowerIterationKEigenSolver(problem=phys, acceleration=cmfd,
