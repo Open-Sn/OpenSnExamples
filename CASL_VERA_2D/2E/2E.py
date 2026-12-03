@@ -6,14 +6,16 @@ import numpy as np
 import csv
 from collections import Counter
 
+from mpi4py import MPI
+
 path = os.getcwd()
 
 sys.path.append("../../..")
 
+size = MPI.COMM_WORLD.size
+rank = MPI.COMM_WORLD.rank
+
 if "opensn_console" not in globals():
-    from mpi4py import MPI
-    size = MPI.COMM_WORLD.size
-    rank = MPI.COMM_WORLD.rank
     from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
     from pyopensn.xs import MultiGroupXS
     from pyopensn.aquad import GLCProductQuadrature2DXY
@@ -30,12 +32,6 @@ if "opensn_console" not in globals():
 # imported unconditionally here rather than only under "opensn_console" not in globals().
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from casl_pin_power import compute_pin_powers  # noqa: E402 -- needs sys.path set up first
-
-# MPIAllReduce is the console's own bound MPI wrapper (see py_app.cc/console.cc) -- mpi4py
-# itself must not be imported under console mode, since the console already owns MPI
-# initialization and exposes rank/size/MPIAllReduce directly. None signals
-# casl_pin_power._gather_points to fall back to a real mpi4py allgather instead, only taken
-# in the non-console branch above where mpi4py is the sole MPI mechanism available.
 
 
 def find_repo_root(start):

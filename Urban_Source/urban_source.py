@@ -45,10 +45,11 @@ import os
 
 import numpy as np
 
-if "opensn_console" not in globals():
-    from mpi4py import MPI
+from mpi4py import MPI
 
-    size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
+size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
+
+if "opensn_console" not in globals():
     from pyopensn.aquad import GLCProductQuadrature3DXYZ, SLDFEsqQuadrature3DXYZ
     from pyopensn.fieldfunc import FieldFunctionGridBased
     from pyopensn.logvol import RPPLogicalVolume

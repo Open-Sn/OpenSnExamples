@@ -5,17 +5,18 @@ import math
 import numpy as np
 import csv
 from collections import Counter
-from typing import Any, cast
+
+from mpi4py import MPI
 
 path = os.getcwd()
 
 sys.path.append("../../..")
 
+size = MPI.COMM_WORLD.size
+rank = MPI.COMM_WORLD.rank
+barrier = MPI.COMM_WORLD.Barrier
+
 if "opensn_console" not in globals():
-    from mpi4py import MPI
-    size = MPI.COMM_WORLD.size
-    rank = MPI.COMM_WORLD.rank
-    barrier = MPI.COMM_WORLD.Barrier
     from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
     from pyopensn.xs import MultiGroupXS
     from pyopensn.aquad import GLCProductQuadrature2DXY
@@ -26,8 +27,6 @@ if "opensn_console" not in globals():
     )
     from pyopensn.logvol import RCCLogicalVolume
     from pyopensn.post import VolumePostprocessor
-else:
-    barrier = cast(Any, globals()["MPIBarrier"])
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from casl_pin_power import compute_pin_powers  # noqa: E402 -- needs sys.path set up first

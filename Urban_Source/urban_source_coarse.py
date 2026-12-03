@@ -23,10 +23,9 @@ import json
 import os
 import shutil
 
-if "opensn_console" not in globals():
-    from mpi4py import MPI
+from mpi4py import MPI
 
-    size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
+size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
 
 mesh_file = "urban_source_coarse.msh"
 prefix = "urban_source_coarse"

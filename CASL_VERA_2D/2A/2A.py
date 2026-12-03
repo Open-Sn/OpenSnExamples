@@ -6,12 +6,14 @@ import numpy as np
 import csv
 from collections import Counter
 
+from mpi4py import MPI
+
 sys.path.append("../../..")
 
+size = MPI.COMM_WORLD.size
+rank = MPI.COMM_WORLD.rank
+
 if "opensn_console" not in globals():
-    from mpi4py import MPI
-    size = MPI.COMM_WORLD.size
-    rank = MPI.COMM_WORLD.rank
     from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
     from pyopensn.xs import MultiGroupXS
     from pyopensn.aquad import GLCProductQuadrature2DXY

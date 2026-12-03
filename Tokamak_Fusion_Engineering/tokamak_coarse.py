@@ -23,10 +23,9 @@ import gzip
 import os
 import shutil
 
-if "opensn_console" not in globals():
-    from mpi4py import MPI
+from mpi4py import MPI
 
-    rank = MPI.COMM_WORLD.rank
+rank = MPI.COMM_WORLD.rank
 
 mesh_file = "tokamak_coarse.msh"
 n_polar = 4
