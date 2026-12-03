@@ -15,17 +15,16 @@ sys.path.append("../../..")
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
-if "opensn_console" not in globals():
-    from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
-    from pyopensn.xs import MultiGroupXS
-    from pyopensn.aquad import GLCProductQuadrature2DXY
-    from pyopensn.solver import (
-        DiscreteOrdinatesProblem,
-        PowerIterationKEigenSolver,
-        CMFDAcceleration,
-    )
-    from pyopensn.logvol import RCCLogicalVolume
-    from pyopensn.post import VolumePostprocessor
+from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
+from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import GLCProductQuadrature2DXY
+from pyopensn.solver import (
+    DiscreteOrdinatesProblem,
+    PowerIterationKEigenSolver,
+    CMFDAcceleration,
+)
+from pyopensn.logvol import RCCLogicalVolume
+from pyopensn.post import VolumePostprocessor
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from casl_pin_power import compute_pin_powers  # noqa: E402 -- needs sys.path set up first

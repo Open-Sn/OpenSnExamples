@@ -22,15 +22,14 @@ from pathlib import Path
 
 from mpi4py import MPI
 
-if "opensn_console" not in globals():
-    from pyopensn.aquad import LebedevQuadrature3DXYZ
-    from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
-    from pyopensn.logvol import RPPLogicalVolume
-    from pyopensn.math import AngularFluxFunction
-    from pyopensn.mesh import FromFileMeshGenerator
-    from pyopensn.post import VolumePostprocessor
-    from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
-    from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import LebedevQuadrature3DXYZ
+from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
+from pyopensn.logvol import RPPLogicalVolume
+from pyopensn.math import AngularFluxFunction
+from pyopensn.mesh import FromFileMeshGenerator
+from pyopensn.post import VolumePostprocessor
+from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
+from pyopensn.xs import MultiGroupXS
 
 # The coarse mesh "f4" is the default and the regression test. The production
 # mesh "f2" gives the results and figures of the README. Select it with
@@ -246,9 +245,8 @@ def main():
 
 
 if __name__ == "__main__":
-    if "opensn_console" not in globals():
-        import argparse
-        parser = argparse.ArgumentParser(description="Coupled photon-electron coil example.")
-        parser.add_argument("--mesh", default=MESH, choices=("f4", "f2"))
-        MESH = parser.parse_args().mesh
+    import argparse
+    parser = argparse.ArgumentParser(description="Coupled photon-electron coil example.")
+    parser.add_argument("--mesh", default=MESH, choices=("f4", "f2"))
+    MESH = parser.parse_args().mesh
     main()

@@ -12,14 +12,13 @@ from mpi4py import MPI
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
-if "opensn_console" not in globals():
-    # Append parent directory to locate the pyopensn modules
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../")))
-    from pyopensn.mesh import FromFileMeshGenerator, PETScGraphPartitioner
-    from pyopensn.xs import MultiGroupXS
-    from pyopensn.aquad import GLCProductQuadrature3DXYZ
-    from pyopensn.solver import DiscreteOrdinatesProblem, NonLinearKEigenSolver
-    from pyopensn.fieldfunc import FieldFunctionGridBased
+# Append parent directory to locate the pyopensn modules
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../")))
+from pyopensn.mesh import FromFileMeshGenerator, PETScGraphPartitioner
+from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import GLCProductQuadrature3DXYZ
+from pyopensn.solver import DiscreteOrdinatesProblem, NonLinearKEigenSolver
+from pyopensn.fieldfunc import FieldFunctionGridBased
 
 if __name__ == "__main__":
 
