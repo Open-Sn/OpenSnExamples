@@ -15,21 +15,18 @@ sys.path.append("../../..")
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
-if "opensn_console" not in globals():
-    from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
-    from pyopensn.xs import MultiGroupXS
-    from pyopensn.aquad import GLCProductQuadrature2DXY
-    from pyopensn.solver import (
-        DiscreteOrdinatesProblem,
-        PowerIterationKEigenSolver,
-        CMFDAcceleration,
-    )
-    from pyopensn.logvol import RCCLogicalVolume
-    from pyopensn.post import VolumePostprocessor
+from pyopensn.mesh import FromFileMeshGenerator, KBAGraphPartitioner
+from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import GLCProductQuadrature2DXY
+from pyopensn.solver import (
+    DiscreteOrdinatesProblem,
+    PowerIterationKEigenSolver,
+    CMFDAcceleration,
+)
+from pyopensn.logvol import RCCLogicalVolume
+from pyopensn.post import VolumePostprocessor
 
-# casl_pin_power is a plain local module, not a pyopensn/mpi4py binding -- unlike the imports in
-# the guarded block above, it is never pre-bound as a global by console mode, so it must be
-# imported unconditionally here rather than only under "opensn_console" not in globals().
+# casl_pin_power is a local module in the parent directory, which is not on sys.path.
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from casl_pin_power import compute_pin_powers  # noqa: E402 -- needs sys.path set up first
 

@@ -44,20 +44,19 @@ from mpi4py import MPI
 
 size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
 
-if "opensn_console" not in globals():
-    from pyopensn.aquad import GLCProductQuadrature3DXYZ
-    from pyopensn.fieldfunc import FieldFunctionGridBased
-    from pyopensn.logvol import RPPLogicalVolume
-    from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
-    from pyopensn.post import VolumePostprocessor
-    from pyopensn.solver import (
-        DiscreteOrdinatesProblem,
-        SteadyStateSourceSolver,
-        UncollidedProblem,
-        UncollidedSolver,
-    )
-    from pyopensn.source import PointSource
-    from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import GLCProductQuadrature3DXYZ
+from pyopensn.fieldfunc import FieldFunctionGridBased
+from pyopensn.logvol import RPPLogicalVolume
+from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
+from pyopensn.post import VolumePostprocessor
+from pyopensn.solver import (
+    DiscreteOrdinatesProblem,
+    SteadyStateSourceSolver,
+    UncollidedProblem,
+    UncollidedSolver,
+)
+from pyopensn.source import PointSource
+from pyopensn.xs import MultiGroupXS
 
 # The weekly regression test, hohlraum_coarse.py, sets these values to run this input on a
 # coarse mesh with fewer directions. The defaults give the results of the README.

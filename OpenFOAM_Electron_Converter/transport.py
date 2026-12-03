@@ -10,16 +10,15 @@ from pathlib import Path
 
 from mpi4py import MPI
 
-if "opensn_console" not in globals():
-    from pyopensn.aquad import LebedevQuadrature3DXYZ
-    from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
-    from pyopensn.logvol import RPPLogicalVolume
-    from pyopensn.math import AngularFluxFunction
-    from pyopensn.mesh import FromFileMeshGenerator
-    from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
-    from pyopensn.xs import MultiGroupXS
-    if os.environ.get("OPENSN_PRECICE_CONFIG"):
-        from pyopensn.coupling import PreciceAdapter
+from pyopensn.aquad import LebedevQuadrature3DXYZ
+from pyopensn.fieldfunc import FieldFunctionGridBased, FieldFunctionInterpolationVolume
+from pyopensn.logvol import RPPLogicalVolume
+from pyopensn.math import AngularFluxFunction
+from pyopensn.mesh import FromFileMeshGenerator
+from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
+from pyopensn.xs import MultiGroupXS
+if os.environ.get("OPENSN_PRECICE_CONFIG"):
+    from pyopensn.coupling import PreciceAdapter
 
 
 ELECTRON_GROUPS = 20

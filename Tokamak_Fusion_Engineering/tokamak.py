@@ -29,14 +29,13 @@ from mpi4py import MPI
 
 rank = MPI.COMM_WORLD.rank
 
-if "opensn_console" not in globals():
-    from pyopensn.aquad import GLCProductQuadrature3DXYZ
-    from pyopensn.fieldfunc import FieldFunctionGridBased
-    from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
-    from pyopensn.post import VolumePostprocessor
-    from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
-    from pyopensn.source import VolumetricSource
-    from pyopensn.xs import MultiGroupXS
+from pyopensn.aquad import GLCProductQuadrature3DXYZ
+from pyopensn.fieldfunc import FieldFunctionGridBased
+from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
+from pyopensn.post import VolumePostprocessor
+from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
+from pyopensn.source import VolumetricSource
+from pyopensn.xs import MultiGroupXS
 
 # Set this to True to use the fused GPU sweep on a GPU build.
 use_gpus = False
