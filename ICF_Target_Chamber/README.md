@@ -261,7 +261,8 @@ of the production rate, the collided stage to 1e-8.
 </picture>
 
 *Figure 2. Total flux per source neutron in the half-plane of azimuth 45°, which contains the
-axes of three ports: OpenSn (4 groups, fine mesh), OpenMC, and their ratio.*
+axes of three ports: OpenSn (64 groups P3, fine mesh, 512 directions, run on a cluster with
+[large_machine/](large_machine/README.md)), OpenMC, and their ratio.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profiles-dark.png">
@@ -270,7 +271,8 @@ axes of three ports: OpenSn (4 groups, fine mesh), OpenMC, and their ratio.*
 
 *Figure 3. Total flux along the axis of a 23.5° port, along a radius through the shield away from
 every port, and across the beam of the 23.5° port on the sphere of radius 650 cm; OpenMC (the
-average of the 8 equivalent directions), OpenSn, and the exact uncollided flux.*
+average of the 8 equivalent directions), OpenSn (64 groups P3, fine mesh, 512 directions), and the
+exact uncollided flux.*
 
 ## Comparison with continuous-energy Monte Carlo
 
@@ -337,7 +339,8 @@ with the 4.8 points that the fine mesh adds to the air with 4 groups.
   <img alt="Differences with OpenMC of the total flux in each block and of the leakage" src="assets/regions-light.png">
 </picture>
 
-*Figure 4. Total flux in each block and leakage, OpenSn against OpenMC.*
+*Figure 4. Total flux in each block and leakage, OpenSn (64 groups P3, fine mesh, 512 directions)
+against OpenMC.*
 
 ### Line-outs
 
@@ -370,7 +373,8 @@ the beam edges; 0.16% without them).
   <img alt="Flux spectra in the wall, the shield and the air" src="assets/spectra-light.png">
 </picture>
 
-*Figure 5. Flux per unit lethargy in the wall, the shield and the air.*
+*Figure 5. Flux per unit lethargy in the wall, the shield and the air, OpenMC and OpenSn (64 groups
+P3, fine mesh, 512 directions).*
 
 Over the groups that hold at least 1% of the flux of a block and whose OpenMC standard error is
 below 5%, the RMS difference of the group fluxes with OpenMC is 0.9% in the shield, 2.6% in the
