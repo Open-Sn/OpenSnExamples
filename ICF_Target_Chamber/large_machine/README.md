@@ -1,9 +1,11 @@
 # Running the target chamber at higher resolution
 
-The results of this example were computed on one 32-core node with 250 GB of memory. There,
+Most results of this example were computed on one 32-core node with 250 GB of memory. There,
 the 64-group P3 library fits only on a coarse mesh, and the fine mesh that resolves the port
 beams is run with the 4-group library. This directory holds what is needed to run the 64-group
 P3 library on a fine mesh with a larger quadrature, and a longer OpenMC reference, on a cluster.
+The 64-group results of the parent README on the fine mesh with 512 directions were computed
+with it (sizes and times below).
 
 Everything else (the libraries, the semi-analytic uncollided flux, the comparison and figure
 scripts) is in the parent directory and does not need to be regenerated.
@@ -82,7 +84,19 @@ Gmsh slow (54 minutes for `--port-size 3`).
 
 Example: the 64-group P3 library on the `--size 10 --port-size 3` mesh (1.3 M tetrahedra) with
 144 directions needs about 1.2 to 1.3 TB in stage 2, for example 8 nodes of 256 GB with 32 ranks
-each, or 16 nodes for room; 256 directions need more, by a pilot.
+each, or 16 nodes for room.
+
+Measured with 512 directions (16 x 32) on the same mesh, the run of the parent README, on 10
+nodes with 96 ranks each (960 ranks):
+
+| Stage | Wall time | Peak memory, all ranks | Largest node | Largest rank |
+|---|---|---|---|---|
+| 1, uncollided | 3.5 min (115 s in the stage) | 507 GB | 58 GB | 13.0 GB (rank 0, which writes the 43 GB file) |
+| 2, collided | 1 h 47 min (6,182 s in the stage) | 3,853 GB | 359 GB | 4.4 GB |
+
+That is about 3.0 MB per tetrahedron at 512 directions, against 0.9 to 1.0 MB at 144. Stage 2
+spends 13 minutes reading the stage-1 file and building the first-collision source; GMRES then
+takes 89 iterations in groups 0-49 (about 35 s each) and 65 in groups 50-63.
 
 ## What to check
 
