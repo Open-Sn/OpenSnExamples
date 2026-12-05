@@ -133,6 +133,8 @@ What to expect:
   - Eight nodes of 256 GB are the minimum; the script asks for 16.
   - The wall time was not measured at this size. It should be well under the 12 h limit; this
     is an estimate.
+  - Measured at 512 directions (16 x 32): 3.85 TB and 1 h 47 min on 10 nodes with 960 ranks
+    (see [README.md](README.md)).
 
 ### The optional OpenMC reference (step 3): read this first
 

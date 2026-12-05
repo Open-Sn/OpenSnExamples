@@ -26,27 +26,31 @@ with a continuous-energy OpenMC calculation of the whole chamber.
 The main findings are:
 
 - The uncollided flux of OpenSn agrees with semi-analytic integrals to 0.01% in the cavity, the
-  wall and the shield and to 0.14% in the air, on the fine mesh that refines the edges of the
-  port beams. The uncollided flux of OpenMC agrees with them to its standard error.
-- With the 64-group P3 library on a coarse mesh (125,189 tetrahedra), the total flux and the
-  absorption, (n,2n), (n,γ) and (n,α) rates agree with OpenMC to 1.3% in the cavity, the wall and
-  the shield. In the air the flux and the leakage are 4.4% low, most likely from the coarse
-  mesh (the same mesh costs the 4-group library 4.8 points there).
+  wall and the shield and to 0.14 to 0.17% in the air, on the fine mesh that refines the edges of
+  the port beams. The uncollided flux of OpenMC agrees with them to its standard error.
+- With the 64-group P3 library on the fine mesh (1,299,969 tetrahedra) and 512 directions, run
+  on a cluster, the total flux agrees with OpenMC to 1.1% in the cavity, 0.01% in the wall, 0.2%
+  in the shield and 0.2% in the air, and the leakage to 0.5%. The absorption, (n,2n), (n,γ) and
+  (n,α) rates agree to 1.6% in every block.
+- With the same library on a coarse mesh (125,189 tetrahedra) and 144 directions, on one node,
+  the total flux and the reaction rates agree with OpenMC to 1.3% in the cavity, the wall and the
+  shield, but the flux in the air and the leakage are 4.4% low: the air needs the fine mesh.
 - With the 4-group transport-corrected P0 library on the fine mesh (1,299,969 tetrahedra), the
   results no longer change with the mesh or the quadrature, but differ from OpenMC by +9% in the
   cavity and the wall, +1% in the shield and -19% in the air: four groups and P0 scattering are
   the limit of that configuration. Without the transport correction the differences are two to
   four times larger.
-- Along the axis of a port and through the shield, the 64-group flux agrees with OpenMC to 2 to
-  4% RMS; across the beam of a port, the coarse mesh smears the edges of the beam, which the
-  fine mesh resolves.
+- With 64 groups on the fine mesh, the flux agrees with OpenMC to 2.0% RMS along the axis of a
+  port, 2.8% through the shield and 4.9% across the beam of a port. On the coarse mesh the first
+  two are 2 to 4%, but the coarse cells smear the edges of the beam (41% RMS across it).
 - Discrete ordinates alone, with the same mesh and quadrature but without the uncollided flux,
   misses the beams of the ports: along a port axis the flux beyond the shield drops to a few
   percent of its value and turns negative, and across the beam it is wrong by a factor of 2 to 3
   with negative values.
 - On one 32-core node, the 4-group fine-mesh calculation takes 19 minutes and 112 GB, the
-  64-group coarse-mesh calculation 23 minutes and 122 GB. The uncollided flux, ray traced from
-  every cell through the material interfaces of the mesh, is 0.5 to 3% of the cost.
+  64-group coarse-mesh calculation 23 minutes and 122 GB. The 64-group fine-mesh calculation with
+  512 directions takes 1 h 45 min and 3.9 TB on 960 ranks (10 nodes). The uncollided flux, ray
+  traced from every cell through the material interfaces of the mesh, is 0.5 to 3% of the cost.
 
 ## Contents
 
@@ -204,18 +208,19 @@ source on reflecting planes (see the appendix).
 | Setting | Value |
 | --- | --- |
 | Spatial discretization | piecewise-linear discontinuous (PWLD) on tetrahedra |
-| Angular quadrature | Gauss-Legendre-Chebyshev product, 6 polar x 24 azimuthal angles, 144 directions |
+| Angular quadrature | Gauss-Legendre-Chebyshev product, 6 polar x 24 azimuthal angles, 144 directions; 16 x 32, 512 directions, in the cluster run |
 | 4 groups | one groupset, GMRES (restart 30), tolerance 1e-8 |
 | 64 groups | groupsets of groups 0-49 and 50-63 (the groups that receive upscattering), GMRES (restart 5), tolerance 1e-8, two passes over the groupsets |
 | Uncollided flux | P0 moments with 4 groups, P3 moments with 64 groups; all 52 ports ray traced through the material hull |
-| Ranks | 32 MPI ranks, one thread each |
+| Ranks | 32 MPI ranks, one thread each; 960 ranks on 10 nodes in the cluster run |
 
 Source iteration is not used: with scattering ratios up to 0.99 and no diffusion synthetic
 acceleration, which the void cavity rules out, it converges by about 7% per iteration on this
 problem, and its pointwise convergence check is dominated by near-zero flux values that change
 sign from one iteration to the next. GMRES converges in 30 to 50 iterations with 4 groups. With
 64 groups it takes 80 iterations in groups 0-49 and 50 in groups 50-63; the second pass over the
-groupsets takes one iteration in each and confirms the solution (change 2e-13).
+groupsets takes one iteration in each and confirms the solution (change 2e-13). On the fine mesh
+with 512 directions it takes 89 and 65 iterations, and the second pass none.
 
 ### Meshes
 
@@ -230,30 +235,35 @@ three coordinate planes are put exactly on them.
 
 | Mesh | Options | Tetrahedra | Use |
 | --- | --- | --- | --- |
-| fine | `--size 10 --port-size 3` | 1,299,969 | 4 groups |
+| fine | `--size 10 --port-size 3` | 1,299,969 | 4 groups; 64 groups on a cluster |
 | coarse | `--size 15` | 125,189 | 4 groups and 64 groups |
 | sensitivity | `--size 10 --port-size 5` | 619,294 | 4 groups, mesh and quadrature sensitivity |
 | sensitivity | `--size 20` | 61,368 | 64 groups, mesh sensitivity; the pilots |
 
-With 64 groups and P3 moments the collided problem needs about 1 MB per tetrahedron, so on the
-250 GB machine of this example it runs on the coarse mesh. [large_machine/](large_machine/README.md)
-holds what is needed to run it on the fine mesh on a cluster.
+With 64 groups and P3 moments the collided problem needs about 1 MB per tetrahedron at 144
+directions and 3 MB at 512, so on the 250 GB machine of this example it runs on the coarse mesh.
+[large_machine/](large_machine/README.md) holds what is needed to run it on the fine mesh on a
+cluster; the 512-direction results below were computed with it.
 
 ## Results
 
-Three main configurations were run on one 32-core node with 250 GB of memory (the other
-runs, sensitivities and comparisons, are listed under [Computational cost](#computational-cost)):
+Three main configurations were run on one 32-core node with 250 GB of memory, and a fourth, the
+64-group library on the fine mesh with 512 directions, on 10 nodes of a cluster with 960 ranks
+(the other runs, sensitivities and comparisons, are listed under
+[Computational cost](#computational-cost)):
 
 | Configuration | Library | Mesh | Directions | Stage 1 | Stage 2 | Peak memory |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 groups, fine mesh | 4 groups, P0 corrected | 1,299,969 tetrahedra | 144 | 20 s | 845 s | 112 GB |
 | 4 groups, coarse mesh | 4 groups, P0 corrected | 125,189 tetrahedra | 144 | 2 s | 60 s | 17 GB |
 | 64 groups, coarse mesh | 64 groups, P3 | 125,189 tetrahedra | 144 | 6 s | 1,314 s | 122 GB |
+| 64 groups, fine mesh (cluster) | 64 groups, P3 | 1,299,969 tetrahedra | 512 | 115 s | 6,182 s | 3,853 GB |
 
 The 4-group runs on the two meshes separate the error of the mesh from the error of the library,
 and the 64-group run, on the same coarse mesh as the second, separates the error of the library
-from the error of the transport solution. The balances close: the uncollided stage to 3e-15
-of the production rate, the collided stage to 1e-8.
+from the error of the transport solution. The 64-group run on the fine mesh with 512 directions
+is the most accurate configuration, and the figures show it. The balances close: the uncollided
+stage to 3e-15 of the production rate, the collided stage to 1e-8.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/maps-dark.png">
@@ -286,53 +296,56 @@ Uncollided flux in each block, OpenSn against the semi-analytic integral compute
 group-0 total cross section of its library, and OpenMC against the integral computed with the
 continuous-energy cross sections at 14.1 MeV (standard error of OpenMC in parentheses):
 
-| Block | 4 groups P0 corrected, fine mesh | 4 groups P0 corrected, coarse mesh | 64 groups P3, coarse mesh | 4 groups P0 (no correction), fine mesh | 64 groups P3, 61,368 tetrahedra | OpenMC against the semi-analytic value (continuous energy) |
-| --- | --- | --- | --- | --- | --- | --- |
-| cavity and ports | -0.005% | -0.022% | -0.022% | -0.005% | -0.042% | +0.000% (± 5.3e-07) |
-| wall | +0.008% | +0.093% | +0.093% | +0.008% | +0.190% | +0.002% (± 1.8e-05) |
-| shield | +0.003% | +0.164% | +0.191% | +0.002% | +0.373% | +0.007% (± 6.8e-05) |
-| air | -0.137% | -2.722% | -3.522% | -0.171% | -7.358% | +0.012% (± 1.6e-04) |
+| Block | 64 groups P3, fine mesh | 4 groups P0 corrected, fine mesh | 4 groups P0 corrected, coarse mesh | 64 groups P3, coarse mesh | 4 groups P0 (no correction), fine mesh | 64 groups P3, 61,368 tetrahedra | OpenMC against the semi-analytic value (continuous energy) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| cavity and ports | -0.005% | -0.005% | -0.022% | -0.022% | -0.005% | -0.042% | +0.000% (± 5.3e-07) |
+| wall | +0.008% | +0.008% | +0.093% | +0.093% | +0.008% | +0.190% | +0.002% (± 1.8e-05) |
+| shield | +0.002% | +0.003% | +0.164% | +0.191% | +0.002% | +0.373% | +0.007% (± 6.8e-05) |
+| air | -0.171% | -0.137% | -2.722% | -3.522% | -0.171% | -7.358% | +0.012% (± 1.6e-04) |
 
-The uncollided flux of OpenSn in the cavity, the wall and the shield is exact to 0.01% on the
-fine mesh. The remaining 0.14% in the air, the 2.7 to 3.5% of the 125,189-tetrahedron mesh and
+The uncollided flux of OpenSn in the cavity, the wall and the shield is exact to 0.01% on the fine
+mesh. The remaining 0.14 to 0.17% in the air, the 2.7 to 3.5% of the 125,189-tetrahedron mesh and
 the 7.4% of the 61,368-tetrahedron mesh are the faceting of the ports: a port of radius 25 cm
-meshed with 15 or 20 cm cells is a polygon whose cross section is several percent smaller than
-the circle, so less of the beam gets through. The
-port refinement of the fine mesh removes most of it. OpenMC tracks the true surfaces and agrees
-with the semi-analytic values to its standard error.
+meshed with 15 or 20 cm cells is a polygon whose cross section is several percent smaller than the
+circle, so less of the beam gets through. The port refinement of the fine mesh removes most of it.
+OpenMC tracks the true surfaces and agrees with the semi-analytic values to its standard error.
 
 ### Total flux and reaction rates
 
 Per source neutron, for the whole chamber. OpenMC value with its relative standard error, and
 the relative difference of each OpenSn configuration with it:
 
-| Quantity | OpenMC | 4 groups P0 corrected, fine mesh | 4 groups P0 corrected, coarse mesh | 64 groups P3, coarse mesh | 4 groups P0 (no correction), fine mesh | 64 groups P3, 61,368 tetrahedra |
-| --- | --- | --- | --- | --- | --- | --- |
-| cavity and ports, total flux | 1120 (± 3e-05) | +9.1% | +8.4% | +0.4% | +29.7% | +0.3% |
-| cavity and ports, collided flux | 618.3 (± 6e-05) | +16.5% | +15.3% | +0.7% | +53.7% | +0.5% |
-| wall, total flux | 44.37 (± 4e-05) | +8.9% | +7.9% | -1.1% | +34.3% | -1.2% |
-| wall, collided flux | 38.37 (± 5e-05) | +8.3% | +7.1% | -1.3% | +39.7% | -1.4% |
-| wall, absorption | 0.1257 (± 2e-05) | +4.3% | +4.1% | -0.1% | +23.8% | -0.0% |
-| wall, (n,2n) | 0.006392 (± 2e-05) | +1.6% | +1.6% | -0.3% | +18.7% | -0.2% |
-| wall, (n,γ) | 0.007505 (± 1e-04) | +7.6% | +6.4% | +1.1% | +34.8% | +0.9% |
-| wall, (n,α) | 0.06443 (± 2e-05) | +3.7% | +3.6% | -0.2% | +22.5% | -0.1% |
-| shield, total flux | 50.33 (± 3e-05) | +1.3% | +2.0% | +0.7% | +0.0% | +1.1% |
-| shield, collided flux | 47.55 (± 3e-05) | -3.0% | -2.4% | +0.7% | +0.0% | +1.1% |
-| shield, absorption | 0.7655 (± 4e-05) | +2.0% | +2.7% | +0.7% | +1.8% | +1.2% |
-| shield, (n,2n) | 0.00448 (± 5e-05) | -0.4% | -0.1% | +0.6% | -13.4% | +0.8% |
-| shield, (n,γ) | 0.0079 (± 6e-05) | +2.5% | +3.3% | +0.7% | +4.8% | +1.3% |
-| shield, (n,α) | 0.68 (± 4e-05) | +2.2% | +3.0% | +0.7% | +3.1% | +1.3% |
-| air, total flux | 35.53 (± 8e-05) | -18.6% | -23.4% | -4.4% | -37.5% | -8.0% |
-| air, collided flux | 27.23 (± 1e-04) | -33.2% | -38.4% | -4.6% | -48.8% | -8.2% |
-| air, absorption | 0.0002476 (± 1e-04) | -16.7% | -20.6% | -3.5% | -34.5% | -6.2% |
-| air, (n,2n) | 5.097e-06 (± 1e-04) | -3.8% | -6.8% | -2.9% | -21.3% | -6.0% |
-| air, (n,γ) | 6.353e-07 (± 5e-04) | -10.7% | -18.9% | -11.9% | -34.5% | -17.8% |
-| air, (n,α) | 0.0001244 (± 1e-04) | -20.9% | -24.8% | -3.0% | -38.4% | -5.1% |
-| leakage | 0.11932 (± 7e-05) | -17.2% | -21.6% | -4.4% | -36.0% | -7.8% |
+| Quantity | OpenMC | 64 groups P3, fine mesh, 512 directions | 4 groups P0 corrected, fine mesh | 4 groups P0 corrected, coarse mesh | 64 groups P3, coarse mesh | 4 groups P0 (no correction), fine mesh | 64 groups P3, 61,368 tetrahedra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| cavity and ports, total flux | 1120 (± 3e-05) | +1.1% | +9.1% | +8.4% | +0.4% | +29.7% | +0.3% |
+| cavity and ports, collided flux | 618.3 (± 6e-05) | +2.0% | +16.5% | +15.3% | +0.7% | +53.7% | +0.5% |
+| wall, total flux | 44.37 (± 4e-05) | +0.0% | +8.9% | +7.9% | -1.1% | +34.3% | -1.2% |
+| wall, collided flux | 38.37 (± 5e-05) | +0.0% | +8.3% | +7.1% | -1.3% | +39.7% | -1.4% |
+| wall, absorption | 0.1257 (± 2e-05) | -0.1% | +4.3% | +4.1% | -0.1% | +23.8% | -0.0% |
+| wall, (n,2n) | 0.006392 (± 2e-05) | -0.3% | +1.6% | +1.6% | -0.3% | +18.7% | -0.2% |
+| wall, (n,γ) | 0.007505 (± 1e-04) | +1.6% | +7.6% | +6.4% | +1.1% | +34.8% | +0.9% |
+| wall, (n,α) | 0.06443 (± 2e-05) | -0.2% | +3.7% | +3.6% | -0.2% | +22.5% | -0.1% |
+| shield, total flux | 50.33 (± 3e-05) | +0.2% | +1.3% | +2.0% | +0.7% | +0.0% | +1.1% |
+| shield, collided flux | 47.55 (± 3e-05) | +0.2% | -3.0% | -2.4% | +0.7% | +0.0% | +1.1% |
+| shield, absorption | 0.7655 (± 4e-05) | +0.1% | +2.0% | +2.7% | +0.7% | +1.8% | +1.2% |
+| shield, (n,2n) | 0.00448 (± 5e-05) | +0.3% | -0.4% | -0.1% | +0.6% | -13.4% | +0.8% |
+| shield, (n,γ) | 0.0079 (± 6e-05) | +0.0% | +2.5% | +3.3% | +0.7% | +4.8% | +1.3% |
+| shield, (n,α) | 0.68 (± 4e-05) | +0.1% | +2.2% | +3.0% | +0.7% | +3.1% | +1.3% |
+| air, total flux | 35.53 (± 8e-05) | -0.2% | -18.6% | -23.4% | -4.4% | -37.5% | -8.0% |
+| air, collided flux | 27.23 (± 1e-04) | -0.2% | -33.2% | -38.4% | -4.6% | -48.8% | -8.2% |
+| air, absorption | 0.0002476 (± 1e-04) | -0.2% | -16.7% | -20.6% | -3.5% | -34.5% | -6.2% |
+| air, (n,2n) | 5.097e-06 (± 1e-04) | +0.5% | -3.8% | -6.8% | -2.9% | -21.3% | -6.0% |
+| air, (n,γ) | 6.353e-07 (± 5e-04) | -0.9% | -10.7% | -18.9% | -11.9% | -34.5% | -17.8% |
+| air, (n,α) | 0.0001244 (± 1e-04) | -0.4% | -20.9% | -24.8% | -3.0% | -38.4% | -5.1% |
+| leakage | 0.11932 (± 7e-05) | -0.5% | -17.2% | -21.6% | -4.4% | -36.0% | -7.8% |
 
 With 64 groups, the mesh changes the cavity, the wall and the shield by less than 0.4 points
 between 61,368 and 125,189 tetrahedra, and the air by 3.6 points (from -8.0% to -4.4%), in line
-with the 4.8 points that the fine mesh adds to the air with 4 groups.
+with the 4.8 points that the fine mesh adds to the air with 4 groups. On the fine mesh with 512
+directions the air is 0.2% low and the leakage 0.5% low, and the wall and the shield are within
+0.2%. The largest remaining differences are the collided flux in the cavity (+2.0%) and the (n,γ)
+rate in the wall (+1.6%). This run changes the mesh and the quadrature together, so it does not
+separate their effects.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/regions-dark.png">
@@ -349,13 +362,17 @@ difference in parentheses), over the OpenMC bins whose standard error is below 1
 values are averaged over the 10 cm or 0.25° bins of OpenMC; the radial line-outs start at
 100 cm, where a 10 cm bin no longer averages a steep 1/r² differently from the points.
 
-| Line-out | 4 groups, fine mesh | 4 groups, coarse mesh | 64 groups, coarse mesh |
-| --- | --- | --- | --- |
-| along the port axis, r = 100 to 800 cm | 7.8% (13%) | 7.5% (12%) | 1.9% (4%) |
-| through the shield away from the ports, r = 100 to 800 cm | 19.2% (36%) | 22.1% (44%) | 3.7% (11%) |
-| across the beam at 650 cm | 28.4% (59%) | 47.3% (185%) | 41.1% (201%) |
-| across the beam, without the bins at the beam edges | 27.9% (58%) | 42.7% (180%) | 33.5% (170%) |
+| Line-out | 64 groups, fine mesh, 512 directions | 4 groups, fine mesh | 4 groups, coarse mesh | 64 groups, coarse mesh |
+| --- | --- | --- | --- | --- |
+| along the port axis, r = 100 to 800 cm | 2.0% (5%) | 7.8% (13%) | 7.5% (12%) | 1.9% (4%) |
+| through the shield away from the ports, r = 100 to 800 cm | 2.8% (13%) | 19.2% (36%) | 22.1% (44%) | 3.7% (11%) |
+| across the beam at 650 cm | 4.9% (23%) | 28.4% (59%) | 47.3% (185%) | 41.1% (201%) |
+| across the beam, without the bins at the beam edges | 3.8% (11%) | 27.9% (58%) | 42.7% (180%) | 33.5% (170%) |
 
+With 64 groups on the fine mesh and 512 directions the flux agrees with OpenMC to 2 to 5% RMS
+along the three line-outs, across the beam as well (Figure 3); the largest differences across
+the beam are in the bins on its edges, where the total flux changes by a factor of 7 over a few
+centimetres.
 With 64 groups on the coarse mesh the flux along the port axis and through the shield agrees with
 OpenMC to 2 to 4% RMS. Across the beam, the coarse cells in the air (up to 45 cm) smear the edges
 of the beam, and the flux next to them dips, negative in places: 34% RMS even without the bins
@@ -364,7 +381,10 @@ their 28% RMS across it is the collided flux on either side of the beam, which t
 underestimates by about 30% (Figure 3). The uncollided flux of OpenSn along the line-outs, against
 the exact flux computed with the same cross sections, agrees to 0.3% RMS along the port axis,
 0.9% through the shield and 4.2% across the beam on the fine mesh (the last from the few points on
-the beam edges; 0.16% without them).
+the beam edges; 0.16% without them). With the 64-group library on the same mesh,
+[compare_openmc.py](compare_openmc.py) gives 0.3% along the port axis, 1.8% through the shield
+(largest 4 cm inside the outer face of the shield) and 8.5% across the beam, 0.10% away from its
+edges.
 
 ### Spectra
 
@@ -379,37 +399,41 @@ P3, fine mesh, 512 directions).*
 Over the groups that hold at least 1% of the flux of a block and whose OpenMC standard error is
 below 5%, the RMS difference of the group fluxes with OpenMC is 0.9% in the shield, 2.6% in the
 wall, 4.4% in the cavity and 6.3% in the air with 64 groups (coarse mesh), and 1.9%, 8.7%, 12.5%
-and 18.8% with 4 groups (fine mesh).
+and 18.8% with 4 groups (fine mesh). With 64 groups on the fine mesh and 512 directions they are
+0.6%, 2.3%, 5.1% and 2.7%.
 
 ## Discussion
 
 ### Sources of the remaining differences
 
 - **The 4-group library.** On the coarse mesh, the 64-group P3 library is within 1.3% of OpenMC
-  for the flux and every reaction rate in the cavity, the wall and the shield, where the
-  4-group library is 8 to 17% high in the cavity and the wall. In the air the 64-group library
-  is 4.4% low and the 4-group library 23% low. The 4-group results do not change with the mesh
-  (619,294 or 1,299,969 tetrahedra: at most 0.2 points apart) nor with the quadrature (144 or
-  256 directions on the 619,294-tetrahedron mesh: at most 0.2 points apart), so their difference
-  with OpenMC is that of the library: four groups and P0 scattering cannot carry the angular
-  and energy distribution of the neutrons that cross 40 cm of concrete. The transport correction
-  divides the error of plain P0 by 2 (air, leakage) to 4 (wall) but does not remove it.
+  for the flux and every reaction rate in the cavity, the wall and the shield, where the 4-group
+  library is 8 to 17% high in the cavity and the wall. In the air the 64-group library is 4.4% low
+  (0.2% on the fine mesh) and the 4-group library 23% low. The 4-group results do not change with
+  the mesh (619,294 or 1,299,969 tetrahedra: at most 0.2 points apart) nor with the quadrature
+  (144 or 256 directions on the 619,294-tetrahedron mesh: at most 0.2 points apart), so their
+  difference with OpenMC is that of the library: four groups and P0 scattering cannot carry the
+  angular and energy distribution of the neutrons that cross 40 cm of concrete. The transport
+  correction divides the error of plain P0 by 2 (air, leakage) to 4 (wall) but does not remove it.
 - **The coarse mesh.** From the coarse to the fine mesh, the 4-group flux in the air rises by
   4.8 points: 0.8 from the uncollided flux, which passes the faceted ports better, and 4.0 from
   the collided flux, whose source is the first collisions along the beams in the air and which
-  needs the smaller air cells along the beams. The 64-group run shares the coarse mesh, so most
-  of its 4.4% in the air is expected to be the mesh; the 64-group library on the fine mesh is
-  what [large_machine/](large_machine/README.md) prepares.
+  needs the smaller air cells along the beams. The 64-group run on the coarse mesh is 4.4% low in
+  the air; on the fine mesh, with 512 directions, it is 0.2% low, and the leakage goes from 4.4%
+  to 0.5% low.
 - **Ray effects of the collided flux in the air.** The collided flux in the air comes largely
   from the first collisions along the port beams, a source concentrated in a few narrow beams,
-  and 144 directions sample it unevenly: the streaks of the ratio map (Figure 2). Over the air
-  points of the map, the logarithm of the ratio OpenSn / OpenMC has a standard deviation of 0.31
-  at 144 directions and 0.23 at 256 directions on the same mesh, while the integral over the air
-  changes by 0.2 points. Local values in the air need a larger quadrature than the integrals.
+  and 144 directions sample it unevenly. Over the air points of the map, the logarithm of the
+  ratio OpenSn / OpenMC has a standard deviation of 0.31 at 144 directions and 0.23 at 256
+  directions with 4 groups on the same mesh, while the integral over the air changes by 0.2
+  points. With 64 groups on the fine mesh and 512 directions it is 0.11; the faint streaks of the
+  ratio map (Figure 2) are what remains. Local values in the air need a larger quadrature than
+  the integrals.
 - **Capture in the air.** The (n,γ) rate in the air, radiative capture of the few slow
-  neutrons that leak from the shield, is low in every configuration: 12% with 64 groups on the
-  coarse mesh, 11% with the 4-group library on the fine mesh. It is the smallest rate of the
-  table (6e-7 per source neutron).
+  neutrons that leak from the shield, is the smallest rate of the table (6e-7 per source
+  neutron) and the slowest to converge: 12% low with 64 groups on the coarse mesh, 11% low with
+  the 4-group library on the fine mesh, 0.9% low with 64 groups on the fine mesh and 512
+  directions.
 
 ### Discrete ordinates without the uncollided flux
 
@@ -456,23 +480,27 @@ the collided stage, whose source is the first collisions of the uncollided flux.
 | discrete ordinates only, 4 groups | 1,299,969 | 144 | - | 567 s | 111 GB | 31 |
 | 4 groups P0 without correction, fine mesh | 1,299,969 | 144 | 20 s | 904 s | 112 GB | 54 |
 | 64 groups | 61,368 | 144 | 3 s | 603 s | 64 GB | 77 + 47 |
+| 64 groups, fine mesh, 960 ranks | 1,299,969 | 512 | 115 s | 6,182 s | 3,853 GB | 89 + 65 |
 
-All on 32 ranks; with 64 groups the iterations are those of the two groupsets in the first pass
-(the second pass takes one in each). The uncollided flux of the 52 ports, ray traced from every
-cell, costs 0.5 to 3% of the collided solve. The stage-1 flux is the same, bit for bit, on 8
-and 32 ranks.
+All on 32 ranks except the last, on 10 nodes of a cluster; with 64 groups the iterations are those
+of the two groupsets in the first pass (the second pass takes one in each, none in the last run).
+In the last run, reading the 43 GB stage-1 file and building the first-collision source takes 13
+minutes of stage 2, and each GMRES iteration about 35 s in groups 0-49. The uncollided flux of the
+52 ports, ray traced from every cell, costs 0.5 to 3% of the collided solve. The stage-1 flux is
+the same, bit for bit, on 8 and 32 ranks.
 
 ## Conclusions
 
 The uncollided flux of a point source in a large void chamber with open ports, which a
 discrete-ordinates calculation cannot represent, is computed by OpenSn to 0.01 to 0.14% of the
-semi-analytic values, and the uncollided + collided sequence with a 64-group P3 library reproduces
-continuous-energy Monte Carlo to about 1% inside the chamber and its shield, on a coarse mesh,
-in 23 minutes on one node. The air outside the shield needs a finer mesh along the port beams,
-and the 4-group library that makes that mesh affordable on one node is too coarse in energy and
-angle for the flux that crosses the concrete: it is the configuration that resolves the ports,
-not the accurate one. The 64-group library on the fine mesh, prepared in
-[large_machine/](large_machine/README.md), is the calculation to run on a cluster.
+semi-analytic values. The uncollided + collided sequence with a 64-group P3 library reproduces
+continuous-energy Monte Carlo to about 1% inside the chamber and its shield on a coarse mesh, in
+23 minutes on one node. On the fine mesh that resolves the port beams, with 512 directions, it
+reproduces it to 1.1% in the cavity and 0.5% or better in the wall, the shield, the air and the
+leakage, and to 2 to 5% RMS along the line-outs, across the beams of the ports included, in 1 h
+45 min on 960 ranks. The 4-group library makes the fine mesh affordable on one node but is too
+coarse in energy and angle for the flux that crosses the concrete: it is the configuration that
+resolves the ports, not the accurate one.
 
 ## Appendix: reproducing the results
 
@@ -504,7 +532,10 @@ not the accurate one. The 64-group library on the fine mesh, prepared in
 
 OpenSn must be built from the branch that accepts a point source on reflecting planes,
 `uncollided-hull-accel` of https://github.com/ragusa/opensn (commit `584810e0e` or later),
-until that change is merged.
+until that change is merged. The cluster run with 512 directions used `584810e0e` with the
+per-rank limit on outstanding sweep messages of OpenSn pull request #1242 added
+(`max_mpi_outstanding_sends=448`); that pull request was closed without being merged, and
+`chamber.py` here does not set the option.
 
 ### Mesh
 
