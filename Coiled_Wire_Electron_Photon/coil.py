@@ -147,10 +147,10 @@ def main():
     if SPLIT_GROUPSETS:
         groupsets = [groupset(0, num_photon_groups - 1),
                      groupset(num_photon_groups, num_groups - 1)]
-        options = {"ags_tolerance": AGS_TOLERANCE, "max_ags_iterations": 50}
+        ags_settings = {"ags_tolerance": AGS_TOLERANCE, "max_ags_iterations": 50}
     else:
         groupsets = [groupset(0, num_groups - 1)]
-        options = {}
+        ags_settings = {}
 
     problem = DiscreteOrdinatesProblem(
         mesh=mesh,
@@ -158,10 +158,10 @@ def main():
         groupsets=groupsets,
         xs_map=xs_map,
         boundary_conditions=boundary_conditions,
-        options={"csda_enabled": True, "verbose_inner_iterations": True, **options},
+        options={"csda_enabled": True, "verbose_inner_iterations": True},
         sweep_type="AAH",
     )
-    solver = SteadyStateSourceSolver(problem=problem, compute_balance=True)
+    solver = SteadyStateSourceSolver(problem=problem, compute_balance=True, **ags_settings)
     solver.Initialize()
     solver.Execute()
     balance = solver.ComputeBalanceTable()
