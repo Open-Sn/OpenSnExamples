@@ -1,5 +1,6 @@
 [flake8]
-ignore = E203, E266, W503, C901, E741, F401
+# E402: inputs set up sys.path and MPI before they import pyopensn.
+ignore = E203, E266, W503, C901, E741, F401, E402
 max-line-length = 100
 max-complexity = 18
 select = B,C,E,F,W,T4,B9
