@@ -1,12 +1,10 @@
-name: Regression Tests
+name: Example Regression Tests
 
-# The full regression suite runs every Friday at 6 PM US Central time and on demand. A pull request
-# or a push to main runs only the tests that it adds or affects, as select_test_cases.py decides.
-# When it selects none, the test job is skipped.
+# A manual run runs the full regression suite. The CI machine starts one every week from cron with
+# `gh workflow run`, not with GitHub's scheduler. A pull request or a push to main runs only the
+# tests that it adds or affects, as select_test_cases.py decides. When it selects none, the test job
+# is skipped.
 on:
-  schedule:
-    - cron: "0 18 * * 5"
-      timezone: "America/Chicago"
   workflow_dispatch:
   push:
     branches: [main]
@@ -53,7 +51,7 @@ jobs:
       (needs.select-cases.outputs.cases != '' || needs.select-cases.outputs.coupled == 'true'))) }}
     runs-on: [self-hosted]
     env:
-      # The schedule and manual runs skip select-cases and run the full suite.
+      # Manual runs, including the weekly run, skip select-cases and run the full suite.
       FULL_SUITE: ${{ needs.select-cases.result == 'skipped' }}
     strategy:
       fail-fast: false

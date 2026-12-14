@@ -1,4 +1,4 @@
-[![Regression Tests](https://github.com/Open-Sn/OpenSnAppsPublic/actions/workflows/regression.yaml/badge.svg)](https://github.com/Open-Sn/OpenSnAppsPublic/actions/workflows/regression.yaml)
+[![Example Regression Tests](https://img.shields.io/github/actions/workflow/status/Open-Sn/OpenSnExamples/regression.yaml?branch=main&label=example%20regression%20tests)](https://github.com/Open-Sn/OpenSnExamples/actions/workflows/regression.yaml)
 
 # OpenSn Examples
 
