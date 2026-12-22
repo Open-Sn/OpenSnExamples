@@ -25,9 +25,9 @@ The 4-group libraries are condensed from the 64-group tallies with the flux of e
 (openmc.mgxs.Library.get_condensed_library).
 
 Each library holds, for each material, the total and absorption cross sections and the
-scattering matrices. The scattering matrices are neutron-production matrices, so they include
-the extra neutrons of (n,2n) reactions; they use OpenMC's consistent estimator, which makes the
-P0 scattering cross section equal to the total minus the absorption cross section. The
+scattering matrices. The scattering matrices are neutron-production matrices from OpenMC's
+consistent estimator: they count both neutrons of an (n,2n) reaction, so the P0 scattering
+cross section is the total minus the absorption plus the (n,2n) cross section. The
 (n,2n), (n,gamma) and (n,alpha) cross sections are added as the datasets n2n, ngamma and
 nalpha. A "void" entry with zero cross sections is used for the cavity and the ports.
 

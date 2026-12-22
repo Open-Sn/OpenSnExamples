@@ -29,7 +29,7 @@ differs from OpenMC by more than TOL (relative), or an uncollided block integral
 the semi-analytic value by more than TOL. For example:
 
     python3 compare_openmc.py --openmc openmc_seed20261113/results.json \\
-        --opensn chamber_4g_p0 chamber_64g_p3 --check 0.05
+        --opensn chamber_4g_p0tc chamber_64g_p3 --check 0.05
 """
 
 import argparse

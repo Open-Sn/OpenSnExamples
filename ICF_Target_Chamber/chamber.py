@@ -31,10 +31,11 @@ chamber_geometry.line_points, and the flux on a 10 cm (r, z) grid in the half-pl
   1/8 in the octant and no uncollided flux, to show the ray effects that the uncollided flux
   removes. Writes <prefix>_sn_only.json.
 
-Other arguments (opensn --py name=value):
+Other arguments, options of the console (opensn --py name=value); with the Python module,
+python3 chamber.py runs with the defaults:
 
     mesh_file     mesh of generate_mesh.py (default "chamber_coarse.msh")
-    library       "4g_p0" (default), "4g_p0tc" or "64g_p3": materials_<library>.h5
+    library       "4g_p0tc" (default), "4g_p0" or "64g_p3": materials_<library>.h5
     n_polar, n_azimuthal   Gauss-Legendre-Chebyshev product quadrature (default 6 and 24,
                   144 directions)
     prefix        prefix of the output files (default "chamber_<library>")
@@ -48,15 +49,16 @@ Other arguments (opensn --py name=value):
 
 For example, on 32 ranks:
 
-    mpiexec -n 32 python3 chamber.py --py mesh_file=\\"chamber_fine.msh\\" \\
-        --py library=\\"4g_p0\\"
+    mpiexec -n 32 opensn -i chamber.py --py mesh_file=\\"chamber_fine.msh\\" \\
+        --py library=\\"4g_p0tc\\"
 
-The 4-group P0 library uses one groupset solved by GMRES. The 64-group P3 library uses the
+The 4-group P0 libraries use one groupset solved by GMRES. The 64-group P3 library uses the
 groups without upscattering (one groupset, or several with groupset_size) and the thermal
 groups that have it, sharing one quadrature, each groupset solved by GMRES. No neutron goes
-back to an earlier groupset, so a pass over the groupsets gives the solution, and a second
-pass confirms it. Source iteration is not used: with scattering ratios up to 0.99 and no
-diffusion acceleration (the cavity is a void), it converges by about 7% per iteration here.
+back to an earlier groupset, so one pass over the groupsets gives the solution; OpenSn
+recognizes this and stops after it. Source iteration is not used: with scattering ratios up to
+0.99 and no diffusion acceleration (the cavity is a void), it converges by about 7% per
+iteration here.
 """
 
 import json
@@ -67,31 +69,31 @@ import time
 
 import numpy as np
 
-if "opensn_console" not in globals():
-    from mpi4py import MPI
+from mpi4py import MPI
 
-    size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
-    from pyopensn.aquad import GLCProductQuadrature3DXYZ
-    from pyopensn.fieldfunc import FieldFunctionGridBased
-    from pyopensn.math import Vector3
-    from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
-    from pyopensn.post import VolumePostprocessor
-    from pyopensn.solver import (
-        DiscreteOrdinatesProblem,
-        SteadyStateSourceSolver,
-        UncollidedProblem,
-        UncollidedSolver,
-    )
-    from pyopensn.source import PointSource
-    from pyopensn.xs import MultiGroupXS
+size, rank = MPI.COMM_WORLD.size, MPI.COMM_WORLD.rank
+
+from pyopensn.aquad import GLCProductQuadrature3DXYZ
+from pyopensn.fieldfunc import FieldFunctionGridBased
+from pyopensn.math import Vector3
+from pyopensn.mesh import DistributedMeshGenerator, FromFileMeshGenerator
+from pyopensn.post import VolumePostprocessor
+from pyopensn.solver import (
+    DiscreteOrdinatesProblem,
+    SteadyStateSourceSolver,
+    UncollidedProblem,
+    UncollidedSolver,
+)
+from pyopensn.source import PointSource
+from pyopensn.xs import MultiGroupXS
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import chamber_geometry as geometry  # noqa: E402
+import chamber_geometry as geometry
 
 if "mesh_file" not in globals():
     mesh_file = "chamber_coarse.msh"
 if "library" not in globals():
-    library = "4g_p0"
+    library = "4g_p0tc"
 if "n_polar" not in globals():
     n_polar = 6
 if "n_azimuthal" not in globals():
@@ -251,14 +253,14 @@ def make_groupsets(num_groups, scattering_order):
                   "inner_linear_method": "petsc_gmres", "gmres_restart_interval": gmres_restart,
                   "l_abs_tol": 1.0e-8, "l_max_its": 500} for r in ranges]
     # No neutron goes from a groupset back to an earlier one, so one pass over the groupsets
-    # gives the solution; a second pass, which starts from it and costs a few iterations,
-    # confirms the convergence.
+    # gives the solution. OpenSn checks the transfers itself and stops after the first pass in
+    # which every groupset converges; the limit of two passes is never reached.
     return groupsets, {"max_ags_iterations": 2}
 
 
 def compute_collided(grid, xs_map, num_groups, scattering_order, sn_only=False):
     start = time.perf_counter()
-    groupsets, options = make_groupsets(num_groups, scattering_order)
+    groupsets, ags_settings = make_groupsets(num_groups, scattering_order)
     arguments = {}
     if sn_only:
         # A plain discrete-ordinates point source puts all of its strength into the octant.
@@ -273,10 +275,9 @@ def compute_collided(grid, xs_map, num_groups, scattering_order, sn_only=False):
         groupsets=groupsets,
         xs_map=xs_map,
         boundary_conditions=BOUNDARY_CONDITIONS,
-        options=options,
         **arguments,
     )
-    solver = SteadyStateSourceSolver(problem=problem)
+    solver = SteadyStateSourceSolver(problem=problem, **ags_settings)
     solver.Initialize()
     solver.Execute()
     solve_seconds = time.perf_counter() - start

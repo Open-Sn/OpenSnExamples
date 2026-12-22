@@ -157,9 +157,12 @@ with almost no flux, are above 1%. The group-0 total cross sections agree with t
 continuous-energy values at 14.1 MeV to 1e-4 (aluminum) and 6e-4 (concrete).
 
 Each library holds the total and absorption cross sections, the neutron-production scattering
-matrices (OpenMC's consistent estimator, so the P0 scattering cross section is the total minus
-the absorption cross section) and the (n,2n), (n,γ) and (n,α) cross sections, used for the
-reaction rates. A `void` entry with zero cross sections is used for the cavity and the ports.
+matrices and the (n,2n), (n,γ) and (n,α) cross sections, used for the reaction rates. The
+matrices are tallied with OpenMC's consistent estimator and count both neutrons of an (n,2n)
+reaction, so the P0 scattering cross section is the total minus the absorption plus the (n,2n)
+cross section. In the libraries this holds to 5e-4 of the total cross section, the (n,2n) cross
+section being a separate tally; without the (n,2n) term the difference reaches 1.1e-2. A `void`
+entry with zero cross sections is used for the cavity and the ports.
 
 | Library | Groups | Scattering |
 | --- | --- | --- |
@@ -200,8 +203,8 @@ it by 38% in the air and the leakage by 36%; the corrected library reduces these
 The source is at the corner of the octant, on the three reflecting planes. It is given the
 strength of the whole source, 1 neutron/s, and OpenSn emits one eighth of it into the octant:
 the production rate of both stages is 1/8, and a result divided by it is per neutron of the
-whole source, the value of the whole chamber. This needs the OpenSn branch that accepts a point
-source on reflecting planes (see the appendix).
+whole source, the value of the whole chamber. This needs a version of OpenSn that accepts a
+point source on reflecting planes (see the appendix).
 
 ### Discretization and solvers
 
@@ -210,7 +213,7 @@ source on reflecting planes (see the appendix).
 | Spatial discretization | piecewise-linear discontinuous (PWLD) on tetrahedra |
 | Angular quadrature | Gauss-Legendre-Chebyshev product, 6 polar x 24 azimuthal angles, 144 directions; 16 x 32, 512 directions, in the cluster run |
 | 4 groups | one groupset, GMRES (restart 30), tolerance 1e-8 |
-| 64 groups | groupsets of groups 0-49 and 50-63 (the groups that receive upscattering), GMRES (restart 5), tolerance 1e-8, two passes over the groupsets |
+| 64 groups | groupsets of groups 0-49 and 50-63 (the groups that receive upscattering), GMRES (restart 5), tolerance 1e-8, one pass over the groupsets |
 | Uncollided flux | P0 moments with 4 groups, P3 moments with 64 groups; all 52 ports ray traced through the material hull |
 | Ranks | 32 MPI ranks, one thread each; 960 ranks on 10 nodes in the cluster run |
 
@@ -218,9 +221,11 @@ Source iteration is not used: with scattering ratios up to 0.99 and no diffusion
 acceleration, which the void cavity rules out, it converges by about 7% per iteration on this
 problem, and its pointwise convergence check is dominated by near-zero flux values that change
 sign from one iteration to the next. GMRES converges in 30 to 50 iterations with 4 groups. With
-64 groups it takes 80 iterations in groups 0-49 and 50 in groups 50-63; the second pass over the
-groupsets takes one iteration in each and confirms the solution (change 2e-13). On the fine mesh
-with 512 directions it takes 89 and 65 iterations, and the second pass none.
+64 groups it takes 80 iterations in groups 0-49 and 50 in groups 50-63. No neutron goes back from
+the second groupset to the first, so one pass over the groupsets gives the solution. The runs
+reported here made a second pass, which took one iteration in each groupset and confirmed the
+solution (change 2e-13); on the fine mesh with 512 directions the first pass took 89 and 65
+iterations and the second none. OpenSn now recognizes this case and stops after the first pass.
 
 ### Meshes
 
@@ -239,6 +244,9 @@ three coordinate planes are put exactly on them.
 | coarse | `--size 15` | 125,189 | 4 groups and 64 groups |
 | sensitivity | `--size 10 --port-size 5` | 619,294 | 4 groups, mesh and quadrature sensitivity |
 | sensitivity | `--size 20` | 61,368 | 64 groups, mesh sensitivity; the pilots |
+
+The numbers of tetrahedra are those of the installation used here; another one can give
+slightly different meshes (see [Mesh](#mesh) in the appendix).
 
 With 64 groups and P3 moments the collided problem needs about 1 MB per tetrahedron at 144
 directions and 3 MB at 512, so on the 250 GB machine of this example it runs on the coarse mesh.
@@ -530,9 +538,13 @@ resolves the ports, not the accurate one.
     conda activate chamber
     export OPENMC_CROSS_SECTIONS=/path/to/endfb-viii.0-hdf5/cross_sections.xml
 
-OpenSn must be built from the branch that accepts a point source on reflecting planes,
-`uncollided-hull-accel` of https://github.com/ragusa/opensn (commit `584810e0e` or later),
-until that change is merged. The cluster run with 512 directions used `584810e0e` with the
+OpenSn must accept a point source on reflecting planes: the `main` branch does since pull request
+#1317 (commit `0c39589b3`), and `chamber.py` is written for it. The results, times and memory of
+this README were computed before that merge, with the branch `uncollided-hull-accel` of
+https://github.com/ragusa/opensn at commit `584810e0e`. Two of the runs were repeated with `main`
+at `8d6cf3f40`: the 4-group run on the coarse mesh and the 64-group run on 61,368 tetrahedra give
+the differences with OpenMC of the tables above to the digits shown, with 45 and 76 + 46 GMRES
+iterations instead of 47 and 77 + 47. The cluster run with 512 directions used `584810e0e` with the
 per-rank limit on outstanding sweep messages of OpenSn pull request #1242 added
 (`max_mpi_outstanding_sends=448`); that pull request was closed without being merged, and
 `chamber.py` here does not set the option.
@@ -542,8 +554,11 @@ per-rank limit on outstanding sweep messages of OpenSn pull request #1242 added
     python3 generate_mesh.py --size 15 --out chamber_coarse.msh
     python3 generate_mesh.py --size 10 --port-size 3 --out chamber_fine.msh
 
-The coarse mesh takes 2 s, the fine one 54 minutes (Gmsh runs on one thread, so the same
-command gives the same mesh). The meshes are not committed: the fine one is about 60 MB.
+The coarse mesh takes 2 s, the fine one 54 minutes. Gmsh runs on one thread, so the same
+command gives the same mesh on the same installation. Another installation can give a slightly
+different mesh, even with the same version of Gmsh: on another machine, conda-forge Gmsh 4.15.2
+gave 125,363 tetrahedra for the coarse mesh instead of 125,189. The meshes are not committed: the
+fine one is about 60 MB.
 
 ### Running OpenSn
 

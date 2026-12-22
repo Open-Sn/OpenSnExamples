@@ -5,8 +5,8 @@
 export EXAMPLE_DIR=${EXAMPLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 # Where the runs write their files; a scratch file system is best (CHANGE_ME).
 export RUN_DIR=${RUN_DIR:-$EXAMPLE_DIR/large_runs}
-# OpenSn console built from the uncollided-hull-accel branch (commit 584810e0e or later), until
-# point sources on reflecting planes are merged (CHANGE_ME).
+# OpenSn console built from main at or after pull request #1317 (commit 0c39589b3), which
+# accepts point sources on reflecting planes (CHANGE_ME).
 export OPENSN=${OPENSN:-$HOME/opensn/build/python/opensn}
 # MPI launcher of the machine: srun under SLURM, or mpiexec -n (CHANGE_ME).
 export LAUNCH=${LAUNCH:-srun}

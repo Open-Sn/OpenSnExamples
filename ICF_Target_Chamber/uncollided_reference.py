@@ -22,7 +22,7 @@ the comparison with OpenSn, and from the continuous-energy data at 14.1 MeV, for
 comparison with OpenMC. The script writes uncollided_reference.json with the block integrals,
 the leakage and the flux along the three line-outs, for each set of cross sections:
 
-    python3 uncollided_reference.py --library materials_4g_p0.h5 materials_64g_p3.h5
+    python3 uncollided_reference.py --library materials_4g_p0tc.h5 materials_64g_p3.h5
 """
 
 import argparse
@@ -100,7 +100,7 @@ def block_integrals(sigma_t, num_mu=2000, num_phi=2000, chunk=200000):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--library", nargs="*", default=["materials_4g_p0.h5"],
+    parser.add_argument("--library", nargs="*", default=["materials_4g_p0tc.h5"],
                         help="Multigroup libraries whose group-0 total cross section is used")
     parser.add_argument("--directions", type=int, default=2000,
                         help="Points of the midpoint rule in each angle")

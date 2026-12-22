@@ -31,9 +31,9 @@ Stage 1 must be finished before stage 2 starts (`sbatch --dependency=afterok:<jo
 OpenMC reference does not depend on the OpenSn runs. Without step 3, step 4 uses the committed
 reference, `../openmc_reference_results.json`.
 
-OpenSn must be built from the branch that accepts a point source on reflecting planes
-(`uncollided-hull-accel`, commit `584810e0e` or later) until that change is merged. The Python
-tools (Gmsh, OpenMC, the comparison) come from `../environment.yml`.
+OpenSn must accept a point source on reflecting planes: the `main` branch does since pull
+request #1317 (commit `0c39589b3`). The Python tools (Gmsh, OpenMC, the comparison) come from
+`../environment.yml`.
 
 ## Choosing the mesh, the quadrature and the number of ranks
 
@@ -69,7 +69,8 @@ Stage 1 holds the uncollided moments of every group on every rank for a short ti
 per tetrahedron with 64 groups and P3 moments, and rank 0 gathers the whole file before writing
 it.
 
-Meshes, with the number of tetrahedra (Gmsh 4.15.2, one thread):
+Meshes, with the number of tetrahedra (Gmsh 4.15.2, one thread, on the machine of the parent
+README; another installation can give slightly different numbers):
 
 | `generate_mesh.py` options | Tetrahedra | Time to generate |
 |---|---|---|

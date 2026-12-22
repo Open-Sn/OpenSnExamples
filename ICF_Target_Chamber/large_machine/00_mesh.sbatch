@@ -1,8 +1,8 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# Generate the fine mesh. Gmsh runs on one thread (the same mesh every time); the size field
-# along the port beams makes this slow: 54 minutes for h10p3 (1.3 M tetrahedra) on the
-# machine of the README; finer port sizes take longer.
+# Generate the fine mesh. Gmsh runs on one thread (the same mesh every time on one
+# installation); the size field along the port beams makes this slow: 54 minutes for h10p3
+# (1.3 M tetrahedra) on the machine of the README; finer port sizes take longer.
 #SBATCH --job-name=chamber-mesh
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

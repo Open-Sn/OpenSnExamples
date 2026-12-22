@@ -29,7 +29,9 @@ script compares the volume of each block with the exact one, checks that no tetr
 inverted and that the origin is a vertex of block 1, puts the nodes of the
 symmetry planes exactly on them (OpenCASCADE leaves some about 1e-11 cm off, and OpenSn
 requires a reflecting boundary to be planar to 1e-12), and writes the mesh in Gmsh 4.1 binary
-format. Gmsh runs on one thread, so the same command gives the same mesh. For example:
+format. Gmsh runs on one thread, so the same command gives the same mesh on the same
+installation; another build of Gmsh, even of the same version, can give a slightly different
+one. For example:
 
     python3 generate_mesh.py --size 20 --out chamber_coarse.msh
     python3 generate_mesh.py --size 10 --port-size 5 --out chamber_fine.msh

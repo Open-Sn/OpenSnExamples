@@ -5,19 +5,17 @@ tetrahedra) and its comparison with OpenMC. [README.md](README.md) in this direc
 the memory model and the choices behind the defaults; the example itself is described in
 [../README.md](../README.md).
 
-You need two repositories: an OpenSn branch that is not merged yet, and this example.
+You need two repositories: OpenSn and this example.
 
-## A. Build OpenSn from the branch with the new uncollided-flux method
+## A. Build OpenSn
 
-The example places the point source on the corner of three reflecting planes. Only the branch
-`uncollided-hull-accel` of the fork https://github.com/ragusa/opensn accepts that.
+The example places the point source on the corner of three reflecting planes. The `main` branch
+of OpenSn accepts that since pull request #1317 (commit `0c39589b3`).
 
 ```
-git clone https://github.com/ragusa/opensn.git opensn-chamber
+git clone https://github.com/Open-Sn/opensn.git opensn-chamber
 cd opensn-chamber
-git checkout uncollided-hull-accel
-git log -1 --format='%h %s'
-#   584810e0e Document point sources on reflecting planes     (or a later commit)
+git merge-base --is-ancestor 0c39589b3 HEAD && echo "has pull request #1317"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DOPENSN_WITH_PYTHON=ON
 cmake --build build -j 32
 ```
