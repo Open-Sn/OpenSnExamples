@@ -21,6 +21,9 @@ import csv
 
 import numpy as np
 
+from pyopensn.logvol import RCCLogicalVolume
+from pyopensn.post import VolumePostprocessor
+
 
 def load_pin_positions(pin_positions_csv):
     """Reads a pin_positions_<case>.csv (written by generate_lattice_meshes.py's
@@ -43,8 +46,7 @@ def load_pin_positions(pin_positions_csv):
 
 
 def compute_pin_powers(
-    phys, RCCLogicalVolume, VolumePostprocessor, pin_positions_csv, label_to_block_xs,
-    lattice_shape, fuel_radius=0.4060,
+    phys, pin_positions_csv, label_to_block_xs, lattice_shape, fuel_radius=0.4060,
 ):
     """Computes an unnormalized, kappa-fission-weighted power value for every fuel pin listed in
     pin_positions_csv for a fuel-bearing label.
@@ -53,13 +55,6 @@ def compute_pin_powers(
     ----------
     phys : pyopensn.solver.DiscreteOrdinatesProblem
         The solved problem. VolumePostprocessor reads its current flux at Execute() time.
-    RCCLogicalVolume, VolumePostprocessor
-        The pyopensn.logvol.RCCLogicalVolume and pyopensn.post.VolumePostprocessor classes,
-        passed in by the caller rather than imported here: under the embedded OpenSn console,
-        pyopensn classes are pre-bound in the entrypoint script's own namespace, and a *fresh*
-        `from pyopensn... import ...` from this separate module re-triggers pybind11's
-        duplicate-type-registration error -- this module has no namespace-independent way to
-        tell whether it's safe to import them itself, so it never tries.
     pin_positions_csv : str or Path
         Path to the case's pin_positions_<case>.csv (see generate_lattice_meshes.py's
         compute_pin_positions), giving every real lattice position's exact center and

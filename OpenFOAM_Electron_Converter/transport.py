@@ -17,8 +17,12 @@ from pyopensn.math import AngularFluxFunction
 from pyopensn.mesh import FromFileMeshGenerator
 from pyopensn.solver import DiscreteOrdinatesProblem, SteadyStateSourceSolver
 from pyopensn.xs import MultiGroupXS
+
 if os.environ.get("OPENSN_PRECICE_CONFIG"):
-    from pyopensn.coupling import PreciceAdapter
+    try:
+        from pyopensn.coupling import PreciceAdapter
+    except ImportError as error:
+        raise RuntimeError("OpenSn was not built with OPENSN_WITH_PRECICE=ON") from error
 
 
 ELECTRON_GROUPS = 20
@@ -191,10 +195,7 @@ def main():
 
     precice_config = os.environ.get("OPENSN_PRECICE_CONFIG")
     if precice_config:
-        adapter_type = globals().get("PreciceAdapter")
-        if adapter_type is None:
-            raise RuntimeError("OpenSn was not built with OPENSN_WITH_PRECICE=ON")
-        adapter = adapter_type(configuration_file=str(Path(precice_config).resolve()))
+        adapter = PreciceAdapter(configuration_file=str(Path(precice_config).resolve()))
         adapter.WriteSteadyCellPower(
             deposition,
             source_rate=electron_rate,
