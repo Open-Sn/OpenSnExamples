@@ -18,6 +18,9 @@ A short description of each example is given below:
     Six 3D spherical benchmark problems
 - [CASL VERA Problem 2 Benchmarks](./CASL_VERA_2D/README.md):
     Two-dimensional fuel-lattice k-eigenvalue benchmark problems
+- [BEAVRS](./BEAVRS/README.md):
+    Two quarter-core slices and three full-height assembly cases with GPU sweeps,
+    CMFD and interactive pin-power comparisons with continuous-energy OpenMC
 - [WATERBLOCK OpenSn/OpenFOAM Coupling](./OpenFOAM_Electron_Converter/README.md):
     Forty-group electron-photon CSDA transport coupled conservatively to a
     six-region OpenFOAM conjugate-heat-transfer calculation through preCICE

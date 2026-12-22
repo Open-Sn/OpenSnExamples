@@ -1,0 +1,23 @@
+{
+  "case": "mid",
+  "ranks": 4,
+  "keff": 1.0043083293971578,
+  "converged": true,
+  "iterations": 81,
+  "applied": 80,
+  "sweeps": 486,
+  "skipped": 0,
+  "source_change": 1.2630465908497164e-08,
+  "cells": 1317516,
+  "coarse_cells": 21122,
+  "balance": {
+    "absorption_rate": 75478.38870582497,
+    "production_rate": 75582.84569734924,
+    "inflow_rate": 11626.324895980568,
+    "outflow_rate": 11730.781887523379,
+    "balance": -1.853108244631585e-08
+  },
+  "seconds": 4574.7233946340275,
+  "groups": 70,
+  "nested": false
+}

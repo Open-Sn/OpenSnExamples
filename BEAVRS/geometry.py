@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 The OpenSn Authors <https://open-sn.github.io/opensn/>
+# SPDX-License-Identifier: MIT
+
+"""BEAVRS quarter geometry, cm. The origin is the central guide tube."""
+from pathlib import Path
+
+import numpy as np
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+PITCH = 1.25984
+WIDTH = 21.50364
+G8_CASES = ("g8", "g8_p1")
+
+
+def pin_edges():
+    return [0.0] + [(i + 0.5) * PITCH for i in range(8)] + [WIDTH / 2]
+
+
+def core_edges():
+    # Pin-sized cells, assigning the interassembly water gap to the outer pins.
+    edges = pin_edges()
+    for index in range(1, 8):
+        edges.extend(index * WIDTH + (i - 7.5) * PITCH for i in range(16))
+        edges.append((index + 0.5) * WIDTH)
+    start = edges[-1]
+    count = round((213.6561 - start) / PITCH)
+    edges.extend(np.linspace(start, 213.6561, count + 1)[1:].tolist())
+    edges[-1] += 1.0
+    return edges
+
+
+def assembly_layers(case, max_width=6.0):
+    """Retain every material interface. Move only the bank D rod interiors."""
+    if case not in ("assembly228", "assembly213", *G8_CASES):
+        raise ValueError(f"Unknown assembly {case}")
+    filename = f"{case}_map.npz" if case in G8_CASES else "material_map.npz"
+    with np.load(ASSETS / filename) as data:
+        edges = data["axial_edges_cm"]
+        blocks = data["block_ids"]
+    if case == "assembly213":
+        # The 228-step mesh resolves the steel tip and all three AIC pin rings.
+        # Shift their two horizontal interfaces down by 15 steps. All other
+        # interfaces, including the top of the fuel, stay fixed.
+        tip, absorber = 400.63804, 402.50804
+        shift = 15 * 1.58193
+        steel = blocks[np.searchsorted(edges, 401.) - 1]
+        aic = blocks[np.searchsorted(edges, 405.) - 1]
+        rods = steel == 2
+        old = edges
+        edges = old.copy()
+        for plane in (tip, absorber):
+            index, = np.flatnonzero(abs(edges - plane) < 1.e-8)
+            edges[index] = plane - shift
+        edges.sort()
+        centers = (edges[1:] + edges[:-1]) / 2
+        blocks = blocks[np.searchsorted(old, centers) - 1]
+        blocks[np.ix_(centers >= tip - shift, rods)] = steel[rods]
+        blocks[np.ix_(centers >= absorber - shift, rods)] = aic[rods]
+    z = [0.]
+    for lo, hi in zip(edges, edges[1:]):
+        n = int(np.ceil((hi - lo) / max_width))
+        z.extend(np.linspace(lo, hi, n + 1)[1:].tolist())
+    return z, edges, blocks

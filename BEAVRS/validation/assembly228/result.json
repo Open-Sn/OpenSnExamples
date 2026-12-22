@@ -1,0 +1,23 @@
+{
+  "case": "assembly228",
+  "groups": 70,
+  "nested": false,
+  "ranks": 4,
+  "keff": 0.9909276444372872,
+  "converged": true,
+  "iterations": 85,
+  "applied": 81,
+  "sweeps": 170,
+  "skipped": 3,
+  "source_change": 9.229459719077963e-08,
+  "cells": 453464,
+  "coarse_cells": 7047,
+  "balance": {
+    "absorption_rate": 100775.35441062885,
+    "production_rate": 100776.93573528131,
+    "inflow_rate": 453326.94865962747,
+    "outflow_rate": 453328.5299836906,
+    "balance": 5.867751768917628e-07
+  },
+  "seconds": 2394.1399184489856
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAVRS · Midplane pin power</title>
+<style>
+__CSS__
+canvas{aspect-ratio:1;cursor:crosshair;touch-action:manipulation;margin:14px auto}
+#local{max-width:344px}
+button{padding:9px 13px}
+#location{font-variant-numeric:tabular-nums}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#stats output{font-size:clamp(15px,2.3vw,22px)}
+#stats p{font-size:13px}
+#assembly{color:#50ddc3}
+#position{min-height:22px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="over">BEAVRS &nbsp; / &nbsp; MIDPLANE &nbsp; / &nbsp; 220–230 CM</div>
+<h1>Pin power across the core</h1></div>
+<nav aria-label="Quantity">
+<button id="sn" aria-pressed="true">OpenSn</button>
+<button id="mc" aria-pressed="false">OpenMC</button>
+<button id="diff" aria-pressed="false">Difference</button>
+</nav>
+</header>
+<section>
+<article>
+<div class="row"><h2>Quarter core</h2><p>Choose an assembly</p></div>
+<canvas id="core" tabindex="0" aria-label="Quarter core. Select an assembly or use the arrow keys."></canvas>
+<div class="row"><p>H8 at the origin</p><p>+x right &nbsp; / &nbsp; +y up</p></div>
+</article>
+<article>
+<div class="row"><h2 id="assembly"></h2><p>Choose a pin</p></div>
+<canvas id="local" tabindex="0" aria-label="Assembly. Select a fuel pin or use the arrow keys."></canvas>
+<div class="row"><p id="position"></p><p id="location"></p></div>
+<hr>
+<div id="stats" aria-live="polite">
+<div><p>OpenSn</p><output id="s"></output></div>
+<div><p>OpenMC</p><output id="m"></output></div>
+<div><p>Difference</p><output id="d"></output></div>
+</div>
+<p id="sigma"></p>
+</article>
+</section>
+<div class="row"><h2 id="label"></h2><p id="formula"></p></div>
+<div class="scale" id="scale" style="margin-top:10px"></div>
+<div class="ticks" id="ticks"></div>
+<p>Each pin is normalized to the mean over 50,952 fuel pins. OpenMC tallies are averaged over distinct
+mirror images. The enlarged lattice reflects pins across the core centerlines where needed.
+The maps use uniform pin spacing. Coordinates include the narrow gaps between assemblies.</p>
+</main>
+<script>
+"use strict";
+const data=__POWER__;
+const el=id=>document.getElementById(id);
+const heat=["#233878","#2365ae","#188f9f","#57c589","#dce459","#ffb344","#ff704e"];
+const diverging=["#3c80d5","#a1cbff","#f2f3e7","#ffa761","#ce483d"];
+const grid=new Map(data.ij.map(([x,y],i)=>[128*y+x,i]));
+const index=(x,y)=>grid.get(Math.abs(y)*128+Math.abs(x));
+const diff=data.sn.map((s,i)=>100*(s/data.mc[i]-1));
+const signed=x=>(x<0?"−":"+")+Math.abs(x).toFixed(2)+"%";
+const center=i=>Math.floor((i+8)/17);
+const cm=i=>center(i)*data.width+(i-center(i)*17)*data.pitch;
+let mode="sn", x=0,y=0,u=1,v=0, colors;
+function setup(){
+  const delta=mode==="diff",palette=delta?diverging:heat;
+  const min=delta?-data.radius:0,max=delta?data.radius:1.8;
+  el("label").textContent=delta?"Relative difference (%)":"Relative pin power";
+  el("formula").textContent=delta?"100 × (OpenSn / OpenMC − 1)":"1.0 = full-core mean";
+  el("scale").style.background="linear-gradient(90deg,"+palette.join(",")+")";
+  el("ticks").replaceChildren(...palette.map((_,i)=>{
+    const tick=document.createElement("span");
+    tick.textContent=Number((min+(max-min)*i/(palette.length-1)).toFixed(2));
+    return tick;
+  }));
+  const rgb=palette.map(c=>c.slice(1).match(/../g).map(t=>parseInt(t,16)));
+  colors=(delta?diff:data[mode]).map(value=>{
+    const r=Math.min(1,Math.max(0,(value-min)/(max-min)))*(palette.length-1);
+    const a=Math.min(palette.length-2,Math.floor(r));
+    return "rgb("+rgb[a].map((q,j)=>Math.round(q+(r-a)*(rgb[a+1][j]-q))).join(",")+")";
+  });
+  for(const id of ["sn","mc","diff"])el(id).setAttribute("aria-pressed",id===mode);
+  draw();
+}
+function canvas(id,count){
+  const node=el(id);
+  const pitch=Math.ceil(Math.min(2,devicePixelRatio)*node.clientWidth/count);
+  node.width=node.height=pitch*count;
+  const ctx=node.getContext("2d");
+  ctx.scale(pitch,pitch);
+  return ctx;
+}
+function draw(){
+  const c=canvas("core",128),local=canvas("local",17);
+  data.ij.forEach(([i,j],k)=>{c.fillStyle=colors[k];c.fillRect(i,127-j,1,1);});
+  c.strokeStyle="#ffffff";c.lineWidth=.78;
+  const left=Math.max(0,x*17-8);
+  c.strokeRect(left+.4,128-y*17-9+.4,x===0?8.2:16.2,y===0?8.2:16.2);
+  for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){
+    const k=index(17*x+a,17*y+b);
+    if(k===undefined)continue;
+    local.beginPath();local.arc(8.5+a,8.5-b,.415,0,Math.PI*2);
+    local.fillStyle=colors[k];local.fill();
+    if(a===u&&b===v){local.lineWidth=.12;local.strokeStyle="#fff";local.stroke();}
+  }
+  const i=x*17+u,j=y*17+v,k=index(i,j);
+  el("assembly").textContent="Assembly "+"HGFEDCBA"[x]+(8-y);
+  el("position").textContent="Pin offset ("+u+", "+v+")";
+  el("location").textContent="("+cm(i).toFixed(2)+", "+cm(j).toFixed(2)+") cm";
+  el("s").textContent=data.sn[k].toFixed(4);
+  el("m").textContent=data.mc[k].toFixed(4);
+  el("d").textContent=signed(diff[k]);
+  el("sigma").textContent="OpenMC tally standard error ≈ "+data.error[k].toFixed(2)+"%";
+}
+function choose(a,b,i,j){
+  if(a<0||a>7||b<0||b>7||Math.abs(i)>8||Math.abs(j)>8)return;
+  if(index(17*a+i,17*b+j)===undefined)return;
+  x=a;y=b;u=i;v=j;draw();
+}
+for(const id of ["sn","mc","diff"])el(id).onclick=()=>{mode=id;setup();};
+for(const id of ["core","local"]){
+  const node=el(id),core=id==="core",n=core?128:17;
+  node.onpointerdown=e=>{
+    const i=Math.floor(n*e.offsetX/node.clientWidth),j=n-1-Math.floor(n*e.offsetY/node.clientHeight);
+    if(core){
+      const a=center(i),b=center(j);
+      if(index(i,j)===undefined)choose(a,b,1,0);
+      else choose(a,b,i-17*a,j-17*b);
+    } else choose(x,y,i-8,j-8);
+  };
+  node.onkeydown=e=>{
+    const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const [a,b]=step;
+    if(core)choose(x+a,y+b,u,v);
+    else for(let d=1;d<=16;d++){
+      const i=u+a*d,j=v+b*d;
+      if(Math.abs(i)>8||Math.abs(j)>8)break;
+      if(index(x*17+i,y*17+j)!==undefined){choose(x,y,i,j);break;}
+    }
+  };
+}
+window.addEventListener("resize",draw);
+setup();
+</script>
+</body>
+</html>
