@@ -37,6 +37,7 @@ def main():
                str(Path(__file__).resolve().with_name("beavrs.py")), "--suppress-color"]
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                VTK_SMP_MAX_THREADS="2")
+    env["BEAVRS_P0"] = "0"
     env["BEAVRS_PIN_POWER"] = "1" if args.pin_power else "0"
     env["BEAVRS_NESTED"] = "1" if args.nested else "0"
     env["BEAVRS_GROUPS"] = str(args.groups)

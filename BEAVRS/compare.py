@@ -43,8 +43,14 @@ class AccuracyError(ValueError):
     """A completed solve missed the requested OpenMC agreement."""
 
 
-def check(result, case, groups=70, nested=False):
-    """Return signed delta-k in pcm and the neutron imbalance per produced neutron."""
+def check_transport(result, case, groups=70, nested=False, p0=False):
+    """Check transport convergence independently of the eigenvalue reference."""
+    if result.get("p0", False) is not p0:
+        raise ValueError(f"Wrong scattering model for {case}")
+    if case not in ("assembly213", "assembly228") and result.get("xs_source") != "1d":
+        raise ValueError(f"Missing 1D cross section provenance for {case}")
+    if not 0 < result["keff"] < math.inf:
+        raise ValueError(f"Invalid k for {case}")
     if result["nested"] is not nested:
         raise ValueError(f"Unexpected energy grid for {case}")
     if result["groups"] != groups:
@@ -63,6 +69,12 @@ def check(result, case, groups=70, nested=False):
     residual = (production - table["absorption_rate"] - leakage) / production
     if not abs(residual) <= 1.e-5:
         raise ValueError(f"{case} relative neutron imbalance {residual:.3g} exceeds 1e-5")
+    return residual
+
+
+def check(result, case, groups=70, nested=False):
+    """Return signed delta-k in pcm and the neutron imbalance per produced neutron."""
+    residual = check_transport(result, case, groups, nested)
     delta = 1.e5 * (result["keff"] - reference(case)[0])
     if not abs(delta) <= 200:
         raise AccuracyError(f"{case} differs from OpenMC by {delta:+.2f} pcm (limit 200)")

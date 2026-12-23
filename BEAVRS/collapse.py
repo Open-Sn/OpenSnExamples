@@ -68,8 +68,7 @@ def collapse(source, target, flux, edges):
 def casmo_edges(source):
     """Snap the core CASMO-70 structure to SHEM-361, retaining the entire energy range."""
     energies = source.attrs["group structure"][::-1]
-    with h5py.File(ASSETS / "core.h5") as core:
-        target = core.attrs["group structure"][::-1]
+    target = np.loadtxt(ASSETS / "casmo70.txt")[::-1]
     edges = [0] + [int(np.argmin(abs(energies - e))) for e in target[1:-1]] + [361]
     if len(edges) != 71 or min(np.diff(edges)) <= 0:
         raise ValueError("Cannot resolve the CASMO-70 bands on the source grid")
@@ -78,7 +77,8 @@ def casmo_edges(source):
 
 def generate(prefix, grid):
     fine, spectra = {"h8": ("assembly361.h5", "spectra.npz"),
-                     "g8": ("g8_361.h5", "g8_spectra.npz")}[prefix]
+                     "g8": ("g8_361.h5", "g8_spectra.npz"),
+                     "outer": ("outer_361.h5", "outer_spectra.npz")}[prefix]
     output = "assembly.h5" if (prefix, grid) == ("h8", "24") else f"{prefix}_{grid}.h5"
     with (h5py.File(ASSETS / fine) as source,
           np.load(ASSETS / spectra) as weights,
@@ -97,3 +97,4 @@ if __name__ == "__main__":
     for assembly in ("h8", "g8"):
         for bounds in ("70", "24", "nested70"):
             generate(assembly, bounds)
+    generate("outer", "70")

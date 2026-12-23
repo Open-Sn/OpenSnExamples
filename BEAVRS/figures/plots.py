@@ -141,7 +141,9 @@ def polygons(filename):
 
 
 def geometry():
-    fig = plate("Pin-resolved geometry and the coarse mesh", 7.7)
+    from geometry import PITCH, pin_edges
+
+    fig = plate("Quarter core and G8 assembly meshes", 7.7)
     ax = fig.add_axes([.076, .178, .403, .68])
     core(ax)
     ax.set_title("Quarter core  /  tip elevation", size=14)
@@ -152,11 +154,14 @@ def geometry():
     colors = {11: GOLD, 15: MINT, 16: "#224660", 7: "#91a5b9", 2: "#c4d5e3"}
     zoom.add_collection(PolyCollection(verts, facecolors=[colors.get(b, BG) for b in blocks],
                                        edgecolors=BG, linewidths=.16))
-    for v in [0, *[(i + .5) * 1.25984 for i in range(8)], 10.75182]:
+    for v in pin_edges():
         zoom.axvline(v, lw=.65, color=FG, alpha=.85)
         zoom.axhline(v, lw=.65, color=FG, alpha=.85)
+    # Outline exactly the four sites in the refinement comparison.
+    zoom.add_patch(Rectangle((4.5 * PITCH, 2.5 * PITCH), 2 * PITCH, 2 * PITCH,
+                             fill=False, edgecolor=FG, linewidth=2.5, zorder=3))
     zoom.set(xlim=(0, 10.75182), ylim=(0, 10.75182), aspect="equal", xlabel="x  (cm)")
-    zoom.set_title("G8  /  transport mesh and CMFD overlay", size=14)
+    zoom.set_title("G8  /  3D base mesh and CMFD overlay", size=14)
     labels = [(.06, "1.6% fuel", BLUE), (.219, "2.4% fuel", GOLD), (.373, "3.1% fuel", RED),
               (.53, "Poison", MINT), (.675, "Water", "#386283"), (.812, "Structures", "#91a5b9")]
     for x, name, c in labels:
@@ -167,6 +172,37 @@ def geometry():
 radii = {int(v.get("id")): float(v.get("coeffs").split()[-1])
          for v in ET.parse(ROOT / "reference/g8.xml").findall("geometry/surface")
          if v.get("type") == "z-cylinder"}
+
+
+def refinement():
+    from geometry import PITCH
+
+    fig = plate("G8 transverse mesh at 225 cm", 6.3)
+    for x, base, title in [(.044, "g8", "8 sectors"), (.363, "g8_16", "16 sectors"),
+                           (.682, "g8_fine", "16 sectors with fuel refinement")]:
+        ax = fig.add_axes([x, .217, .276, .566])
+        verts, ids = polygons(base + ".vtu")
+        with np.load(ASSETS / (base + "_map.npz")) as m:
+            blocks = m["block_ids"][np.searchsorted(m["axial_edges_cm"], 225.) - 1, ids]
+        colors = {11: GOLD, 15: MINT, 16: "#224660", 7: "#91a5b9", 2: "#c4d5e3"}
+        ax.add_collection(PolyCollection(verts, facecolors=[colors.get(b, BG) for b in blocks],
+                                         edgecolors=BG, linewidths=.48))
+        for i in [4.5, 5.5, 6.5]:
+            ax.axvline(i * PITCH, lw=.95, color=FG)
+            ax.axhline((i - 2) * PITCH, lw=.95, color=FG)
+        for i, j, radius in [(5, 3, .39218), (6, 3, .42672)]:
+            ax.add_patch(Circle((i * PITCH, j * PITCH), radius, fill=False,
+                                ec="white", lw=1.2, ls=(0, (2, 2))))
+        ax.set(xlim=(4.48 * PITCH, 6.52 * PITCH), ylim=(2.48 * PITCH, 4.52 * PITCH),
+               aspect="equal")
+        ax.set_title(title, size=13)
+        ax.axis("off")
+        fig.text(x, .16, f"{len(ids):,} polygons per quarter assembly", size=12, color=SOFT)
+    for x, name, c in [(.045, "Fuel", GOLD), (.16, "Glass", MINT), (.275, "Water", "#386283"),
+                       (.405, "Metal", "#91a5b9")]:
+        key(fig, x, .07, name, c)
+    fig.text(.535, .06, "Dashed lines trace the physical fuel and glass radii", size=12)
+    save(fig, "refinement")
 
 
 def read_result(folder, case):
@@ -180,9 +216,10 @@ def comparison():
     refs["g8_p1"] = refs["g8"]
     fig = plate("Eigenvalue differences from continuous-energy OpenMC", 6.1)
     ax = fig.add_axes([.17, .19, .765, .59])
-    ax.axvspan(-200, 0, color=MINT, alpha=.065)
+    ax.axvspan(-200, 200, color=MINT, alpha=.065)
     ax.axvline(-200, color=SOFT, lw=1.5, ls=(0, (3, 3)))
     ax.axvline(0, color=FG, lw=1)
+    points = []
     for i, (name, label) in enumerate(NAMES.items()):
         ref, sigma = refs[name]
         paths = [("validation", MINT, "o", 0), ("validation24", GOLD, "s", -.24),
@@ -194,16 +231,17 @@ def comparison():
             if not (ROOT / folder / name / "result.json").exists():
                 continue
             value = (read_result(folder, name)["keff"] - ref) * 1.e5
+            points.append(value)
             ax.errorbar(value, i + offset, xerr=sigma, color=c, fmt=marker, lw=1.7,
                         markersize=7, capsize=3)
             if not offset:
                 ax.text(value + sigma + 12, i, f"{value:+.1f}".replace("-", "−"), color=c,
                         va="center", size=12, weight="bold")
         ax.axhline(i + .5, color=RULE, lw=.6)
-    ax.set_xlim(-470, 4)
+    ax.set_xlim(min(-220, min(points) - 40), max(4, max(points) + 95))
     ax.set_ylim(len(NAMES) - .46, -.46)
     ax.set_yticks(range(len(NAMES)), labels=list(NAMES.values()))
-    ax.set_xticks([-450, -400, -350, -300, -250, -200, -150, -100, -50, 0])
+    ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(nbins=10))
     ax.set_xlabel("100,000 × (OpenSn k − OpenMC k)    [pcm]", labelpad=9)
     ax.grid(axis="x", alpha=.45)
     ax.tick_params(axis="y", length=0, pad=14)
@@ -231,7 +269,7 @@ def convergence():
         key(fig, .05 + .19 * i, .832, NAMES[case], c)
     for ax, label in zip(axs, ("Relative change in k", "Fission source change")):
         ax.set_title(label, size=14)
-        ax.set(xlim=(0, 87), xlabel="Power iteration")
+        ax.set(xlim=(0, history["iteration"].max() + 2), xlabel="Power iteration")
         ax.set_xticks([0, 20, 40, 60, 80])
         ax.grid(which="major", alpha=.65)
         ax.yaxis.set_major_locator(mpl.ticker.LogLocator(base=10, numticks=7))
@@ -427,7 +465,8 @@ def elevations():
 
 
 if __name__ == "__main__":
-    plots = {"g8": cover, "geometry": geometry, "comparison": comparison,
+    plots = {"refinement": refinement, "g8": cover,
+             "geometry": geometry, "comparison": comparison,
              "convergence": convergence, "resonance": resonance,
              "elevations": elevations, "midplane": core_power, "axial": axial}
     parser = argparse.ArgumentParser(description=__doc__)

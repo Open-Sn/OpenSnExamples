@@ -1,0 +1,24 @@
+{
+  "case": "g8_slice8",
+  "groups": 70,
+  "nested": false,
+  "ranks": 4,
+  "keff": 0.974626335954115,
+  "converged": true,
+  "iterations": 34,
+  "applied": 33,
+  "sweeps": 136,
+  "skipped": 0,
+  "source_change": 2.9096012595142334e-09,
+  "cells": 5283,
+  "coarse_cells": 81,
+  "balance": {
+    "absorption_rate": 371.3062374125576,
+    "production_rate": 371.3062374125558,
+    "inflow_rate": 1563.8613246676107,
+    "outflow_rate": 1563.8613246676107,
+    "balance": -1.8189894035458565e-12
+  },
+  "seconds": 21.23410723701818,
+  "xs_source": "1d"
+}

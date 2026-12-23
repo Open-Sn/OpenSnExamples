@@ -1,0 +1,10 @@
+{
+  "case": "g8_slice",
+  "keff": 0.976334829245111,
+  "std_dev": 0.00018744089825358442,
+  "seed": 76561397,
+  "particles": 25000,
+  "batches": 950,
+  "inactive": 150,
+  "version": "0.16.0"
+}

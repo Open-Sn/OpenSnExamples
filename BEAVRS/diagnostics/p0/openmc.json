@@ -1,0 +1,12 @@
+{
+  "case": "assembly228",
+  "groups": 70,
+  "order": 0,
+  "keff": 0.9905889853263853,
+  "std_dev": 0.00010399557487135089,
+  "seed": 7139081,
+  "particles": 50000,
+  "batches": 1600,
+  "inactive": 600,
+  "version": "0.16.0"
+}

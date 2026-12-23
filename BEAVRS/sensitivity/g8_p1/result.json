@@ -1,23 +1,24 @@
 {
   "case": "g8_p1",
   "groups": 70,
+  "nested": true,
   "ranks": 4,
-  "keff": 0.9671028200885771,
+  "keff": 0.9670596346778224,
   "converged": true,
-  "iterations": 81,
-  "applied": 76,
-  "sweeps": 162,
-  "skipped": 4,
-  "source_change": 8.934928085452029e-08,
+  "iterations": 80,
+  "applied": 79,
+  "sweeps": 160,
+  "skipped": 0,
+  "source_change": 8.947501290106149e-08,
   "cells": 459095,
   "coarse_cells": 7290,
   "balance": {
-    "absorption_rate": 114637.38230141353,
-    "production_rate": 114639.55583460364,
-    "inflow_rate": 487308.6992324553,
-    "outflow_rate": 487310.87276508525,
-    "balance": 5.760808310384391e-07
+    "absorption_rate": 115193.40931228534,
+    "production_rate": 115195.56263214826,
+    "inflow_rate": 489659.6333676157,
+    "outflow_rate": 489661.7866867913,
+    "balance": 7.131528105830398e-07
   },
-  "seconds": 2052.2985351389507,
-  "nested": true
+  "seconds": 1390.1854772479855,
+  "xs_source": "1d"
 }

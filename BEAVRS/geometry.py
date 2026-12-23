@@ -61,3 +61,27 @@ def assembly_layers(case, max_width=6.0):
         n = int(np.ceil((hi - lo) / max_width))
         z.extend(np.linspace(lo, hi, n + 1)[1:].tolist())
     return z, edges, blocks
+
+
+def fuel_offsets():
+    """Return the 264 fuel sites as (x, y) offsets in units of pin pitch."""
+    tubes = {(i, j) for i in (0, 3, 6) for j in (0, 3, 6)} - {(6, 6)}
+    tubes.add((5, 5))
+    return np.array([(i, j) for j in range(-8, 9) for i in range(-8, 9)
+                     if (abs(i), abs(j)) not in tubes])
+
+
+def pin_centers(case, names=None):
+    offsets = fuel_offsets()
+    if case == "assembly228":
+        return PITCH * offsets[np.all(offsets >= 0, axis=1)]
+    if case != "mid" or names is None:
+        raise ValueError("Pin centers require H8 at 228 steps or a midplane block list")
+    sites = []
+    for name in names:
+        if "radial 0: Fuel" in name:
+            label = name.split("[")[-1].rstrip("]").replace("_", "")
+            center = WIDTH * np.array(["HGFEDCBA".index(label[0]), 8 - int(label[1])])
+            xy = center + PITCH * offsets
+            sites.extend(map(tuple, np.round(xy[np.all(xy >= 0, axis=1)], 6)))
+    return np.array(sorted(sites))

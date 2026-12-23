@@ -3,6 +3,7 @@
 
 """Extract the two OpenMC power comparisons from the supplied models' statepoints."""
 import argparse
+import json
 from contextlib import chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,14 +12,13 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import openmc
 
-REFERENCE = Path(__file__).resolve().parent / "reference"
+from geometry import ASSETS, pin_centers
 
 
 def midplane(folder, last):
     import openmc.lib
 
-    with np.load(REFERENCE / "mid_power.npz") as reference:
-        xy = reference["xy"]
+    xy = pin_centers("mid", json.loads((ASSETS / "blocks.json").read_text()))
     with openmc.StatePoint(folder / f"statepoint.{last}.h5", autolink=False) as sp:
         tallies = {t.name: (t.mean.ravel(), t.std_dev.ravel()) for t in sp.tallies.values()
                    if t.name.startswith("pin-power ")}

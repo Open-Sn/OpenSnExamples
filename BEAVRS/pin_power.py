@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from geometry import ASSETS, PITCH, assembly_layers
+from geometry import ASSETS, PITCH, assembly_layers, pin_centers
 
 
 def is_fuel(name):
@@ -19,18 +19,14 @@ def tally(problem, case, rank):
     from pyopensn.post import VolumePostprocessor
 
     if case == "mid":
-        # Only the coordinates of the tally boxes are needed from the reference.
-        with np.load(ASSETS.parent / "reference/mid_power.npz") as data:
-            xy = data["xy"]
         names = json.loads((ASSETS / "blocks.json").read_text())
+        xy = pin_centers(case, names)
         fuel = [i for i, name in enumerate(names) if is_fuel(name)]
         bounds = [dict(infz=True)]
         z = [220., 230.]
     else:
         # The H8 guide sites are omitted. Each tally is one full transport layer.
-        with np.load(ASSETS.parent / "reference/assembly228_power.npz") as data:
-            y, x = np.nonzero(data["power"].sum(axis=0)[8:, 8:])
-        xy = PITCH * np.column_stack([x, y])
+        xy = pin_centers(case)
         fuel = [10]
         z = [v for v in assembly_layers(case)[0] if 36.748 <= v <= 402.508]
         bounds = [dict(zmin=a, zmax=b) for a, b in zip(z, z[1:])]
