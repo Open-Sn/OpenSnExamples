@@ -5,16 +5,17 @@ Figures of the ICF target chamber example, in light and dark versions, written t
 
 Inputs are the outputs of the other scripts: the OpenSn results of chamber.py (prefixes, each
 with a label), the OpenMC reference (openmc_reference.py), the semi-analytic uncollided flux
-(uncollided_reference.py) and the libraries. For example:
+(uncollided_reference.py) and the library. For example:
 
-    python3 make_figures.py --openmc openmc_seed20261113/results.json \\
-        --opensn chamber_4g_fine:"4 groups, fine mesh" \\
-        chamber_64g_coarse:"64 groups, coarse mesh" \\
-        --sn-only chamber_4g_fine_sn_only.json
+    python3 make_figures.py --openmc openmc_reference_results.json \\
+        --opensn chamber_fine:"fine mesh, 512 directions" \\
+        chamber_medium:"medium mesh, 144 directions" \\
+        --sn-only chamber_medium_sn_only.json
 
-Figures: geometry, cross-sections, profiles (the three line-outs), regions (differences with
-OpenMC in each block), spectra, maps (total flux in the half-plane of azimuth 45 degrees) and,
-with --sn-only, sn-only (ray effects of a discrete-ordinates point source).
+Figures: geometry, cross-sections (total cross sections of the library), profiles (the three
+line-outs), regions (differences with OpenMC in each block), spectra, maps (total flux in the
+half-plane of azimuth 45 degrees, for the first run given) and, with --sn-only, sn-only (ray
+effects of a discrete-ordinates point source, against every run given).
 """
 
 import argparse
@@ -194,9 +195,8 @@ def spectra_figure(theme, out, mode, openmc, runs):
         steps(ax, mean / lethargy, edges, color=theme["text"], linewidth=1.2, label="OpenMC")
         for k, (label, results, _) in enumerate(runs):
             groups = np.asarray(results["regions"][block]["flux"])
-            run_edges = edges if len(groups) == len(mean) else results["group_edges_eV"]
-            steps(ax, groups / lethargy_widths(run_edges), run_edges,
-                  color=theme["series"][k], linewidth=1.2, label=label)
+            steps(ax, groups / lethargy, edges, color=theme["series"][k], linewidth=1.2,
+                  label=label)
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xlim(1.0e-3, 2.0e7)
@@ -238,6 +238,7 @@ def maps_figure(theme, out, mode, openmc, runs):
     axes[2].set_xlabel("distance from the z axis (cm)")
     colorbar = fig.colorbar(mesh, ax=axes[2], fraction=0.046)
     colorbar.ax.tick_params(colors=theme["secondary"], labelsize=8)
+    colorbar.set_label("OpenSn / OpenMC", color=theme["secondary"])
     for ax in axes:
         ax.grid(False)
     save(fig, out, "maps", mode)
@@ -246,7 +247,6 @@ def maps_figure(theme, out, mode, openmc, runs):
 def sn_only_figure(theme, out, mode, openmc, runs, sn_only):
     """Discrete ordinates alone against uncollided + collided, beyond the shield along the port
     axis and across its beam, on a linear scale so that negative values show."""
-    label, results, _ = runs[0]
     fig, axes = figure(theme, 1, 2, figsize=(11.0, 4.0))
     for ax, line in zip(axes, ("port", "arc")):
         x = np.asarray(geometry.line_points()[line][0])
@@ -256,15 +256,19 @@ def sn_only_figure(theme, out, mode, openmc, runs, sn_only):
         mean, error = (np.asarray(v) for v in openmc["total"]["lines"][line])
         ax.errorbar(mc_x[mc_keep], mean[mc_keep], yerr=error[mc_keep], fmt="o", markersize=3,
                     color=theme["text"], label="OpenMC")
-        ax.plot(x[keep], np.asarray(results["lines"][line]).sum(axis=1)[keep],
-                color=theme["series"][0], linewidth=1.5, label=f"uncollided + collided, {label}")
+        for k, (label, results, _) in enumerate(runs):
+            ax.plot(x[keep], np.asarray(results["lines"][line]).sum(axis=1)[keep],
+                    color=theme["series"][k], linewidth=1.5,
+                    label=f"uncollided + collided, {label}")
+        directions = sn_only["quadrature"]["n_polar"] * sn_only["quadrature"]["n_azimuthal"]
         ax.plot(x[keep], np.asarray(sn_only["lines"][line]).sum(axis=1)[keep],
-                color=theme["series"][1], linewidth=1.5, label="discrete ordinates alone")
+                color=theme["series"][len(runs)], linewidth=1.5,
+                label=f"discrete ordinates alone, {directions} directions")
         ax.axhline(0.0, color=theme["secondary"], linewidth=0.8)
         ax.set_xlabel("angle to the port axis (degrees)" if line == "arc" else "radius (cm)")
         ax.set_title(LINE_TITLES[line], fontsize=9)
     axes[0].set_ylabel("total flux per source neutron (1/cm²)")
-    legend(axes[1], theme, loc="upper right")
+    legend(axes[0], theme, loc="upper right")
     save(fig, out, "sn-only", mode)
 
 
@@ -274,11 +278,9 @@ def main():
     parser.add_argument("--openmc", required=True)
     parser.add_argument("--opensn", nargs="+", required=True, metavar="PREFIX:LABEL")
     parser.add_argument("--exact", default="uncollided_reference.json")
-    parser.add_argument("--provenance", default="provenance/materials.json")
     parser.add_argument("--sn-only", default=None)
-    parser.add_argument("--libraries", nargs="+", default=[
-        "64 groups P3:materials_64g_p3.h5",
-        "4 groups P0, transport corrected:materials_4g_p0tc.h5"])
+    parser.add_argument("--libraries", nargs="+", default=["64 groups P3:materials_64g_p3.h5"],
+                        metavar="LABEL:FILE")
     parser.add_argument("--out", default="assets")
     args = parser.parse_args()
 
@@ -286,15 +288,11 @@ def main():
         openmc = json.load(stream)
     with open(args.exact) as stream:
         exact = json.load(stream)
-    with open(args.provenance) as stream:
-        coarse_edges = json.load(stream)["settings"]["few_group_edges_eV"]
     runs = []
     for item in args.opensn:
         prefix, label = item.split(":", 1)
         with open(f"{prefix}_results.json") as stream:
             results = json.load(stream)
-        if len(results["regions"][BLOCKS[0]]["flux"]) < 64:
-            results["group_edges_eV"] = coarse_edges
         with open(f"{prefix}_uncollided.json") as stream:
             uncollided = json.load(stream)
         runs.append((label, results, uncollided))

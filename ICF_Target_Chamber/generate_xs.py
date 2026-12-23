@@ -7,40 +7,28 @@ OpenMC tallies the cross sections of each material in the chamber itself, the mo
 openmc_reference.py with its 14.1 MeV point source, so each material is weighted by its own
 spectrum in the problem: the wall by the flux just outside the cavity, the shield by the flux
 slowing down and being absorbed in borated concrete, the air by what leaks from the shield and
-streams through the ports. From the same run the script writes three libraries:
+streams through the ports. The script writes materials_64g_p3.h5: the 64 groups of the Tokamak
+and ICF hohlraum examples, with P3 scattering and no transport correction. Group 0 is the
+source group, 13.84 to 14.191 MeV.
 
-- materials_64g_p3.h5: the 64 groups of the Tokamak and ICF hohlraum examples, with P3
-  scattering and no transport correction;
-- materials_4g_p0.h5: 4 groups whose edges are 4 of the 65 edges of the 64-group structure,
-  so that the 64-group results of OpenMC collapse exactly onto them, with P0 scattering. Group
-  0 is the source group of the 64-group structure, 13.84 to 14.191 MeV, so its total cross
-  section is that at 14.1 MeV and the uncollided flux keeps its meaning;
-- materials_4g_p0tc.h5: the same with the extended transport correction: in each group g the
-  within-group P1 moment sigma_1,g->g, when positive, is subtracted from the total cross
-  section and from the within-group P0 moment. The transfers between groups and the
-  absorption are unchanged. This changes the total cross section of group 0, so the
-  "uncollided" flux of this library is attenuated by a smaller cross section.
-
-The 4-group libraries are condensed from the 64-group tallies with the flux of each material
-(openmc.mgxs.Library.get_condensed_library).
-
-Each library holds, for each material, the total and absorption cross sections and the
+The library holds, for each material, the total and absorption cross sections and the
 scattering matrices. The scattering matrices are neutron-production matrices from OpenMC's
 consistent estimator: they count both neutrons of an (n,2n) reaction, so the P0 scattering
 cross section is the total minus the absorption plus the (n,2n) cross section. The
 (n,2n), (n,gamma) and (n,alpha) cross sections are added as the datasets n2n, ngamma and
 nalpha. A "void" entry with zero cross sections is used for the cavity and the ports.
 
-The script also writes provenance/materials.json, with the statistics of the libraries, the
+The script also writes provenance/materials.json, with the statistics of the library, the
 first group that receives upscattering (the groupsets of chamber.py start a new groupset
-there), and the SHA-256 of every input and output, including the nuclear data files.
+there), and the SHA-256 of every input and output, including the nuclear data files. The
+library and the provenance file are written next to this script, and the OpenMC run in
+xs_generation/ there, whatever the current directory.
 
 Set OPENMC_CROSS_SECTIONS to the cross_sections.xml file of the ENDF/B-VIII.0 library, then:
 
-    python3 generate_xs.py --particles 10000000 --batches 50 --threads 24
+    python3 generate_xs.py --particles 4000000 --batches 50 --threads 24
 
-A run that is interrupted restarts from its last statepoint. With --edges the 4-group edges
-can be changed and the libraries rewritten from the finished run without running OpenMC again.
+A run that is interrupted restarts from its last statepoint.
 """
 
 import argparse
@@ -49,7 +37,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -65,16 +52,13 @@ import openmc_reference as reference
 LEGENDRE_ORDER = 3
 MGXS_TYPES = ["total", "absorption", "consistent scatter matrix", "consistent nu-scatter matrix"]
 REACTIONS = {"(n,2n)": "n2n", "(n,gamma)": "ngamma", "(n,a)": "nalpha"}
-# Default edges (eV) of the 4-group library, a subset of the 64-group edges: the source group,
-# the fast group down to 0.117 MeV, the slowing-down group down to 167 eV, and a low group that
-# holds every upscattering (in the chamber spectra, the highest group that receives
-# upscattering in the 64-group library is the one from 61 to 167 eV, in the concrete).
-COARSE_EDGES_EV = [0.0, 167.02, 116790.0, 13840000.0, 14191000.0]
 CHECKPOINT_BATCHES = 10
-RUN_DIR = Path("xs_generation")
-LIBRARIES = {"64g_p3": "materials_64g_p3.h5", "4g_p0": "materials_4g_p0.h5",
-             "4g_p0tc": "materials_4g_p0tc.h5"}
-PROVENANCE = Path("provenance") / "materials.json"
+# Everything is written next to this script, where chamber.py reads the library and the
+# provenance file.
+HERE = Path(__file__).resolve().parent
+RUN_DIR = HERE / "xs_generation"
+LIBRARY = HERE / "materials_64g_p3.h5"
+PROVENANCE = HERE / "provenance" / "materials.json"
 
 
 def sha256(path):
@@ -156,46 +140,6 @@ def export(library, output):
     return data
 
 
-def rewrite_moments(source, output, order, correct):
-    """Copy a library, keeping the scattering moments 0 to order.
-
-    With correct=True, the within-group moment order + 1 of each group, when positive, is
-    subtracted from the total cross section and from the within-group moments 0 to order (the
-    extended transport correction). Return the largest correction relative to the total cross
-    section, by material.
-    """
-    shutil.copyfile(source, output)
-    largest = {}
-    with h5py.File(output, "r+") as library:
-        for name, material in library.items():
-            if not isinstance(material, h5py.Group):
-                continue
-            old_order = int(material.attrs["order"])
-            material.attrs["order"] = order
-            for temperature in material.values():
-                if "scatter_data" not in temperature:
-                    continue
-                data = temperature["scatter_data"]
-                total = temperature["total"][()]
-                g_min, g_max = data["g_min"][()], data["g_max"][()]
-                pairs = [(gi, go) for gi in range(len(total))
-                         for go in range(g_min[gi] - 1, g_max[gi])]
-                moments = data["scatter_matrix"][()].reshape(len(pairs), old_order + 1)
-                correction = np.zeros(len(total))
-                if correct:
-                    for k, (gi, go) in enumerate(pairs):
-                        if gi == go:
-                            correction[gi] = max(moments[k, order + 1], 0.0)
-                    for k, (gi, go) in enumerate(pairs):
-                        if gi == go:
-                            moments[k, :order + 1] -= correction[gi]
-                temperature["total"][...] = total - correction
-                del data["scatter_matrix"]
-                data.create_dataset("scatter_matrix", data=moments[:, :order + 1].ravel())
-                largest[name] = float(np.max(correction / np.where(total > 0, total, 1.0)))
-    return largest
-
-
 def statistics(library, data):
     """Return the statistical quality and the properties of each material of a library."""
     result = {}
@@ -244,41 +188,26 @@ def nuclear_data_record(materials_xml):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--particles", type=int, default=10000000, help="Histories per batch")
+    parser.add_argument("--particles", type=int, default=4000000, help="Histories per batch")
     parser.add_argument("--batches", type=int, default=50)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--threads", type=int, default=None, help="OpenMP threads")
     parser.add_argument("--processes", type=int, default=1,
                         help="MPI processes, for an OpenMC built with MPI (mpiexec -n)")
-    parser.add_argument("--edges", type=float, nargs="+", default=COARSE_EDGES_EV,
-                        help="Edges (eV) of the few-group library, a subset of the 64 groups")
     args = parser.parse_args()
-    edges = sorted(args.edges)
-    missing = [e for e in edges if not any(np.isclose(e, reference.GROUP_EDGES_EV, rtol=1e-9,
-                                                      atol=0.0) | (e == 0.0))]
-    if missing:
-        raise ValueError(f"few-group edges {missing} are not edges of the 64 groups")
 
     model, library = build_model(args.particles, args.batches, args.seed)
     statepoint, seconds = run(model, args.threads, args.processes)
     with openmc.StatePoint(statepoint) as sp:
         library.load_from_statepoint(sp)
 
-    fine = export(library, LIBRARIES["64g_p3"])
-    coarse = library.get_condensed_library(openmc.mgxs.EnergyGroups(edges))
-    coarse_p3 = RUN_DIR / "materials_4g_p3.h5"
-    coarse_data = export(coarse, coarse_p3)
-    corrections = {
-        "4g_p0": rewrite_moments(coarse_p3, LIBRARIES["4g_p0"], 0, correct=False),
-        "4g_p0tc": rewrite_moments(coarse_p3, LIBRARIES["4g_p0tc"], 0, correct=True),
-    }
+    data = export(library, LIBRARY)
 
-    here = Path(__file__).resolve().parent
     version = subprocess.run(["openmc", "--version"], capture_output=True, text=True)
     record = {
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "libraries_sha256": {name: sha256(path) for name, path in LIBRARIES.items()},
-        "generator_sha256": {name: sha256(here / name) for name in
+        "libraries_sha256": {"64g_p3": sha256(LIBRARY)},
+        "generator_sha256": {name: sha256(HERE / name) for name in
                              ("generate_xs.py", "openmc_reference.py", "chamber_geometry.py")},
         "openmc_python_version": openmc.__version__,
         "openmc_executable_version": version.stdout.strip(),
@@ -286,12 +215,7 @@ def main():
         "settings": {
             "mgxs_types": MGXS_TYPES, "reactions": REACTIONS,
             "legendre_order": LEGENDRE_ORDER, "transport_correction": None,
-            "group_edges_eV": reference.GROUP_EDGES_EV, "few_group_edges_eV": edges,
-            "few_group_transport_correction": {
-                "file": LIBRARIES["4g_p0tc"],
-                "correction": "extended transport correction with the within-group P1 "
-                              "moment, negative values set to zero",
-                "largest_correction_relative_to_total": corrections["4g_p0tc"]},
+            "group_edges_eV": reference.GROUP_EDGES_EV,
             "temperature_K": reference.TEMPERATURE,
             "source_energy_eV": reference.SOURCE_ENERGY,
             "particles_per_batch": args.particles, "batches": args.batches,
@@ -299,8 +223,7 @@ def main():
         "inputs_sha256": {name: sha256(RUN_DIR / name) for name in
                           ("geometry.xml", "materials.xml", "settings.xml", "tallies.xml")},
         "statepoint_sha256": sha256(statepoint),
-        "materials_64g": statistics(library, fine),
-        "materials_4g": statistics(coarse, coarse_data),
+        "materials_64g": statistics(library, data),
     }
     PROVENANCE.parent.mkdir(exist_ok=True)
     PROVENANCE.write_text(json.dumps(record, indent=2) + "\n")
@@ -310,7 +233,7 @@ def main():
               f"{values['total_relative_std_dev_max']:.2e}  closure "
               f"{values['collision_closure_max']:.1e}  first upscatter group "
               f"{values['first_upscatter_group']}")
-    print(f"Wrote {', '.join(LIBRARIES.values())} and {PROVENANCE}")
+    print(f"Wrote {LIBRARY} and {PROVENANCE}")
 
 
 if __name__ == "__main__":

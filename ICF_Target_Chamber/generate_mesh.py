@@ -20,9 +20,9 @@ flux falls by a factor of several hundred across a few centimetres. A ray from t
 the angle g to the axis of a port of radius rho leaves the port at the radius rho / sin(g):
 it stays in the port through the wall and the shield when sin(g) < rho / 550, and crosses all
 of both when sin(g) > rho / 500. Beyond the shield the edge of the beam is therefore near the
-cone at the distance rho t / 525 from the axis, t being the coordinate along the axis. The
-cell size is P within 3 cm of that cone, and of the cylinder of the port for t < 525 cm, and
-grows by 0.3 cm per cm away from it, for t > 470 cm.
+cone at the distance rho t / 525 from the axis, t being the coordinate along the axis. For
+t > 470 cm, the cell size is P within 3 cm of the beam edge (the port cylinder for t < 525 cm,
+the cone beyond it) and grows by 0.3 cm per cm farther away.
 
 The faces of the mesh are flat, so the mesh approximates the spheres and cylinders. The
 script compares the volume of each block with the exact one, checks that no tetrahedron is
@@ -34,7 +34,8 @@ installation; another build of Gmsh, even of the same version, can give a slight
 one. For example:
 
     python3 generate_mesh.py --size 20 --out chamber_coarse.msh
-    python3 generate_mesh.py --size 10 --port-size 5 --out chamber_fine.msh
+    python3 generate_mesh.py --size 15 --out chamber_medium.msh
+    python3 generate_mesh.py --size 10 --port-size 3 --out chamber_fine.msh
 """
 
 import argparse

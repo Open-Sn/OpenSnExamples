@@ -1,9 +1,8 @@
 {
   "created_utc": "2026-11-14T05:42:48.379038+00:00",
+  "note": "The run of generate_xs.py recorded here also wrote two 4-group libraries, which were later removed from the example; their entries were removed from this record, and generate_xs.py no longer writes them. generator_sha256 is that of the scripts at the time of the run.",
   "libraries_sha256": {
-    "64g_p3": "91c81dfe91eac9eee5b80d51efc070e2ad0825c054b5dbb5e28bc2d6b762b3c9",
-    "4g_p0": "44cfa290813d7edfac54f81056392a415d516783be3e19a767a41b9282cd4d33",
-    "4g_p0tc": "6afe085027e53e603c4fd55e6fd1905c0dc3bf863c40a4433cafab3159bae6d9"
+    "64g_p3": "91c81dfe91eac9eee5b80d51efc070e2ad0825c054b5dbb5e28bc2d6b762b3c9"
   },
   "generator_sha256": {
     "generate_xs.py": "0f6cc0db646c71b189c79fb3b7a41393fbc422fd3d454050feafe7ed257cb970",
@@ -151,23 +150,6 @@
       13840000.0,
       14191000.0
     ],
-    "few_group_edges_eV": [
-      0.0,
-      167.02,
-      116790.0,
-      13840000.0,
-      14191000.0
-    ],
-    "few_group_transport_correction": {
-      "file": "materials_4g_p0tc.h5",
-      "correction": "extended transport correction with the within-group P1 moment, negative values set to zero",
-      "largest_correction_relative_to_total": {
-        "air": 0.28733680649157417,
-        "aluminum": 0.27767721188176553,
-        "borated_concrete": 0.3298572522612971,
-        "void": 0.0
-      }
-    },
     "temperature_K": 293.6,
     "source_energy_eV": 14100000.0,
     "particles_per_batch": 4000000,
@@ -798,83 +780,6 @@
       "groups_with_total_relative_std_dev_above_1_percent": 7,
       "collision_closure_max": 1.693493376372864e-12,
       "first_upscatter_group": 55
-    }
-  },
-  "materials_4g": {
-    "aluminum": {
-      "total_xs": [
-        0.10387117296808193,
-        0.19221016441893427,
-        0.12806794266404165,
-        0.09240671868277488
-      ],
-      "absorption_xs": [
-        0.012869703811912981,
-        0.0013697833323053962,
-        0.00016655551018850847,
-        0.0011492169631342035
-      ],
-      "flux_spectrum": [
-        0.15491374297292568,
-        0.5063849979565018,
-        0.24738404220299906,
-        0.09131721686757328
-      ],
-      "total_relative_std_dev_max": 0.00036039680518402397,
-      "total_relative_std_dev_median": 0.00013727251896843406,
-      "groups_with_total_relative_std_dev_above_1_percent": 0,
-      "collision_closure_max": 2.8314135111376816e-11,
-      "first_upscatter_group": null
-    },
-    "borated_concrete": {
-      "total_xs": [
-        0.1231938639243591,
-        0.24499858803278685,
-        0.4837375956797182,
-        0.5876275735167429
-      ],
-      "absorption_xs": [
-        0.018526297881901126,
-        0.004005961761899344,
-        0.0032428979442362146,
-        0.07452704582062691
-      ],
-      "flux_spectrum": [
-        0.1005957632139324,
-        0.48903857656232097,
-        0.26930338217233146,
-        0.1410622780514152
-      ],
-      "total_relative_std_dev_max": 0.0001698817316181657,
-      "total_relative_std_dev_median": 7.899274570723739e-05,
-      "groups_with_total_relative_std_dev_above_1_percent": 0,
-      "collision_closure_max": 5.745149601226125e-14,
-      "first_upscatter_group": 2
-    },
-    "air": {
-      "total_xs": [
-        7.889866420254831e-05,
-        9.844091452534906e-05,
-        0.00034489926380974967,
-        0.0004321465527251492
-      ],
-      "absorption_xs": [
-        1.1013372848185544e-05,
-        6.733568204236268e-06,
-        2.3147854868570992e-07,
-        5.189755198701735e-06
-      ],
-      "flux_spectrum": [
-        0.30063654764008174,
-        0.4836891399117013,
-        0.14502011556201652,
-        0.07065419688620028
-      ],
-      "total_relative_std_dev_max": 0.0012913200587237057,
-      "total_relative_std_dev_median": 0.0006658214242325764,
-      "groups_with_total_relative_std_dev_above_1_percent": 0,
-      "collision_closure_max": 1.6936651476860166e-12,
-      "first_upscatter_group": null
     }
   }
 }

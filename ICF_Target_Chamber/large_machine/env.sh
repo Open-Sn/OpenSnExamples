@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Settings shared by the job scripts of this directory. Edit the lines marked CHANGE_ME.
 
-# The directory of the example (ICF_Target_Chamber), where the libraries and scripts are.
+# The directory of the example (ICF_Target_Chamber), where the library and the scripts are.
 export EXAMPLE_DIR=${EXAMPLE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 # Where the runs write their files; a scratch file system is best (CHANGE_ME).
 export RUN_DIR=${RUN_DIR:-$EXAMPLE_DIR/large_runs}
@@ -23,9 +23,11 @@ export VISIT=${VISIT:-visit}
 export MESH=${MESH:-chamber_h10p3}           # file name without .msh
 export MESH_SIZE=${MESH_SIZE:-10}            # generate_mesh.py --size
 export PORT_SIZE=${PORT_SIZE:-3}             # generate_mesh.py --port-size
-export LIBRARY=${LIBRARY:-64g_p3}
-export N_POLAR=${N_POLAR:-6}                 # 6 x 24 = 144 directions
+# 6 x 24 = 144 directions. The run of the parent README used N_POLAR=16 and N_AZIMUTHAL=32
+# (512 directions) on 10 nodes with 96 ranks each; the node counts in the job scripts are
+# sized for 144 directions.
+export N_POLAR=${N_POLAR:-6}
 export N_AZIMUTHAL=${N_AZIMUTHAL:-24}
 export GROUPSET_SIZE=${GROUPSET_SIZE:-0}
 export GMRES_RESTART=${GMRES_RESTART:-5}
-export PREFIX=${PREFIX:-chamber_${LIBRARY}_${MESH}_$((N_POLAR * N_AZIMUTHAL))}
+export PREFIX=${PREFIX:-${MESH}_$((N_POLAR * N_AZIMUTHAL))}

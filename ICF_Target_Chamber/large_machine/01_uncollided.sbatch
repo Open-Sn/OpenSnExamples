@@ -14,6 +14,6 @@ source "${SLURM_SUBMIT_DIR:-$(dirname "$0")}/env.sh"
 cd "$RUN_DIR"
 export OPENSN_NUM_THREADS=1
 $LAUNCH "$OPENSN" -i "$EXAMPLE_DIR/chamber.py" --suppress-color \
-    --py "mesh_file=\"$MESH.msh\"" --py "library=\"$LIBRARY\"" --py "stage=\"uncollided\"" \
+    --py "mesh_file=\"$MESH.msh\"" --py "stage=\"uncollided\"" \
     --py "prefix=\"$PREFIX\"" --py n_polar=$N_POLAR --py n_azimuthal=$N_AZIMUTHAL \
     > "$PREFIX.uncollided.log" 2>&1

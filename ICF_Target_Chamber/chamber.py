@@ -17,48 +17,51 @@ Stages, selected with the argument stage:
 
 - "uncollided": the uncollided flux of the source, ray traced from every cell through the
   material hull of the mesh, with the conservation correction, on any number of ranks. Writes
-  <prefix>_uncollided.h5, read by the collided stage, and <prefix>_uncollided.json, with the
-  flux and reaction rates in each block and the flux along the line-outs.
+  <prefix>_uncollided.h5, read by the collided stage, <prefix>_uncollided.json,
+  <prefix>_uncollided.pvtu and <prefix>_uncollided_diagnostics.h5.
 - "collided": the collided flux, by discrete ordinates, with the first collisions of the
   uncollided flux as its source; the result is the total flux, collided plus uncollided.
   Writes <prefix>_results.json and <prefix>_flux.pvtu.
-
-The JSON files hold the flux and reaction rates in each block, the flux along the line-outs of
-chamber_geometry.line_points, and the flux on a 10 cm (r, z) grid in the half-plane of azimuth
-45 degrees, all per neutron of the whole source and by group.
 - "all" (default): both, one after the other.
 - "sn_only": the same problem by discrete ordinates alone, with the point source of strength
   1/8 in the octant and no uncollided flux, to show the ray effects that the uncollided flux
   removes. Writes <prefix>_sn_only.json.
 
+The JSON files hold the flux and reaction rates in each block, the flux along the line-outs of
+chamber_geometry.line_points, and the flux on a 10 cm (r, z) grid in the half-plane of azimuth
+45 degrees, all per neutron of the whole source and by group.
+
+The cross sections are those of materials_64g_p3.h5: 64 groups, P3 scattering.
+
 Other arguments, options of the console (opensn --py name=value); with the Python module,
 python3 chamber.py runs with the defaults:
 
-    mesh_file     mesh of generate_mesh.py (default "chamber_coarse.msh")
-    library       "4g_p0tc" (default), "4g_p0" or "64g_p3": materials_<library>.h5
+    mesh_file     mesh of generate_mesh.py (default "chamber_coarse.msh", 61,368 tetrahedra,
+                  which is committed as chamber_coarse.msh.gz: gunzip -k chamber_coarse.msh.gz)
     n_polar, n_azimuthal   Gauss-Legendre-Chebyshev product quadrature (default 6 and 24,
                   144 directions)
-    prefix        prefix of the output files (default "chamber_<library>")
-    groupset_size 64 groups only: split the groups without upscattering into groupsets of at
-                  most this many groups (default 0: one groupset); the GMRES vectors of a
-                  groupset are copies of its flux moments, so smaller groupsets need less memory
-    gmres_restart GMRES restart length of the 64-group groupsets (default 5)
+    prefix        prefix of the output files (default "chamber")
+    groupset_size split the groups without upscattering into groupsets of at most this many
+                  groups (default 0: one groupset)
+    gmres_restart GMRES restart length of the groupsets (default 5)
     conservation_correction  uncollided stage: False keeps the flux projected from the ray-traced
                   values, without the cell-wise conservation correction (default True); the
                   collided stage needs the corrected flux
 
 For example, on 32 ranks:
 
-    mpiexec -n 32 opensn -i chamber.py --py mesh_file=\\"chamber_fine.msh\\" \\
-        --py library=\\"4g_p0tc\\"
+    mpiexec -n 32 opensn -i chamber.py --py mesh_file=\\"chamber_medium.msh\\" \\
+        --py prefix=\\"chamber_medium\\"
 
-The 4-group P0 libraries use one groupset solved by GMRES. The 64-group P3 library uses the
-groups without upscattering (one groupset, or several with groupset_size) and the thermal
-groups that have it, sharing one quadrature, each groupset solved by GMRES. No neutron goes
-back to an earlier groupset, so one pass over the groupsets gives the solution; OpenSn
-recognizes this and stops after it. Source iteration is not used: with scattering ratios up to
-0.99 and no diffusion acceleration (the cavity is a void), it converges by about 7% per
-iteration here.
+chamber_coarse.py, the weekly regression test, runs this input on the coarse mesh with fewer
+directions.
+
+The groups without upscattering (0 to 49) form one groupset, or several with groupset_size,
+and the groups that receive upscattering (50 to 63) another; the groupsets share one
+quadrature and each is solved by GMRES. No neutron goes back to an earlier groupset, so one
+pass over the groupsets gives the solution; OpenSn recognizes this and stops after it. Source
+iteration is not used: the within-group scattering ratio reaches 0.93 (aluminum, group 51) and
+the void cavity rules out diffusion synthetic acceleration.
 """
 
 import json
@@ -92,8 +95,6 @@ import chamber_geometry as geometry
 
 if "mesh_file" not in globals():
     mesh_file = "chamber_coarse.msh"
-if "library" not in globals():
-    library = "4g_p0tc"
 if "n_polar" not in globals():
     n_polar = 6
 if "n_azimuthal" not in globals():
@@ -101,7 +102,7 @@ if "n_azimuthal" not in globals():
 if "stage" not in globals():
     stage = "all"
 if "prefix" not in globals():
-    prefix = f"chamber_{library}"
+    prefix = "chamber"
 if "groupset_size" not in globals():
     groupset_size = 0  # 0: the groups without upscattering form one groupset
 if "gmres_restart" not in globals():
@@ -110,7 +111,8 @@ if "conservation_correction" not in globals():
     conservation_correction = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIBRARY_FILE = os.path.join(HERE, f"materials_{library}.h5")
+LIBRARY = "64g_p3"
+LIBRARY_FILE = os.path.join(HERE, f"materials_{LIBRARY}.h5")
 TEMPERATURE = 293.6
 MATERIALS = {"void": [1], "aluminum": [2], "borated_concrete": [3], "air": [4]}
 REACTIONS = ["absorption", "n2n", "ngamma", "nalpha"]
@@ -138,11 +140,10 @@ def load_cross_sections():
 
 
 def first_upscatter_group(num_groups):
-    """First group that receives upscattering, from the provenance of the libraries."""
+    """First group that receives upscattering, from the provenance of the library."""
     with open(os.path.join(HERE, "provenance", "materials.json")) as stream:
         record = json.load(stream)
-    key = "materials_64g" if num_groups == 64 else "materials_4g"
-    groups = [m["first_upscatter_group"] for m in record[key].values()
+    groups = [m["first_upscatter_group"] for m in record["materials_64g"].values()
               if m["first_upscatter_group"] is not None]
     return min(groups) if groups else num_groups
 
@@ -237,18 +238,15 @@ def compute_uncollided(grid, xs_map, num_groups, scattering_order):
 def make_groupsets(num_groups, scattering_order):
     quadrature = GLCProductQuadrature3DXYZ(n_polar=n_polar, n_azimuthal=n_azimuthal,
                                            scattering_order=scattering_order)
-    if num_groups <= 8:
-        return [{"groups_from_to": (0, num_groups - 1), "angular_quadrature": quadrature,
-                 "inner_linear_method": "petsc_gmres", "gmres_restart_interval": 30,
-                 "l_abs_tol": 1.0e-8, "l_max_its": 500}], {}
     cut = first_upscatter_group(num_groups)
     size_down = groupset_size if groupset_size > 0 else cut
     ranges = [(first, min(first + size_down, cut) - 1) for first in range(0, cut, size_down)]
     if cut < num_groups:
         ranges.append((cut, num_groups - 1))
     # Source iteration converges too slowly here: the within-group scattering ratio reaches 0.93
-    # and the void cavity rules out diffusion acceleration. GMRES converges in a few tens of
-    # iterations; its Krylov vectors are copies of the groupset's flux moments.
+    # (aluminum, group 51) and the void cavity rules out diffusion synthetic acceleration. GMRES
+    # converges in a few tens of iterations; its Krylov vectors are copies of the groupset's
+    # flux moments.
     groupsets = [{"groups_from_to": r, "angular_quadrature": quadrature,
                   "inner_linear_method": "petsc_gmres", "gmres_restart_interval": gmres_restart,
                   "l_abs_tol": 1.0e-8, "l_max_its": 500} for r in ranges]
@@ -286,8 +284,8 @@ def compute_collided(grid, xs_map, num_groups, scattering_order, sn_only=False):
     production = balance["production_rate"]
     # ComputeLeakage holds the collided outflow through OUTER, by group. The balance table
     # counts the outgoing current of a reflecting face as both an outflow and an inflow, so
-    # the net leakage is the outflow minus the inflow; it also holds the uncollided outflow,
-    # which is all in group 0.
+    # its outflow minus its inflow is the total net leakage through OUTER, collided plus
+    # uncollided; the uncollided part, all in group 0, is the difference from ComputeLeakage.
     leakage = np.asarray(problem.ComputeLeakage(["OUTER"])["OUTER"])
     collided_leakage = leakage.sum()
     if not sn_only:
@@ -297,6 +295,7 @@ def compute_collided(grid, xs_map, num_groups, scattering_order, sn_only=False):
         "production_rate": production,
         "balance": {k: float(v) for k, v in balance.items()},
         "relative_balance": balance["balance"] / production,
+        "converged": bool(solver.IsConverged()),
         "leakage_groups": (leakage * scale).tolist(),
         "collided_leakage": collided_leakage * scale,
         "regions": per_source(region_values(problem, num_groups), scale),
@@ -305,7 +304,7 @@ def compute_collided(grid, xs_map, num_groups, scattering_order, sn_only=False):
         "seconds": solve_seconds, "ranks": size,
         "quadrature": {"n_polar": n_polar, "n_azimuthal": n_azimuthal},
         "groupsets": [list(g["groups_from_to"]) for g in groupsets],
-        "library": library, "mesh_file": mesh_file,
+        "library": LIBRARY, "mesh_file": mesh_file,
     }
     name = f"{prefix}_sn_only" if sn_only else f"{prefix}_results"
     if rank == 0:

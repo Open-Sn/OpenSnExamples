@@ -115,8 +115,9 @@ def exact_flux(points, sigma_t, strength=1.0):
 
 
 def half_cylinder_volume(radius, sphere_radius):
-    """Volume of the part t > 0 of an infinite cylinder of a radius through the centre,
-    inside a sphere: the integral of 2 pi s sqrt(R^2 - s^2) ds from 0 to the radius."""
+    """Volume of the half (t > 0, t along the axis) of an infinite cylinder of the given radius
+    whose axis passes through the centre, inside a sphere of radius R = sphere_radius: the
+    integral of 2 pi s sqrt(R^2 - s^2) ds from 0 to the radius."""
     return 2.0 * math.pi / 3.0 * (sphere_radius**3 - (sphere_radius**2 - radius**2)**1.5)
 
 

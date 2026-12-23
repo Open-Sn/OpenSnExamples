@@ -37,7 +37,7 @@ test/run_tests -d test/python/modules/linear_boltzmann_solvers/transport_uncolli
 ## B. Get the example
 
 ```
-git clone -b icf-chamber https://github.com/ragusa/OpenSnExamples.git
+git clone https://github.com/Open-Sn/OpenSnExamples.git
 cd OpenSnExamples/ICF_Target_Chamber
 conda env create -f environment.yml        # creates the environment "chamber"
 ```
@@ -46,7 +46,7 @@ conda env create -f environment.yml        # creates the environment "chamber"
 - Without the optional OpenMC step (section F), any Python works if it has `gmsh==4.15.2`,
   `numpy`, `h5py` and `matplotlib`.
 - The repository already holds:
-  - the cross-section libraries (`materials_*.h5`);
+  - the cross-section library (`materials_64g_p3.h5`);
   - the OpenMC reference (`openmc_reference_results.json`);
   - the semi-analytic uncollided flux (`uncollided_reference.json`).
 
@@ -62,47 +62,44 @@ conda env create -f environment.yml        # creates the environment "chamber"
    - `OPENMC_CROSS_SECTIONS`: only for section F.
 2. In the `#SBATCH` header of every `*.sbatch` file, set `--account` and `--partition`.
 
-The other variables of `env.sh` set the production run: the `--size 10 --port-size 3` mesh,
-the 64-group P3 library, and 6 × 24 = 144 directions.
+The other variables of `env.sh` set the production run: the `--size 10 --port-size 3` mesh and
+6 × 24 = 144 directions. The run of the README of the example used `N_POLAR=16` and
+`N_AZIMUTHAL=32` (512 directions) on 10 nodes with 96 ranks each; the node counts in the job
+scripts are sized for 144 directions.
 
-## D. Acceptance test: reproduce a committed result (about 5 minutes on 32 cores)
+## D. Acceptance test: reproduce a committed result (about 10 minutes on 32 cores)
 
 This checks the build of section A before you spend allocation on it. From
 `ICF_Target_Chamber`, on one node:
 
 ```
-python generate_mesh.py --size 15 --out chamber_coarse.msh
+gunzip -k chamber_coarse.msh.gz
 mpiexec -n 32 /path/to/build/python/opensn -i chamber.py \
-    --py mesh_file=\"chamber_coarse.msh\" --py library=\"4g_p0tc\" --py prefix=\"accept_4g_coarse\"
-python compare_openmc.py --openmc openmc_reference_results.json --opensn accept_4g_coarse \
-    --exact uncollided_reference.json --provenance provenance/materials.json
+    --py mesh_file=\"chamber_coarse.msh\" --py prefix=\"accept_coarse\"
+python compare_openmc.py --openmc openmc_reference_results.json --opensn accept_coarse
 ```
 
-The comparison should print these differences of the total flux with OpenMC:
-
-| Cavity and ports | Wall | Shield | Air | Leakage |
-|---|---|---|---|---|
-| +8.4% | +7.9% | +2.0% | −23.4% | −21.6% |
-
-- These are the 4-group, coarse-mesh results of the README.
-- The number of ranks does not change them beyond about 1e-8.
-- The log of the collided stage must give a production rate of 0.125, which is one eighth of
-  the source.
-
-## E. Pilot of the 64-group library (recommended)
-
-Stage 2 with 64 groups has been measured only at 144 directions. To use another quadrature,
-first run the `--size 20` mesh (61,368 tetrahedra) on one node at that quadrature:
-
-- record the peak memory with `sacct -j <job> --format=JobID,Elapsed,MaxRSS`;
-- scale it by the number of tetrahedra.
-
-At 144 directions the pilot uses about 0.9 to 1.0 MB per tetrahedron. It gives these
-differences with OpenMC:
+On this mesh, the committed coarse mesh of 61,368 tetrahedra, with 144 directions, the
+comparison should print these differences of the total flux with OpenMC:
 
 | Cavity and ports | Wall | Shield | Air | Leakage |
 |---|---|---|---|---|
 | +0.3% | −1.2% | +1.1% | −8.0% | −7.8% |
+
+- These are the results of the README of the example for the coarse mesh.
+- The number of ranks does not change them beyond about 1e-8.
+- The log of the collided stage must give a production rate of 0.125, which is one eighth of
+  the source.
+
+## E. Pilot at another quadrature (recommended)
+
+Stage 2 has been measured at 144, 256 and 512 directions ([README.md](README.md)). To use
+another quadrature, first run the mesh of section D on one node at that quadrature (`--py
+n_polar=... --py n_azimuthal=...`):
+
+- read the peak memory at the end of the OpenSn log ("Total peak host memory usage"), or
+  record it with `sacct -j <job> --format=JobID,Elapsed,MaxRSS`;
+- scale it by the number of tetrahedra.
 
 ## F. Production
 
@@ -125,18 +122,17 @@ What to expect:
 - **Stage 1 (uncollided):** short, minutes at most. It holds about 74 kB per tetrahedron.
   Rank 0 gathers the whole file before writing it, so the node of rank 0 needs tens of GB of
   headroom.
-- **Stage 2 (collided):** about 1.2 to 1.3 TB in total for 1.3 M tetrahedra at 144
-  directions.
-  - This is the measured 0.9 to 1.0 MB per tetrahedron, extrapolated.
-  - Eight nodes of 256 GB are the minimum; the script asks for 16.
+- **Stage 2 (collided):** at 144 directions it was not run at this size.
+  - The memory measured on the smaller meshes, scaled to 1.3 M tetrahedra, is
+    0.8 to 0.85 TB ([README.md](README.md)); the script asks for 16 nodes.
   - The wall time was not measured at this size. It should be well under the 12 h limit; this
     is an estimate.
-  - Measured at 512 directions (16 x 32): 3.85 TB and 1 h 47 min on 10 nodes with 960 ranks
-    (see [README.md](README.md)).
+  - Measured at 512 directions (16 × 32), with an earlier version of OpenSn: 3.85 TB and
+    1 h 47 min on 10 nodes with 960 ranks (see [README.md](README.md)).
 
 ### The optional OpenMC reference (step 3): read this first
 
-The committed reference (10^9 histories) is enough for the comparison, so step 3 is optional.
+The committed reference (1e9 histories) is enough for the comparison, so step 3 is optional.
 It is written for the machine where the example was developed. That machine had OpenMC 0.16.0
 built **without MPI**, with OpenMP threads, from conda-forge (`nodagmc_nompi`) or from a
 module. The OpenMC on your cluster may be built differently. Check these points:
@@ -154,9 +150,9 @@ module. The OpenMC on your cluster may be built differently. Check these points:
    `PATH`. Calling `$CHAMBER_PYTHON` does not put the conda environment's `openmc` there:
    activate the environment, or load your cluster's OpenMC module.
 3. **The nuclear data.** Use the ENDF/B-VIII.0 HDF5 library distributed by the OpenMC
-   project, the one used for the libraries and the committed reference. Another evaluation
+   project, the one used for the library and the committed reference. Another evaluation
    gives a reference that is not comparable.
-4. **Time.** 10^9 histories took 3.1 h on 30 threads. The 10^10 of the script would take
+4. **Time.** 1e9 histories took 3.1 h on 30 threads. The 1e10 of the script would take
    roughly 10 to 15 h on one node of 64 to 128 cores (an estimate), which exceeds the 12 h of
    the script on one node.
    - Either raise the time limit, or lower `--particles` or `--batches`.
@@ -176,19 +172,18 @@ Two scripts make the figures, written in light and dark versions to `$RUN_DIR/as
 
 **`./04_compare.sh`** prints the comparison with OpenMC, then runs `make_figures.py`
 (Matplotlib, no VisIt) on the fine run. It makes the same figures as the README of the
-example, with this run in place of the README's runs:
+example, except the sn-only figure, with this run alone:
 
 | File | Figure |
 |---|---|
 | `geometry-*.png` | the regions and the ports |
-| `cross-sections-*.png` | the total and absorption cross sections of the libraries |
+| `cross-sections-*.png` | the total cross sections of the library |
 | `profiles-*.png` | the flux along the three line-outs (port axis, shield, across a beam), OpenSn against OpenMC |
 | `regions-*.png` | the difference with OpenMC of the total flux in each block and of the leakage |
 | `spectra-*.png` | the flux spectrum in each block, OpenSn against OpenMC |
 | `maps-*.png` | the total flux in the half-plane of azimuth 45 degrees, OpenSn, OpenMC and their ratio |
 
-It takes seconds (4 s here for a 64-group run) and reads only the small JSON files of the
-run, so a login node is fine.
+It takes seconds and reads only the small JSON files of the run, so a login node is fine.
 
 **`./05_visit.sh`** (optional) renders `<prefix>_flux.pvtu` with VisIt (tested with VisIt
 3.5.0), through [../visit_figures.py](../visit_figures.py):
@@ -206,15 +201,15 @@ collided flux at 144 directions. Before running it:
 - run it on a compute node: the `.pvtu` of the fine 64-group run is several GB;
 - for a parallel engine, set `VISIT_ARGS="-np 32"`, for example.
 
-On a 1.3 M-tetrahedron, 4-group file, a serial engine took 12 s here. The fine 64-group file
-was not tried; we expect minutes (an estimate).
+The fine 64-group file has not been tried with a serial engine; expect minutes.
 
 `visit_figures.py --help`, run through `visit -nowin -cli -s`, lists the options:
 `--quantity flux` plots the flux itself, and `--min`, `--max` and `--range` set the color
 scale.
 
-To redraw the README figures with this run next to ours, we need the JSON files listed in
-section I.
+The figures of the README of the example show this run next to the medium-mesh run. To redraw
+them, copy `<prefix>_results.json` and `<prefix>_uncollided.json` to the directory of the
+example and follow its appendix.
 
 ## H. Checks
 
@@ -225,13 +220,13 @@ section I.
   On this mesh the differences should be at most about 0.15%; they are the faceting of the
   ports.
 
-## I. What to send back
+## I. Files to keep
 
 - `<prefix>.uncollided.log` and `<prefix>.collided.log`
-- `<prefix>_results.json`, `<prefix>_uncollided.json` and `<prefix>.comparison.txt`; with the
-  two JSON files we can redraw every figure of the README with this run
+- `<prefix>_results.json`, `<prefix>_uncollided.json` and `<prefix>.comparison.txt`; the two
+  JSON files are enough to redraw every figure and to print the comparison again
 - the `assets/` directory written by `04_compare.sh` and `05_visit.sh`
 - the output of `sacct -j <job> --format=JobID,Elapsed,MaxRSS,NNodes` for the mesh, stage-1
   and stage-2 jobs
 
-Do not send the `*.h5` and `*.pvtu` files: they are large and can be regenerated.
+The `*.h5` and `*.pvtu` files are large and can be regenerated.

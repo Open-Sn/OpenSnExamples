@@ -16,7 +16,7 @@ each in a light and a dark version, to the output directory:
 
 Run it with VisIt's command-line interface, without a window:
 
-    visit -nowin -cli -s visit_figures.py --pvtu chamber_4g_fine_flux.pvtu --out assets
+    visit -nowin -cli -s visit_figures.py --pvtu chamber_medium_flux.pvtu --out assets
 
 With many ranks, a parallel engine reads the pieces faster: add -np <ranks> before -s (it
 needs a VisIt built with MPI). The other options are listed by --help.
