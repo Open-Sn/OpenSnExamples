@@ -10,8 +10,6 @@ from mpi4py import MPI
 
 path = os.getcwd()
 
-sys.path.append("../../..")
-
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
@@ -23,8 +21,6 @@ from pyopensn.solver import (
     PowerIterationKEigenSolver,
     CMFDAcceleration,
 )
-from pyopensn.logvol import RCCLogicalVolume
-from pyopensn.post import VolumePostprocessor
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from casl_pin_power import compute_pin_powers  # noqa: E402 -- needs sys.path set up first
@@ -232,8 +228,7 @@ label_to_block_xs = {
 }
 pin_positions_csv = casl_mesh_dir / ('pin_positions_' + casename + '.csv')
 val_table = compute_pin_powers(
-    phys, RCCLogicalVolume, VolumePostprocessor, pin_positions_csv, label_to_block_xs,
-    lattice_csv.shape,
+    phys, pin_positions_csv, label_to_block_xs, lattice_csv.shape,
 )
 
 # Raw (pre-normalization) values, saved for regression testing (see check_pin_powers.py) --

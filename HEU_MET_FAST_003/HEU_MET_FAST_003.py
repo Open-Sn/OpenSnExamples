@@ -4,16 +4,12 @@
 HEU_MET_FAST_003 benchmark
 """
 
-import sys
-import os
 import numpy as np
 
 from mpi4py import MPI
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
-# Append parent directory to locate the pyopensn modules
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../")))
 from pyopensn.mesh import FromFileMeshGenerator, PETScGraphPartitioner
 from pyopensn.xs import MultiGroupXS
 from pyopensn.aquad import GLCProductQuadrature3DXYZ

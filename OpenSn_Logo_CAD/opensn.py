@@ -4,16 +4,11 @@
 OpenSn text in block example problem
 """
 
-import os
-import sys
-
 from mpi4py import MPI
 size = MPI.COMM_WORLD.size
 rank = MPI.COMM_WORLD.rank
 
-# Append parent directory to locate the pyopensn modules
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../")))
-from pyopensn.mesh import MeshGenerator, FromFileMeshGenerator
+from pyopensn.mesh import FromFileMeshGenerator
 from pyopensn.xs import MultiGroupXS
 from pyopensn.source import VolumetricSource
 from pyopensn.aquad import GLCProductQuadrature3DXYZ

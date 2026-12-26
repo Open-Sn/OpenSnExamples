@@ -29,3 +29,21 @@ A short description of each example is given below:
 - [Coiled Wire Electron-Photon](./Coiled_Wire_Electron_Photon/README.md):
     3D coupled photon-electron CSDA transport in an insulated copper coil, with
     energy and charge deposition and an OpenMC photon comparison
+
+## Running the examples
+
+Every input imports OpenSn from `pyopensn` and runs both in the OpenSn console and with the
+Python module. Run an input from its own directory. With the console:
+
+```sh
+mpirun -n 8 /path/to/opensn -i opensn.py
+```
+
+With the module, put the OpenSn build directory on `PYTHONPATH` if `pyopensn` is not installed:
+
+```sh
+export PYTHONPATH=/path/to/opensn/build${PYTHONPATH:+:$PYTHONPATH}
+mpirun -n 8 python3 opensn.py
+```
+
+The `-p` option that some examples use to change a setting is an option of the console.
