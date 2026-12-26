@@ -155,13 +155,14 @@ def summarize():
     print(f"H8 peak difference   {100 * (ps.max() / pm.max() - 1):+.4f}%")
     for name, values in (("OpenSn", ps), ("OpenMC", pm)):
         k, i = np.unravel_index(values.argmax(), values.shape)
-        print(f"{name} H8 peak   pin {i}, {edges[k]:.3f} to {edges[k+1]:.3f} cm, "
+        print(f"{name} H8 peak   pin {i}, {edges[k]:.3f} to {edges[k + 1]:.3f} cm, "
               f"power {values[k, i]:.6f}")
     print(f"H8 maximum error at or above mean power   {segment_error[pm >= 1].max():.4f}%")
     above = segment_error > 3
     if np.any(above):
         count = weights @ above.sum(axis=0)
-        print(f"H8 segments above 3% error   {count}, highest reference power {pm[above].max():.5f}")
+        print(f"H8 segments above 3% error   {count}, "
+              f"highest reference power {pm[above].max():.5f}")
     print(f"Midplane |error| above 1% and 2%   {(reflected > 1).sum()} and "
           f"{(reflected > 2).sum()} of {w.sum()}")
     print(f"99th percentile   {np.quantile(reflected, .99):.4f}%")

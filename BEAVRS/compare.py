@@ -72,7 +72,9 @@ def check(result, case):
     residual = check_transport(result, case)
     delta = 1.e5 * (result["keff"] - REFERENCES[case][0])
     if not abs(delta) < 50:
-        raise AccuracyError(f"{case} differs from OpenMC by {delta:+.2f} pcm (require |delta| < 50)")
+        raise AccuracyError(
+            f"{case} differs from OpenMC by {delta:+.2f} pcm (require |delta| < 50)"
+        )
     return delta, residual
 
 

@@ -210,7 +210,7 @@ def errors():
     ax.set_xticks(ticks, list("HGFEDCBA"))
     ax.set_yticks(ticks, list("87654321"))
     for x, y in np.unique((core_indices(xy) + 8) // 17, axis=0):
-        ax.add_patch(Rectangle((17*x - 8.5, 17*y - 8.5), 17, 17, fill=False,
+        ax.add_patch(Rectangle((17 * x - 8.5, 17 * y - 8.5), 17, 17, fill=False,
                                edgecolor=SOFT, lw=.45, alpha=.52))
     ax.text(.97, .93, f"{w[abs(delta) > 1].sum():,}", transform=ax.transAxes,
             ha="right", size=22, weight="bold")
@@ -222,15 +222,16 @@ def errors():
     mask = abs(delta) > 1
     chart.scatter(mc[mask], delta[mask], s=11, alpha=.85, c=delta[mask], cmap=colors,
                   norm=norm, edgecolors="none")
-    chart.set(xlim=(0, max(mc)*1.08), ylim=(-2.9, 2.9))
+    chart.set(xlim=(0, max(mc) * 1.08), ylim=(-2.9, 2.9))
     chart.text(.5, .50, "Within ±1%", color=SOFT, ha="center", transform=chart.transAxes)
     for idx in [delta.argmin(), delta.argmax()]:
-        x, y = (core_indices(xy)[idx]+8)//17
-        name = "HGFEDCBA"[x] + str(8-y)
+        x, y = (core_indices(xy)[idx] + 8) // 17
+        name = "HGFEDCBA"[x] + str(8 - y)
         chart.annotate(f"{name}   {delta[idx]:+.2f}%", xy=(mc[idx], delta[idx]),
                        xytext=(12, 9 if delta[idx] > 0 else -18), textcoords="offset points")
     for x, label, color in zip([.06, .23, .42, .605, .815],
-                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%", "+1% to +1.5%", "Above +1.5%"],
+                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%",
+                                "+1% to +1.5%", "Above +1.5%"],
                                colors.colors):
         key(fig, x, .055, label, color)
     save(fig, "errors")
@@ -239,26 +240,27 @@ def errors():
     z, s, m = intervals(sn, mc, w)
     fig = plate("H8 pin errors along the fuel column", 10)
     i, j = np.rint(xy.T / PITCH).astype(int)
-    for n, layer in enumerate([None, *reversed(range(len(z)-1))]):
+    for n, layer in enumerate([None, *reversed(range(len(z) - 1))]):
         if layer is None:
             a, b = (pin_factor(p.sum(0), w) for _, p in (sn, mc))
             title = "Integrated"
         else:
             a, b = s[layer], m[layer]
-            title = f"{z[layer]:.2f}–{z[layer+1]:.2f} cm"
-        d = 100 * (a/b - 1)
+            title = f"{z[layer]:.2f}–{z[layer + 1]:.2f} cm"
+        d = 100 * (a / b - 1)
         full = np.full((17, 17), np.nan)
         for sx in [-1, 1]:
             for sy in [-1, 1]:
-                full[8 + sy*j, 8 + sx*i] = d
-        panel = fig.add_axes([.051 + (n%5)*.19, .732 - (n//5)*.212, .123, .147])
+                full[8 + sy * j, 8 + sx * i] = d
+        panel = fig.add_axes([.051 + (n % 5) * .19, .732 - (n // 5) * .212, .123, .147])
         panel.imshow(full, origin="lower", cmap=colors, norm=norm, interpolation="nearest")
         panel.set_title(title, size=10.5, pad=6, loc="center")
-        panel.text(.5, -.14, f"{w[abs(d)>1].sum()} / 264    {d[abs(d).argmax()]:+.2f}%",
+        panel.text(.5, -.14, f"{w[abs(d) > 1].sum()} / 264    {d[abs(d).argmax()]:+.2f}%",
                    transform=panel.transAxes, ha="center", size=10, color=SOFT)
         panel.axis("off")
     for x, label, color in zip([.06, .23, .42, .605, .815],
-                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%", "+1% to +1.5%", "Above +1.5%"],
+                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%",
+                                "+1% to +1.5%", "Above +1.5%"],
                                colors.colors):
         key(fig, x, .032, label, color)
     save(fig, "intervals")
@@ -303,7 +305,7 @@ def fuel_ends():
             ax.scatter(values, y + offset + dy, s=14, c=color, alpha=.66, lw=0, zorder=3)
         ax.scatter(data["profile"][i], y, marker="D", s=56, c=GOLD, ec=BG, zorder=4)
         ax.axhline(y - .5, color=RULE, lw=.7)
-        text = f"{z[i]:.4f} – {z[i+1]:.4f}"
+        text = f"{z[i]:.4f} – {z[i + 1]:.4f}"
         fig.text(.048, yc, text, size=12, va="center")
         avg = np.average(data["mc"][i], weights=w)
         se = np.median(data["se"][i])

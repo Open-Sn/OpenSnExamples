@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 PITCH = 1.25984
 FUEL = .39218
 SEEDS = {"pin16": 63010003, "pin24": 63010011, "pin31": 63010012,
-         "poison": 63010015, "vessel": 63010008, "axial": 63020001, "baffle": 63010008, "absorber": 63020001}
+         "poison": 63010015, "vessel": 63010008, "axial": 63020001,
+         "baffle": 63010008, "absorber": 63020001}
 
 
 def radial(case):
@@ -214,7 +215,9 @@ def library(model, materials, edges=None):
     import openmc.mgxs as mgxs
 
     lib = mgxs.Library(model.geometry)
-    lib.energy_groups = mgxs.EnergyGroups(mgxs.GROUP_STRUCTURES["SHEM-361"] if edges is None else edges)
+    lib.energy_groups = mgxs.EnergyGroups(
+        mgxs.GROUP_STRUCTURES["SHEM-361"] if edges is None else edges
+    )
     lib.domain_type = "material"
     lib.domains = materials
     lib.by_nuclide = False

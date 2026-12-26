@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 
 ASSETS = Path(__file__).resolve().parent / "assets"
+
+
 def collapse(source, target, flux, edges):
     groups = len(edges) - 1
     restriction = np.eye(groups)[np.repeat(np.arange(groups), np.diff(edges))]
