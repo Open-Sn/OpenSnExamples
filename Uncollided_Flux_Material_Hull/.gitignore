@@ -1,0 +1,11 @@
+# Raw runs, reduced data, tables, figures and VisIt files: written by the scripts, not stored.
+runs/
+data/
+tables/
+figures/
+vtk/
+# Meshes made by make_meshes.sh; the mesh of the regression test is stored.
+meshes/*.msh
+meshes/*.obj
+!meshes/kobayashi_dog_leg_xfine.msh
+regression_blocks_th.msh
