@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAVRS · H8 pin power</title>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="over">BEAVRS &nbsp; / &nbsp; H8 &nbsp; / &nbsp; BANK D AT 228 STEPS</div>
+<h1>Pin power through the assembly</h1></div>
+<nav aria-label="Calculation">
+<button id="sn" aria-pressed="true">OpenSn</button>
+<button id="mc" aria-pressed="false">OpenMC</button>
+</nav>
+</header>
+<section>
+<article>
+<div class="row"><h2>3D section</h2><p>Drag to rotate</p></div>
+<canvas id="rods" tabindex="0" aria-label="Assembly cut at the selected height. Left and right arrow keys rotate."></canvas>
+<label class="row" for="height"><strong>Cut height</strong><output id="z" for="height"></output></label>
+<input id="height" type="range" min="36.748" max="402.508" step="0.01" value="314.528">
+<p><label><input id="physical" type="checkbox"> Use physical proportions</label></p>
+<p style="margin-top:10px">The default view compresses axial lengths tenfold. Cylinders represent fuel. The 25 tube positions are empty in this view.</p>
+</article>
+<article>
+<div class="row"><h2>Transverse section</h2><p id="band"></p></div>
+<canvas id="plan" aria-label="Pin power map at the selected height"></canvas>
+<div class="row"><p id="readout">Select a fuel pin to inspect it</p><output id="value"></output></div>
+<hr>
+<h2>Assembly mean at each height</h2>
+<canvas id="curve" aria-label="Axial power from bottom to top. Choose a point to move the cut."></canvas>
+<div class="row"><p>Bottom of fuel</p><p>Top of fuel</p></div>
+</article>
+</section>
+<div class="row"><h2>Relative linear power</h2><p>1.0 = average over all 264 fuel pins and the active length</p></div>
+<div class="scale" style="margin-top:10px"></div>
+<div class="ticks"><span>0.0</span><span>0.3</span><span>0.6</span><span>0.9</span><span>1.2</span><span>1.5</span><span>1.8</span></div>
+<p>OpenSn uses 70 groups and a quarter assembly reflected in both axes. The continuous-energy OpenMC tallies are averaged over mirror images. Each view uses its own axial bins. The two values at a given height may span different intervals.</p>
+</main>
+<script>
+"use strict";
+const data=__POWER__;
+const el=id=>document.getElementById(id), height=el("height");
+const palette=["233878","2365ae","188f9f","57c589","dce459","ffb344","ff704e"]
+  .map(v=>v.match(/../g).map(c=>parseInt(c,16)));
+const colors=Array.from({length:181},(_,j)=>{
+  const i=Math.min(5,Math.floor(j/30)), t=j/30-i;
+  return "rgb("+palette[i].map((x,k)=>Math.round(x*(1-t)+t*palette[i+1][k])).join(",")+")";
+});
+const color=x=>colors[Math.max(0,Math.min(180,Math.round(x*100)))];
+const pins=[];
+data.xy.forEach(([x,y],i)=>{
+  for(const u of new Set([x,-x]))for(const v of new Set([y,-y]))pins.push({x:u,y:v,i});
+});
+let source="sn",yaw=.48, selected=null, planPitch, upper, frame;
+function canvas(id){
+  const node=el(id), w=node.clientWidth, h=node.clientHeight, d=Math.min(2,devicePixelRatio);
+  node.width=w*d;node.height=h*d;
+  const ctx=node.getContext("2d");ctx.scale(d,d);
+  return {ctx,w,h};
+}
+function draw(){
+  const {z,p}=data[source], cut=Number(height.value);
+  const bin=Math.min(p.length-1,Math.max(0,z.findIndex(x=>x>=cut)-1));
+  el("z").textContent=cut.toFixed(2)+" cm";
+  el("band").textContent=z[bin].toFixed(2)+" – "+z[bin+1].toFixed(2)+" cm";
+  const {ctx,w,h}=canvas("rods"), a=Math.cos(yaw), b=Math.sin(yaw);
+  const compression=el("physical").checked?1:10;
+  const scale=Math.min(w/25,h/(10+290.33*.9165/compression)), r=scale*.39218/1.25984;
+  const project=t=>scale*(t-z[0])*.9165/(1.25984*compression);
+  const view=pins.map(pin=>({...pin,u:pin.x*a+pin.y*b,v:pin.x*b-pin.y*a})).sort((l,m)=>l.v-m.v);
+  const shade=ctx.createLinearGradient(-r,0,r,0);
+  shade.addColorStop(0,"#0007");shade.addColorStop(.37,"#fff2");
+  shade.addColorStop(.55,"#fff0");shade.addColorStop(1,"#0009");
+  for(const pin of view){
+    ctx.save();ctx.translate(w/2+pin.u*scale,h/2+project(cut)/2+pin.v*.40*scale);
+    for(let j=0;j<=bin;j++){
+      const hi=project(Math.min(cut,z[j+1])), lo=project(z[j]);
+      ctx.fillStyle=color(p[j][pin.i]);ctx.fillRect(-r,-hi,r*2,hi-lo+.48);
+    }
+    ctx.fillStyle=shade;ctx.fillRect(-r,-project(cut),r*2,project(cut));
+    ctx.beginPath();ctx.ellipse(0,-project(cut),r,.4*r,0,0,2*Math.PI);
+    ctx.fillStyle=color(p[bin][pin.i]);ctx.fill();
+    ctx.strokeStyle="#ffffff44";
+    ctx.lineWidth=.6;ctx.stroke();ctx.restore();
+  }
+  if(selected){
+    const u=selected.x*a+selected.y*b,v=selected.x*b-selected.y*a;
+    ctx.beginPath();ctx.ellipse(w/2+u*scale,h/2-project(cut)/2+v*.40*scale,r+2,.4*r+2,0,0,2*Math.PI);
+    ctx.strokeStyle="white";ctx.lineWidth=2;ctx.stroke();
+  }
+  const plan=canvas("plan"), c=plan.ctx;
+  planPitch=Math.min(plan.w,plan.h)/17.5;
+  c.translate(plan.w/2,plan.h/2);
+  for(const pin of pins){
+    c.beginPath();c.arc(pin.x*planPitch,-pin.y*planPitch,planPitch*.425,0,2*Math.PI);
+    c.fillStyle=color(p[bin][pin.i]);c.fill();
+    if(pin===selected){c.strokeStyle="white";c.lineWidth=2.4;c.stroke();}
+  }
+  el("value").textContent=selected?p[bin][selected.i].toFixed(3)+" × mean":"";
+  el("readout").textContent=selected?
+    "Pin offsets  ("+selected.x+", "+selected.y+")  in pitches":"Select a fuel pin to inspect it";
+  const chart=canvas("curve"), g=chart.ctx;
+  upper=z[z.length-1];
+  const x=t=>(t-z[0])/(upper-z[0])*chart.w, y=f=>chart.h-6-f*(chart.h-12)/1.8;
+  g.strokeStyle="#47647e";g.setLineDash([4,4]);g.beginPath();g.moveTo(0,y(1));g.lineTo(chart.w,y(1));g.stroke();
+  g.setLineDash([]);g.beginPath();
+  p.forEach((row,j)=>{
+    const mean=pins.reduce((s,pin)=>s+row[pin.i],0)/pins.length;
+    g.lineTo(x(z[j]),y(mean));g.lineTo(x(z[j+1]),y(mean));
+  });
+  g.strokeStyle="#50ddc3";g.lineWidth=2;g.stroke();
+  g.strokeStyle="#ffb251";g.beginPath();g.moveTo(x(cut),6);g.lineTo(x(cut),chart.h-5);g.stroke();
+}
+function render(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);}
+for(const name of ["sn","mc"])el(name).onclick=()=>{
+  source=name;
+  for(const id of ["sn","mc"])el(id).setAttribute("aria-pressed",id===name);
+  render();
+};
+height.oninput=render;
+el("physical").onchange=render;
+const rods=el("rods");
+rods.onpointerdown=e=>rods.setPointerCapture(e.pointerId);
+rods.onpointermove=e=>{if(rods.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.012;render();}};
+rods.onkeydown=e=>{
+  if(["ArrowRight","ArrowLeft"].includes(e.key)){
+    yaw+=e.key==="ArrowRight" ? .12 : -.12;e.preventDefault();render();
+  }
+};
+el("plan").onpointerdown=el("plan").onpointermove=e=>{
+  const x=Math.round((e.offsetX-el("plan").clientWidth/2)/planPitch);
+  const y=Math.round((el("plan").clientHeight/2-e.offsetY)/planPitch);
+  const pin=pins.find(pin=>pin.x===x&&pin.y===y);
+  if(pin!==selected){selected=pin;render();}
+};
+el("curve").onpointerdown=e=>{height.value=36.748+(upper-36.748)*e.offsetX/el("curve").clientWidth;render();};
+window.addEventListener("resize",render);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+<source type="independent" particle="neutron" strength="1.0"><space type="box"><parameters>-10.75182 -10.75182 36.748 10.75182 10.75182 402.508</parameters></space><constraints><fissionable>true</fissionable></constraints></source>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAVRS • Pin power explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#102e42;font:15px/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1240px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1.1px;margin:4px 0 16px}small,label{display:block;text-transform:uppercase;letter-spacing:1.3px;font-weight:700;font-size:11px;color:#007366}label{color:#486272}select,input,button{font:inherit;background:white;border:1px solid #b2c3cb;border-radius:6px;color:inherit;padding:8px 10px;cursor:pointer}select,input{display:block;font-size:15px;font-weight:500;letter-spacing:0;margin-top:6px;width:100%;color:#102e42}nav{display:grid;grid-template-columns:1fr 1.5fr .6fr;gap:12px}section{background:white;border:1px solid #dae4ea;border-radius:12px;margin-top:18px;padding:18px}article{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr);gap:16px}canvas{width:100%;display:block;touch-action:manipulation;cursor:crosshair}h2{font-size:17px;margin:0 0 8px}p{font-size:13px;color:#456172;margin:8px 0}i{display:inline-block;height:12px;width:12px;margin:0 5px 0 0;vertical-align:-1px}#key{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px}.metric{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0ebef;padding:9px 0;font-size:14px}.metric b{font-size:19px}.metric span{color:#486272}#detail{background:#eff5f6;padding:13px 15px;margin:14px 0;border-radius:6px;min-height:110px}#detail b{color:#102e42}button{font-size:13px;font-weight:600}button:hover{background:#e9f5f2}.group{display:flex;gap:6px;flex-wrap:wrap}button.on{background:#007366;color:#fff}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:5px;border-bottom:1px solid #e4ebee}th{font-size:12px;color:#486272}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:#e5f3ef}#peak{margin:15px 0}footer{margin-top:16px;color:#486272;font-size:13px} [hidden]{display:none!important}
+@media(max-width:850px){article{display:block}main{padding:15px}nav{grid-template-columns:1fr 1fr}section{padding:12px}}
+</style>
+<main>
+<small>BEAVRS &nbsp; / &nbsp; OpenSn + OpenMC</small>
+<h1>Pin power error explorer</h1>
+<nav><label>Model<select id="model"><option value="core">Midplane • 225 cm</option><option value="h">H8 • 228 steps</option></select></label>
+
+<label id="zlabel">View<select id="view"></select></label>
+<label>Limit (%)<input id="limit" type="number" min="0" max="10" step="0.1" value="1"></label>
+</nav>
+<article><section>
+<div id="key"></div>
+<canvas id="map" width="1440" height="1440" aria-label="Signed pin power error map"></canvas>
+<p id="guide"></p>
+<div class="group"><button id="worst">Worst error</button><button id="mc">OpenMC peak</button><button id="sn">OpenSn peak</button><button id="reset">Full view</button></div>
+</section>
+<section>
+<small id="sub"></small><div id="metrics"></div>
+<div id="detail"></div>
+<div id="peak"></div>
+<h2>Largest errors above the limit</h2>
+<table><thead><tr><th>Site</th><th>OpenSn</th><th>OpenMC</th><th>Error</th></tr></thead><tbody id="list"></tbody></table>
+<p>Choose a row to locate its pin. Site IDs are zero-based indices in the simulated quarter.</p>
+</section></article>
+<footer>Signed error = 100 × (OpenSn / OpenMC − 1). Each solver uses its own full-domain mean before filtering. The limit applies to the absolute error. Counts and RMS include reflected pins. All H8 intervals share a single full-height normalization. The peak comparison uses the two maxima independently. Click their buttons to check the error at the same location.<br><br>
+Midplane uses 70 groups, P3, 8 × 64 angles and the 1D baffle slab. H8 uses 70 groups, P1 and 8 × 64 angles. Both use GPU transport with CMFD. OpenMC uses 900 million active histories at the midplane and 2 billion for H8. Sampling uncertainty remains in the plotted errors.</footer>
+</main>
+<script>
+const D=__POWER__;
+const $=x=>document.getElementById(x),C=$('map'),ctx=C.getContext('2d'),fmt=n=>n.toLocaleString('en-US'),pct=v=>(v>0?'+':'')+v.toFixed(3)+'%',num=v=>v.toFixed(5);
+const colors=['#fff','#dce5eb','#4092cc','#13549d','#002958','#f49743','#df5026','#992516'],low='#13549d',high='#bb421f';
+const letters='HGFEDCBA',asm=(i,j)=>letters[Math.floor((i+8)/17)]+(8-Math.floor((j+8)/17));
+let core,r,s,m,d,t,rank,g,cell,focus=-1,im,is;
+function options(obj){return Object.entries(obj).map(([v,a])=>'<option value="'+v+'">'+a+'</option>').join('')}
+function setup(){
+ core=$('model').value==='core';r=core?D.core:D.h;
+ if(core){const set=[...new Set(r.ij.map(q=>asm(...q)))].sort();$('view').innerHTML=options({all:'Quarter core',...Object.fromEntries(set.map(q=>[q,'Assembly '+q]))});}
+ else{$('view').innerHTML=options({all:'Height-integrated'})+Array.from({length:D.z.length-1},(_,i)=>D.z.length-2-i).map(k=>'<option value="'+k+'">'+D.z[k].toFixed(3)+'–'+D.z[k+1].toFixed(3)+' cm</option>').join('')}
+ update();
+}
+function argmax(a){return a.reduce((idx,v,i)=>v>a[idx]?i:idx,0)}
+function site(i){return (core?asm(...r.ij[i]):'H8')+' · '+i}
+function metric(name,v){return '<div class="metric"><span>'+name+'</span><b>'+v+'</b></div>'}
+function update(){
+ t=Math.min(10,Math.max(0,Number($('limit').value)));const v=$('view').value,ax=!core&&v!=='all';
+ s=ax?D.ax_s[+v]:r.s;m=ax?D.ax_m[+v]:r.m;d=s.map((x,i)=>100*(x/m[i]-1));im=argmax(m);is=argmax(s);
+ rank=d.map((_,i)=>i).sort((i,j)=>Math.abs(d[j])-Math.abs(d[i]));
+ let bad=rank.filter(i=>Math.abs(d[i])>t),n=0,b=0,pos=0,q=0;
+ r.w.forEach((w,i)=>{n+=w;q+=w*d[i]*d[i];if(Math.abs(d[i])>t)b+=w;if(d[i]>t)pos+=w});
+ $('sub').textContent=core?'Full core • reflected counts':ax?'H8 • selected interval':'H8 • full fuel height';
+ $('metrics').innerHTML=metric('Pins outside ±'+t+'%',fmt(b)+' / '+fmt(n))+metric('Fraction outside limit',(100*b/n).toFixed(2)+'%')+metric('Low / high',fmt(b-pos)+' / '+fmt(pos))+metric('RMS over all pins',Math.sqrt(q/n).toFixed(3)+'%');
+ $('peak').innerHTML='<b>Peak magnitude difference &nbsp; '+pct(100*(s[is]/m[im]-1))+'</b><p>OpenSn at '+site(is)+' &nbsp; • &nbsp; OpenMC at '+site(im)+'</p>';
+ $('list').innerHTML=bad.slice(0,9).map(i=>'<tr data-i="'+i+'"><td>'+site(i)+'</td><td>'+num(s[i])+'</td><td>'+num(m[i])+'</td><td style="font-weight:700;color:'+(d[i]<0?low:high)+'">'+pct(d[i])+'</td></tr>').join('')||'<tr><td colspan="4">All pins are within the limit.</td></tr>';
+ $('key').innerHTML=[[3,'OpenSn low'],[1,'Within ±'+t+'%'],[6,'OpenSn high']].map(a=>'<span><i style="background:'+colors[a[0]]+'"></i>'+a[1]+'</span>').join('')+'<span>Darker shades exceed '+(t+(core?.5:1))+'% and '+(t+(core?1:2))+'%.</span>';
+ $('guide').textContent=core?'Hover or tap to inspect a site. Click a pin in the quarter core to enlarge its assembly. Statistics always cover the full core.':'All 264 fuel pins are shown. Reflected sites share their quarter ID. White cells are guide sites. Interval comparisons use all three seeds.';
+ show(core&&v!=='all'?rank.find(i=>asm(...r.ij[i])===v):rank[0])
+}
+function show(i,locate=false){
+ if(locate&&core&&$('view').value!=='all')$('view').value=asm(...r.ij[i]);
+ focus=i;draw();
+ $('detail').innerHTML='<b>'+site(i)+'</b> &nbsp; <strong style="color:'+(d[i]<0?low:high)+'">'+pct(d[i])+'</strong><p>OpenSn '+num(s[i])+' &nbsp; / &nbsp; OpenMC '+num(m[i])+'</p><p>Quarter coordinates &nbsp; ('+r.xy[i].map(v=>v.toFixed(3)).join(', ')+') cm</p>';
+}
+function draw(){
+ const v=$('view').value,big=core&&v==='all',N=big?128:17;cell=1320/N;g=new Int32Array(N*N).fill(-1);ctx.clearRect(0,0,1440,1440);
+ function box(i,j,k){
+ const x=60+i*cell,y=60+(N-1-j)*cell,e=d[k],z=Math.abs(e),step=core?.5:1;
+ g[j*N+i]=k;
+ ctx.fillStyle=colors[z<=t?1:(e<0?2:5)+(z>t+step)+(z>t+2*step)];
+ const pad=big?0:1.4;
+ ctx.fillRect(Math.floor(x)+pad,Math.floor(y)+pad,Math.ceil(x+cell)-Math.floor(x)-2*pad,Math.ceil(y+cell)-Math.floor(y)-2*pad);
+ }
+ r.ij.forEach(([i,j],k)=>{
+ if(big)box(i,j,k);
+ else if(core){if(asm(i,j)===v){
+ const c=letters.indexOf(v[0]),r0=8-Number(v[1]);
+ for(let ii of (c?[i]:[i,-i]))for(let jj of (r0?[j]:[j,-j]))box(ii-17*c+8,jj-17*r0+8,k)
+ }}
+ else for(let a of new Set([i,-i]))for(let b of new Set([j,-j]))box(8+a,8+b,k)
+ });
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#102e42';ctx.font='bold 30px system-ui';
+ if(big){
+ ctx.lineWidth=1.8;ctx.strokeStyle='#889fad';let seen=new Set;
+ for(let [i,j] of r.ij){let a=asm(i,j);if(seen.has(a))continue;seen.add(a);
+ let col=letters.indexOf(a[0]),row=8-Number(a[1]),x=Math.max(0,col*17-8),y=row*17+9;
+ ctx.strokeRect(60+x*cell,1380-y*cell,(col?17:9)*cell,(row?17:9)*cell)}
+ for(let a=0;a<8;a++){let b=(a?17*a+.5:4.5)*cell;ctx.fillText(letters[a],60+b,1410);ctx.fillText(8-a,26,1380-b)}
+ }else for(let i=0;i<17;i++){ctx.fillText(i-8,60+(i+.5)*cell,1410);ctx.fillText(i-8,25,1380-(i+.5)*cell)}
+ for(let z=0;z<g.length;z++)if(g[z]===focus){
+ let x=60+((z%N)+.5)*cell,y=1380-(Math.floor(z/N)+.5)*cell;
+ ctx.beginPath();ctx.arc(x,y,big?17:cell*.42,0,Math.PI*2);ctx.strokeStyle='white';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle='#102e42';ctx.lineWidth=4;ctx.stroke()
+ }
+}
+function hit(e){let b=C.getBoundingClientRect(),n=Math.round(1320/cell),i=Math.floor(((e.clientX-b.left)*1440/b.width-60)/cell),j=Math.floor((1380-(e.clientY-b.top)*1440/b.height)/cell);return i<0||j<0||i>=n||j>=n?-1:g[j*n+i]}
+C.onpointermove=e=>{if(e.pointerType!=='mouse')return;let i=hit(e);if(i>=0&&i!==focus)show(i)};
+C.onclick=e=>{let i=hit(e);if(i>=0){if(core)$('view').value=asm(...r.ij[i]);show(i)}};
+$('model').onchange=setup;$('limit').oninput=update;
+$('view').onchange=()=>{if(core&&$('view').value!=='all')show(rank.find(i=>asm(...r.ij[i])===$('view').value));else update()};
+$('reset').onclick=()=>{$('view').value='all';update()};$('list').onclick=e=>{let row=e.target.closest('tr[data-i]');if(row)show(+row.dataset.i,true)};
+$('mc').onclick=()=>show(im,true);$('sn').onclick=()=>show(is,true);$('worst').onclick=()=>show(rank[0],true);
+setup();
+</script></html>

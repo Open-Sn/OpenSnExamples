@@ -1,0 +1,389 @@
+<model>
+  <materials>
+    <material id="2" name="SS304" temperature="566.483">
+      <density units="g/cc" value="8.03" />
+      <nuclide name="Si28" wo="0.005512411036970206" />
+      <nuclide name="Si29" wo="0.00028990501756718373" />
+      <nuclide name="Si30" wo="0.00019768394546261053" />
+      <nuclide name="Cr50" wo="0.007930004583164795" />
+      <nuclide name="Cr52" wo="0.1590287884675572" />
+      <nuclide name="Cr53" wo="0.01837981495548285" />
+      <nuclide name="Cr54" wo="0.004661391993795167" />
+      <nuclide name="Mn55" wo="0.02" />
+      <nuclide name="Fe54" wo="0.03861561824331489" />
+      <nuclide name="Fe56" wo="0.6286064568522073" />
+      <nuclide name="Fe57" wo="0.014776921317534514" />
+      <nuclide name="Fe58" wo="0.0020010035869434425" />
+      <nuclide name="Ni58" wo="0.0671977052965899" />
+      <nuclide name="Ni60" wo="0.026775962899229563" />
+      <nuclide name="Ni61" wo="0.0011833590852967102" />
+      <nuclide name="Ni62" wo="0.0038348223034871697" />
+      <nuclide name="Ni64" wo="0.00100815041539667" />
+    </material>
+    <material id="3" name="Ag-In-Cd" temperature="566.483">
+      <density units="g/cc" value="10.16" />
+      <nuclide name="Ag107" wo="0.41100940717766427" />
+      <nuclide name="Ag109" wo="0.3889905928223358" />
+      <nuclide name="In113" wo="0.006314443215116888" />
+      <nuclide name="In115" wo="0.14368555678488312" />
+      <nuclide name="Cd106" wo="0.0005864650095688713" />
+      <nuclide name="Cd108" wo="0.00042618832894341903" />
+      <nuclide name="Cd110" wo="0.00609573858367464" />
+      <nuclide name="Cd111" wo="0.006311586283065275" />
+      <nuclide name="Cd112" wo="0.011999697935677817" />
+      <nuclide name="Cd113" wo="0.0061401801606555464" />
+      <nuclide name="Cd114" wo="0.0145675033416658" />
+      <nuclide name="Cd116" wo="0.003872640356748635" />
+    </material>
+    <material id="4" name="B4C" temperature="566.483">
+      <density units="g/cc" value="1.76" />
+      <nuclide name="B10" wo="0.14365011071832332" />
+      <nuclide name="B11" wo="0.6389498892816766" />
+      <nuclide name="C12" wo="0.21479268812162827" />
+      <nuclide name="C13" wo="0.0026073118783717496" />
+    </material>
+    <material id="5" name="Helium" temperature="566.483">
+      <density units="g/cc" value="0.0015981" />
+      <nuclide name="He3" wo="1.507034605870082e-06" />
+      <nuclide name="He4" wo="0.9999984929653941" />
+    </material>
+    <material id="6" name="Inconel 718" temperature="566.483">
+      <density units="g/cc" value="8.2" />
+      <nuclide name="Si28" wo="0.0032155731048992865" />
+      <nuclide name="Si29" wo="0.00016911126024752386" />
+      <nuclide name="Si30" wo="0.00011531563485318948" />
+      <nuclide name="Cr50" wo="0.007913309836673921" />
+      <nuclide name="Cr52" wo="0.15869399101815182" />
+      <nuclide name="Cr53" wo="0.01834112060820815" />
+      <nuclide name="Cr54" wo="0.004651578536966124" />
+      <nuclide name="Mn55" wo="0.0087" />
+      <nuclide name="Fe54" wo="0.016163233191609727" />
+      <nuclide name="Fe56" wo="0.26311407689588734" />
+      <nuclide name="Fe57" wo="0.0061851353409504845" />
+      <nuclide name="Fe58" wo="0.0008375545715524964" />
+      <nuclide name="Ni58" wo="0.3439850534132437" />
+      <nuclide name="Ni60" wo="0.13706615408115613" />
+      <nuclide name="Ni61" wo="0.00605761515763386" />
+      <nuclide name="Ni62" wo="0.019630455371550823" />
+      <nuclide name="Ni64" wo="0.0051607219764155535" />
+    </material>
+    <material id="7" name="Zircaloy 4" temperature="566.483">
+      <density units="g/cc" value="6.55" />
+      <nuclide name="O16" wo="0.0012466835910117907" />
+      <nuclide name="O17" wo="5.033555467821137e-07" />
+      <nuclide name="O18" wo="2.813053441427251e-06" />
+      <nuclide name="Cr50" wo="4.173686622718313e-05" />
+      <nuclide name="Cr52" wo="0.000836993623513459" />
+      <nuclide name="Cr53" wo="9.673586818675183e-05" />
+      <nuclide name="Cr54" wo="2.4533642072606143e-05" />
+      <nuclide name="Fe54" wo="0.00011855672267684395" />
+      <nuclide name="Fe56" wo="0.0019299321043708116" />
+      <nuclide name="Fe57" wo="4.5367740887167366e-05" />
+      <nuclide name="Fe58" wo="6.143432065177235e-06" />
+      <nuclide name="Zr90" wo="0.4975030719418411" />
+      <nuclide name="Zr91" wo="0.10970127724609834" />
+      <nuclide name="Zr92" wo="0.1695240925103877" />
+      <nuclide name="Zr94" wo="0.1755385702549024" />
+      <nuclide name="Zr96" wo="0.02888298804677048" />
+      <nuclide name="Sn112" wo="0.00013258696500899892" />
+      <nuclide name="Sn114" wo="9.18244938630758e-05" />
+      <nuclide name="Sn115" wo="4.771905899254868e-05" />
+      <nuclide name="Sn116" wo="0.0020584231441515095" />
+      <nuclide name="Sn117" wo="0.0010966473380910862" />
+      <nuclide name="Sn118" wo="0.003487981278597598" />
+      <nuclide name="Sn119" wo="0.0012475771051862219" />
+      <nuclide name="Sn120" wo="0.004771539508846636" />
+      <nuclide name="Sn122" wo="0.000689409486231945" />
+      <nuclide name="Sn124" wo="0.0008762916210303822" />
+    </material>
+    <material depletable="true" id="10" name="Fuel 1.6%" temperature="566.483">
+      <density units="g/cc" value="10.31341" />
+      <nuclide ao="1.9952411999999993" name="O16" />
+      <nuclide ao="0.0007579999999999998" name="O17" />
+      <nuclide ao="0.004000799999999998" name="O18" />
+      <nuclide ao="0.00014571996352036743" name="U234" />
+      <nuclide ao="0.01630316273056187" name="U235" />
+      <nuclide ao="0.9834764409899418" name="U238" />
+      <nuclide ao="7.467631597592896e-05" name="U236" />
+    </material>
+    <material id="16" name="Borated Water" temperature="566.483">
+      <density units="g/cc" value="0.7405820675158279" />
+      <nuclide ao="0.11089142958034666" name="H1" />
+      <nuclide ao="1.727292132761075e-05" name="H2" />
+      <nuclide ao="0.05532240316747089" name="O16" />
+      <nuclide ao="2.1017199124067274e-05" name="O17" />
+      <nuclide ao="0.0001109308842421746" name="O18" />
+      <nuclide ao="1.787348579627589e-05" name="B10" />
+      <nuclide ao="7.230555454820387e-05" name="B11" />
+      <sab name="c_H_in_H2O" />
+    </material>
+    <material id="17" name="Water SPN" temperature="566.483">
+      <density units="g/cc" value="0.9819599428500008" />
+      <nuclide ao="0.11089142958034666" name="H1" />
+      <nuclide ao="1.727292132761075e-05" name="H2" />
+      <nuclide ao="0.05532240316747089" name="O16" />
+      <nuclide ao="2.1017199124067274e-05" name="O17" />
+      <nuclide ao="0.0001109308842421746" name="O18" />
+      <nuclide ao="1.787348579627589e-05" name="B10" />
+      <nuclide ao="7.230555454820387e-05" name="B11" />
+      <sab name="c_H_in_H2O" />
+    </material>
+    <material id="18" name="SS SPN" temperature="566.483">
+      <density units="g/cc" value="3.6838480704877297" />
+      <nuclide name="Si28" wo="0.005512411036970206" />
+      <nuclide name="Si29" wo="0.00028990501756718373" />
+      <nuclide name="Si30" wo="0.00019768394546261053" />
+      <nuclide name="Cr50" wo="0.007930004583164795" />
+      <nuclide name="Cr52" wo="0.1590287884675572" />
+      <nuclide name="Cr53" wo="0.01837981495548285" />
+      <nuclide name="Cr54" wo="0.004661391993795167" />
+      <nuclide name="Mn55" wo="0.02" />
+      <nuclide name="Fe54" wo="0.03861561824331489" />
+      <nuclide name="Fe56" wo="0.6286064568522073" />
+      <nuclide name="Fe57" wo="0.014776921317534514" />
+      <nuclide name="Fe58" wo="0.0020010035869434425" />
+      <nuclide name="Ni58" wo="0.0671977052965899" />
+      <nuclide name="Ni60" wo="0.026775962899229563" />
+      <nuclide name="Ni61" wo="0.0011833590852967102" />
+      <nuclide name="Ni62" wo="0.0038348223034871697" />
+      <nuclide name="Ni64" wo="0.00100815041539667" />
+    </material>
+  </materials>
+  <geometry>
+    <cell fill="163" id="1" region="51 -52 53 -54 55 -56" universe="1" />
+    <cell id="2" material="16" name="Intermediate grid pincell radial 0: Borated Water" region="11 -12 13 -14" universe="2" />
+    <cell id="3" material="7" name="Intermediate grid pincell radial outer: Zircaloy 4" region="~(11 -12 13 -14)" universe="2" />
+    <cell id="4" material="16" name="Top/Bottom grid pincell radial 0: Borated Water" region="7 -8 9 -10" universe="3" />
+    <cell id="5" material="6" name="Top/Bottom grid pincell radial outer: Inconel 718" region="~(7 -8 9 -10)" universe="3" />
+    <cell id="6" material="7" name="Intermediate grid sleeve pincell radial 0: Zircaloy 4" region="15 -16 17 -18" universe="4" />
+    <cell id="7" material="16" name="Intermediate grid sleeve pincell radial outer: Borated Water" region="~(15 -16 17 -18)" universe="4" />
+    <cell id="8" material="6" name="Top/Bottom grid sleeve pincell radial 0: Inconel 718" region="15 -16 17 -18" universe="5" />
+    <cell id="9" material="16" name="Top/Bottom grid sleeve pincell radial outer: Borated Water" region="~(15 -16 17 -18)" universe="5" />
+    <cell id="10" material="16" name="Grids axial universe axial 0: Borated Water" region="-1" universe="6" />
+    <cell id="11" material="17" name="Grids axial universe axial 1: Water SPN" region="-4 1" universe="6" />
+    <cell id="12" material="16" name="Grids axial universe axial 2: Borated Water" region="-19 4" universe="6" />
+    <cell fill="3" id="13" name="Grids axial universe axial 3: Top/Bottom grid pincell" region="-20 19" universe="6" />
+    <cell id="14" material="16" name="Grids axial universe axial 4: Borated Water" region="-21 20" universe="6" />
+    <cell fill="2" id="15" name="Grids axial universe axial 5: Intermediate grid pincell" region="-22 21" universe="6" />
+    <cell id="16" material="16" name="Grids axial universe axial 6: Borated Water" region="-23 22" universe="6" />
+    <cell fill="2" id="17" name="Grids axial universe axial 7: Intermediate grid pincell" region="-24 23" universe="6" />
+    <cell id="18" material="16" name="Grids axial universe axial 8: Borated Water" region="-25 24" universe="6" />
+    <cell fill="2" id="19" name="Grids axial universe axial 9: Intermediate grid pincell" region="-26 25" universe="6" />
+    <cell id="20" material="16" name="Grids axial universe axial 10: Borated Water" region="-27 26" universe="6" />
+    <cell fill="2" id="21" name="Grids axial universe axial 11: Intermediate grid pincell" region="-28 27" universe="6" />
+    <cell id="22" material="16" name="Grids axial universe axial 12: Borated Water" region="-29 28" universe="6" />
+    <cell fill="2" id="23" name="Grids axial universe axial 13: Intermediate grid pincell" region="-30 29" universe="6" />
+    <cell id="24" material="16" name="Grids axial universe axial 14: Borated Water" region="-31 30" universe="6" />
+    <cell fill="2" id="25" name="Grids axial universe axial 15: Intermediate grid pincell" region="-32 31" universe="6" />
+    <cell id="26" material="16" name="Grids axial universe axial 16: Borated Water" region="-33 32" universe="6" />
+    <cell fill="3" id="27" name="Grids axial universe axial 17: Top/Bottom grid pincell" region="-34 33" universe="6" />
+    <cell id="28" material="16" name="Grids axial universe axial 18: Borated Water" region="-5 34" universe="6" />
+    <cell id="29" material="17" name="Grids axial universe axial 19: Water SPN" region="-6 5" universe="6" />
+    <cell id="30" material="16" name="Grids axial universe axial top: Borated Water" region="6" universe="6" />
+    <cell id="31" material="16" name="Grid sleeve axial universe axial 0: Borated Water" region="-1" universe="7" />
+    <cell id="32" material="17" name="Grid sleeve axial universe axial 1: Water SPN" region="-4 1" universe="7" />
+    <cell id="33" material="16" name="Grid sleeve axial universe axial 2: Borated Water" region="-19 4" universe="7" />
+    <cell fill="5" id="34" name="Grid sleeve axial universe axial 3: Top/Bottom grid sleeve pincell" region="-20 19" universe="7" />
+    <cell id="35" material="16" name="Grid sleeve axial universe axial 4: Borated Water" region="-21 20" universe="7" />
+    <cell fill="4" id="36" name="Grid sleeve axial universe axial 5: Intermediate grid sleeve pincell" region="-22 21" universe="7" />
+    <cell id="37" material="16" name="Grid sleeve axial universe axial 6: Borated Water" region="-23 22" universe="7" />
+    <cell fill="4" id="38" name="Grid sleeve axial universe axial 7: Intermediate grid sleeve pincell" region="-24 23" universe="7" />
+    <cell id="39" material="16" name="Grid sleeve axial universe axial 8: Borated Water" region="-25 24" universe="7" />
+    <cell fill="4" id="40" name="Grid sleeve axial universe axial 9: Intermediate grid sleeve pincell" region="-26 25" universe="7" />
+    <cell id="41" material="16" name="Grid sleeve axial universe axial 10: Borated Water" region="-27 26" universe="7" />
+    <cell fill="4" id="42" name="Grid sleeve axial universe axial 11: Intermediate grid sleeve pincell" region="-28 27" universe="7" />
+    <cell id="43" material="16" name="Grid sleeve axial universe axial 12: Borated Water" region="-29 28" universe="7" />
+    <cell fill="4" id="44" name="Grid sleeve axial universe axial 13: Intermediate grid sleeve pincell" region="-30 29" universe="7" />
+    <cell id="45" material="16" name="Grid sleeve axial universe axial 14: Borated Water" region="-31 30" universe="7" />
+    <cell fill="4" id="46" name="Grid sleeve axial universe axial 15: Intermediate grid sleeve pincell" region="-32 31" universe="7" />
+    <cell id="47" material="16" name="Grid sleeve axial universe axial 16: Borated Water" region="-33 32" universe="7" />
+    <cell fill="5" id="48" name="Grid sleeve axial universe axial 17: Top/Bottom grid sleeve pincell" region="-34 33" universe="7" />
+    <cell id="49" material="16" name="Grid sleeve axial universe axial 18: Borated Water" region="-5 34" universe="7" />
+    <cell id="50" material="17" name="Grid sleeve axial universe axial 19: Water SPN" region="-6 5" universe="7" />
+    <cell id="51" material="16" name="Grid sleeve axial universe axial top: Borated Water" region="6" universe="7" />
+    <cell id="52" material="10" name="Fuel rod active region - 1.6% enr radial 0: Fuel 1.6%" region="-35" universe="8" />
+    <cell id="53" material="5" name="Fuel rod active region - 1.6% enr radial 1: Helium" region="35 -36" universe="8" />
+    <cell id="54" material="7" name="Fuel rod active region - 1.6% enr radial outer: Zircaloy 4" region="36" universe="8" />
+    <cell id="67" material="6" name="Fuel rod plenum radial 0: Inconel 718" region="-38" universe="13" />
+    <cell id="68" material="5" name="Fuel rod plenum radial 1: Helium" region="38 -36" universe="13" />
+    <cell id="69" material="7" name="Fuel rod plenum radial outer: Zircaloy 4" region="36" universe="13" />
+    <cell id="70" material="16" name="Fuel rod - 1.6% enr axial 0: Borated Water" region="-1" universe="14" />
+    <cell id="71" material="18" name="Fuel rod - 1.6% enr axial 1: SS SPN" region="-39 1" universe="14" />
+    <cell id="72" material="7" name="Fuel rod - 1.6% enr axial 2: Zircaloy 4" region="-40 39" universe="14" />
+    <cell fill="8" id="73" name="Fuel rod - 1.6% enr axial 3: Fuel rod active region - 1.6% enr" region="-41 40" universe="14" />
+    <cell fill="13" id="74" name="Fuel rod - 1.6% enr axial 4: Fuel rod plenum" region="-42 41" universe="14" />
+    <cell id="75" material="7" name="Fuel rod - 1.6% enr axial 5: Zircaloy 4" region="-43 42" universe="14" />
+    <cell id="76" material="16" name="Fuel rod - 1.6% enr axial 6: Borated Water" region="-5 43" universe="14" />
+    <cell id="77" material="18" name="Fuel rod - 1.6% enr axial 7: SS SPN" region="-6 5" universe="14" />
+    <cell id="78" material="16" name="Fuel rod - 1.6% enr axial top: Borated Water" region="6" universe="14" />
+    <cell fill="14" id="79" name="(Fuel rod - 1.6% enr) wrapped by (Grids axial universe) radial 0: Fuel rod - 1.6% enr" region="-37" universe="15" />
+    <cell fill="6" id="80" name="(Fuel rod - 1.6% enr) wrapped by (Grids axial universe) radial outer: Grids axial universe" region="37" universe="15" />
+    <cell id="125" material="16" name="Empty GT below the dashpot radial 0: Borated Water" region="-46" universe="24" />
+    <cell id="126" material="7" name="Empty GT below the dashpot radial 1: Zircaloy 4" region="46 -47" universe="24" />
+    <cell id="127" material="16" name="Empty GT below the dashpot radial outer: Borated Water" region="47" universe="24" />
+    <cell id="128" material="16" name="Empty GT above the dashpot radial 0: Borated Water" region="-44" universe="25" />
+    <cell id="129" material="7" name="Empty GT above the dashpot radial outer: Zircaloy 4" region="44" universe="25" />
+    <cell id="130" material="16" name="Empty Guide Tube axial 0: Borated Water" region="-1" universe="26" />
+    <cell id="131" material="17" name="Empty Guide Tube axial 1: Water SPN" region="-48 1" universe="26" />
+    <cell fill="24" id="132" name="Empty Guide Tube axial 2: Empty GT below the dashpot" region="-49 48" universe="26" />
+    <cell fill="25" id="133" name="Empty Guide Tube axial 3: Empty GT above the dashpot" region="-50 49" universe="26" />
+    <cell id="134" material="17" name="Empty Guide Tube axial 4: Water SPN" region="-6 50" universe="26" />
+    <cell id="135" material="16" name="Empty Guide Tube axial top: Borated Water" region="6" universe="26" />
+    <cell fill="26" id="136" name="(Empty Guide Tube) wrapped by (Grids axial universe) radial 0: Empty Guide Tube" region="-45" universe="27" />
+    <cell fill="6" id="137" name="(Empty Guide Tube) wrapped by (Grids axial universe) radial outer: Grids axial universe" region="45" universe="27" />
+    <cell id="138" material="16" name="Empty Guide Tube in Center Position axial 0: Borated Water" region="-1" universe="28" />
+    <cell id="139" material="17" name="Empty Guide Tube in Center Position axial 1: Water SPN" region="-48 1" universe="28" />
+    <cell fill="25" id="140" name="Empty Guide Tube in Center Position axial 2: Empty GT above the dashpot" region="-50 48" universe="28" />
+    <cell id="141" material="17" name="Empty Guide Tube in Center Position axial 3: Water SPN" region="-6 50" universe="28" />
+    <cell id="142" material="16" name="Empty Guide Tube in Center Position axial top: Borated Water" region="6" universe="28" />
+    <cell fill="28" id="143" name="(Empty Guide Tube in Center Position) wrapped by (Grids axial universe) radial 0: Empty Guide Tube in Center Position" region="-45" universe="29" />
+    <cell fill="6" id="144" name="(Empty Guide Tube in Center Position) wrapped by (Grids axial universe) radial outer: Grids axial universe" region="45" universe="29" />
+    <cell id="176" material="6" name="RCCA plenum radial 0: Inconel 718" region="-69" universe="38" />
+    <cell id="177" material="5" name="RCCA plenum radial 1: Helium" region="69 -64" universe="38" />
+    <cell id="178" material="2" name="RCCA plenum radial outer: SS304" region="64" universe="38" />
+    <cell id="179" material="3" name="RCCA AIC radial 0: Ag-In-Cd" region="-67" universe="39" />
+    <cell id="180" material="5" name="RCCA AIC radial 1: Helium" region="67 -64" universe="39" />
+    <cell id="181" material="2" name="RCCA AIC radial outer: SS304" region="64" universe="39" />
+    <cell id="182" material="4" name="RCCA B4C radial 0: B4C" region="-66" universe="40" />
+    <cell id="183" material="5" name="RCCA B4C radial 1: Helium" region="66 -64" universe="40" />
+    <cell id="184" material="2" name="RCCA B4C radial outer: SS304" region="64" universe="40" />
+    <cell id="185" material="2" name="RCCA Spacer radial 0: SS304" region="-68" universe="41" />
+    <cell id="186" material="5" name="RCCA Spacer radial 1: Helium" region="68 -64" universe="41" />
+    <cell id="187" material="2" name="RCCA Spacer radial outer: SS304" region="64" universe="41" />
+    <cell id="221" material="16" name="RCCA bank D axial 0: Borated Water" region="-1" universe="48" />
+    <cell id="222" material="17" name="RCCA bank D axial 1: Water SPN" region="-4 1" universe="48" />
+    <cell id="223" material="16" name="RCCA bank D axial 2: Borated Water" region="-88 4" universe="48" />
+    <cell id="224" material="2" name="RCCA bank D axial 3: SS304" region="-89 88" universe="48" />
+    <cell fill="39" id="225" name="RCCA bank D axial 4: RCCA AIC" region="-90 89" universe="48" />
+    <cell fill="40" id="226" name="RCCA bank D axial 5: RCCA B4C" region="-91 90" universe="48" />
+    <cell fill="41" id="227" name="RCCA bank D axial 6: RCCA Spacer" region="-92 91" universe="48" />
+    <cell fill="38" id="228" name="RCCA bank D axial 7: RCCA plenum" region="-93 92" universe="48" />
+    <cell id="229" material="2" name="RCCA bank D axial top: SS304" region="93" universe="48" />
+    <cell fill="48" id="230" name="(RCCA bank D) wrapped by ((Empty Guide Tube) wrapped by (Grids axial universe)) radial 0: RCCA bank D" region="-65" universe="49" />
+    <cell fill="27" id="231" name="(RCCA bank D) wrapped by ((Empty Guide Tube) wrapped by (Grids axial universe)) radial outer: (Empty Guide Tube) wrapped by (Grids axial universe)" region="65" universe="49" />
+    <cell fill="162" id="423" name="Fuel 1.6% enr no instr RCCA D universe radial 0: Fuel 1.6% enr no instr RCCA D" region="124 -125 126 -127" universe="163" />
+    <cell fill="7" id="424" name="Fuel 1.6% enr no instr RCCA D universe radial outer: Grid sleeve axial universe" region="~(124 -125 126 -127)" universe="163" />
+    <lattice id="162" name="Fuel 1.6% enr no instr RCCA D">
+      <pitch>1.25984 1.25984</pitch>
+      <dimension>17 17</dimension>
+      <lower_left>-10.70864 -10.70864</lower_left>
+      <universes>
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 15 15 49 15 15 49 15 15 49 15 15 15 15 15
+15 15 15 49 15 15 15 15 15 15 15 15 15 49 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 49 15 15 49 15 15 49 15 15 49 15 15 49 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 49 15 15 49 15 15 29 15 15 49 15 15 49 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 49 15 15 49 15 15 49 15 15 49 15 15 49 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 49 15 15 15 15 15 15 15 15 15 49 15 15 15
+15 15 15 15 15 49 15 15 49 15 15 49 15 15 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 </universes>
+    </lattice>
+    <surface coeffs="20.0" id="1" name="Support plate bottom" type="z-plane" />
+    <surface coeffs="35.0" id="4" name="Lower nozzle top" type="z-plane" />
+    <surface coeffs="423.049" id="5" name="Upper nozzle bottom" type="z-plane" />
+    <surface coeffs="431.876" id="6" name="Upper nozzle top" type="z-plane" />
+    <surface coeffs="-0.61015" id="7" name="minimum x" type="x-plane" />
+    <surface coeffs="0.61015" id="8" name="maximum x" type="x-plane" />
+    <surface coeffs="-0.61015" id="9" name="minimum y" type="y-plane" />
+    <surface coeffs="0.61015" id="10" name="maximum y" type="y-plane" />
+    <surface coeffs="-0.61049" id="11" name="minimum x" type="x-plane" />
+    <surface coeffs="0.61049" id="12" name="maximum x" type="x-plane" />
+    <surface coeffs="-0.61049" id="13" name="minimum y" type="y-plane" />
+    <surface coeffs="0.61049" id="14" name="maximum y" type="y-plane" />
+    <surface coeffs="-10.747975" id="15" name="minimum x" type="x-plane" />
+    <surface coeffs="10.747975" id="16" name="maximum x" type="x-plane" />
+    <surface coeffs="-10.747975" id="17" name="minimum y" type="y-plane" />
+    <surface coeffs="10.747975" id="18" name="maximum y" type="y-plane" />
+    <surface coeffs="37.1621" id="19" name="Bottom of grid 1" type="z-plane" />
+    <surface coeffs="40.52" id="20" name="Top of grid 1" type="z-plane" />
+    <surface coeffs="98.025" id="21" name="Bottom of grid 2" type="z-plane" />
+    <surface coeffs="103.74" id="22" name="Top of grid 2" type="z-plane" />
+    <surface coeffs="150.222" id="23" name="Bottom of grid 3" type="z-plane" />
+    <surface coeffs="155.937" id="24" name="Top of grid 3" type="z-plane" />
+    <surface coeffs="202.419" id="25" name="Bottom of grid 4" type="z-plane" />
+    <surface coeffs="208.134" id="26" name="Top of grid 4" type="z-plane" />
+    <surface coeffs="254.616" id="27" name="Bottom of grid 5" type="z-plane" />
+    <surface coeffs="260.331" id="28" name="Top of grid 5" type="z-plane" />
+    <surface coeffs="306.813" id="29" name="Bottom of grid 6" type="z-plane" />
+    <surface coeffs="312.528" id="30" name="Top of grid 6" type="z-plane" />
+    <surface coeffs="359.01" id="31" name="Bottom of grid 7" type="z-plane" />
+    <surface coeffs="364.725" id="32" name="Top of grid 7" type="z-plane" />
+    <surface coeffs="411.806" id="33" name="Bottom of grid 8" type="z-plane" />
+    <surface coeffs="415.164" id="34" name="Top of grid 8" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.39218" id="35" name="Fuel pellet OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.40005" id="36" name="Fuel clad IR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.4572" id="37" name="Fuel clad OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.06459" id="38" name="Fuel rod plenum spring OR" type="z-cylinder" />
+    <surface coeffs="35.0" id="39" name="Fuel rod bottom" type="z-plane" />
+    <surface coeffs="36.748" id="40" name="Fuel lower fitting top" type="z-plane" />
+    <surface coeffs="402.508" id="41" name="Fuel active region top" type="z-plane" />
+    <surface coeffs="417.164" id="42" name="Fuel plenum top" type="z-plane" />
+    <surface coeffs="419.704" id="43" name="Fuel upper fitting top" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.56134" id="44" name="Guide tube IR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.60198" id="45" name="Guide tube OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.50419" id="46" name="Guide tube IR below dashpot" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.5461" id="47" name="Guide tube OR below dashpot" type="z-cylinder" />
+    <surface coeffs="35.0" id="48" name="Bottom of GT rod" type="z-plane" />
+    <surface coeffs="39.958" id="49" name="GT Dashpot plane" type="z-plane" />
+    <surface coeffs="423.049" id="50" name="Top of GT rod" type="z-plane" />
+    <surface boundary="reflective" coeffs="-10.75182" id="51" type="x-plane" />
+    <surface boundary="reflective" coeffs="10.75182" id="52" type="x-plane" />
+    <surface boundary="reflective" coeffs="-10.75182" id="53" type="y-plane" />
+    <surface boundary="reflective" coeffs="10.75182" id="54" type="y-plane" />
+    <surface boundary="vacuum" coeffs="0.0" id="55" type="z-plane" />
+    <surface boundary="vacuum" coeffs="460.0" id="56" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.38608" id="64" name="RCCA rod clad IR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.48387" id="65" name="RCCA rod clad OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.37338" id="66" name="RCCA rod B4C OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.38227" id="67" name="RCCA rod AIC OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.37845" id="68" name="RCCA rod spacer OR" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.06459" id="69" name="RCCA rod plenum spring OR" type="z-cylinder" />
+    <surface coeffs="376.90909" id="88" name="Bottom of RCCA rod bank D" type="z-plane" />
+    <surface coeffs="378.77909" id="89" name="Top of RCCA rod lower fitting bank D" type="z-plane" />
+    <surface coeffs="480.37909" id="90" name="Top of RCCA rod AIC bank D" type="z-plane" />
+    <surface coeffs="739.45909" id="91" name="Top of RCCA rod B4C bank D" type="z-plane" />
+    <surface coeffs="740.72909" id="92" name="Top of RCCA rod spacer bank D" type="z-plane" />
+    <surface coeffs="752.50909" id="93" name="Top of RCCA rod plenum bank D" type="z-plane" />
+    <surface coeffs="-10.70864" id="124" name="minimum x" type="x-plane" />
+    <surface coeffs="10.70864" id="125" name="maximum x" type="x-plane" />
+    <surface coeffs="-10.70864" id="126" name="minimum y" type="y-plane" />
+    <surface coeffs="10.70864" id="127" name="maximum y" type="y-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>30000</particles>
+    <batches>1000</batches>
+    <inactive>400</inactive>
+    <source particle="neutron" strength="1.0" type="independent">
+      <space type="fission">
+        <parameters>-10.75182 -10.75182 36.748 10.75182 10.75182 402.508</parameters>
+      </space>
+    </source>
+    <output>
+      <summary>true</summary>
+      <tallies>false</tallies>
+    </output>
+    <state_point>
+      <batches>1000</batches>
+    </state_point>
+    <seed>13577293</seed>
+    <entropy_mesh>1</entropy_mesh>
+    <mesh id="1">
+      <dimension>17 17 46</dimension>
+      <lower_left>-10.75182 -10.75182 0.0</lower_left>
+      <upper_right>10.75182 10.75182 460.0</upper_right>
+    </mesh>
+    <temperature_default>566.483</temperature_default>
+    <temperature_method>interpolation</temperature_method>
+    <temperature_range>300.0 600.0</temperature_range>
+    <temperature_tolerance>100.0</temperature_tolerance>
+  </settings>
+  </model>
