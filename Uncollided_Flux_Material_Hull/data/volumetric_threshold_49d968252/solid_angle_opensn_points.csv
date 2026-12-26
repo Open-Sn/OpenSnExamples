@@ -1,0 +1,5 @@
+rho_over_R_above,rho_over_R_up_to,points_sampled,points_where_the_replica_keeps_as_many_directions_as_opensn_traced,mean_fraction_of_the_2048_directions_traced_by_opensn,mean_weight_fraction_of_the_kept_directions,mean_theoretical_fraction,max_abs_weight_fraction_over_theory_minus_1,max_abs_count_fraction_over_theory_minus_1
+1.0,1.05,787,787,0.39104,0.39905,0.39904,1.323e-02,1.940e-01
+1.05,1.1,819,819,0.30348,0.31788,0.31795,2.062e-02,2.327e-01
+1.1,1.25,2394,2394,0.22216,0.23965,0.23965,2.966e-02,4.450e-01
+1.0,1.25,4000,4000,0.27204,0.28703,0.28704,2.966e-02,4.450e-01

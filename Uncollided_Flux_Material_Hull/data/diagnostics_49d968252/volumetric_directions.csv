@@ -1,0 +1,4 @@
+directions_near_polar_x_azimuthal_far_polar_x_azimuthal,max_abs_rel_vs_table4_percent,mean_abs_rel_percent,point_5_5_5_percent,max_abs_rel_vs_point_sources,centreline_max_abs_rel_percent,boxes_max_abs_rel_percent,boxes_mean_abs_rel_percent,source_box_cells_percent,balance,volumetric_phase_seconds,solver_seconds,log
+32x64x16x32,1.28,0.35,0.52,--,6.78,0.62,0.23,-0.03,6.2e-05,1435.8,1435.9,repo/hull-paper-update/kobayashi/runs/real/T3/k3r_T3_TV.log
+32x64x8x16,3.90,1.77,0.52,--,6.29,3.53,1.38,-0.03,4.5e-04,1277.5,1277.5,repo/hull-upstream-gates/manuscript_q/q6/T3/k3r_T3_TV_32x64x8x16.log
+32x64x4x8,16.44,4.26,0.52,--,16.37,12.84,3.96,-0.03,4.6e-06,1248.4,1248.4,repo/hull-upstream-gates/manuscript_q/q6/T3/k3r_T3_TV_32x64x4x8.log

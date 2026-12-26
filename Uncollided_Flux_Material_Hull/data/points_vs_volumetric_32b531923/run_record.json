@@ -1,0 +1,45 @@
+{
+ "case": "P512_TU_32b531923",
+ "mesh": "T3",
+ "n": 8,
+ "variant": "TU",
+ "ranks": 32,
+ "threads": 1,
+ "rc": 0,
+ "opensn_commit": "32b531923",
+ "executable": "/home/jean.ragusa/repo/opensn-vol-box/build-oneapi/python/opensn",
+ "executable_modified": "2026-12-20T16:49:18",
+ "solver_seconds": 1052.758887,
+ "wall_seconds": 1057.820088338,
+ "peak_memory_gb": "10.3879",
+ "busy_processors_before": 0.04,
+ "busy_processors_during": 32.11,
+ "command": "mpiexec -n 32 -bind-to core /home/jean.ragusa/repo/opensn-vol-box/build-oneapi/python/opensn -i /home/jean.ragusa/repo/opensn-hull-paper/scripts/kobayashi_real/kobayashi3_real.py --suppress-color --py mesh_file=\"/home/jean.ragusa/repo/opensn-hull-final-campaign/test/assets/mesh/kobayashi/kobayashi_dog_leg_xfine.msh\" --py prefix=\"k3r_T3_n8_TU\" --py mode=\"uncollided\" --py variant=\"TU\" --py sources_file=\"/home/jean.ragusa/repo/opensn-hull-paper/scripts/kobayashi_real/runs/real/sources/T3_n8.json\" --py vtu=0 --py slices=1",
+ "finished": "2026-12-21T02:23:31",
+ "time_is_a_timing": true,
+ "flux_against_49d968252": {
+  "identical": false,
+  "max_nodal_rel_difference": 1.0849749077392697e-11,
+  "rel_l2_difference": 6.68439347957039e-16
+ },
+ "settings_in_log_32b531923": [
+  "Added 3682 reflected image sources for 526 physical sources and 3 symmetry planes",
+  "Material hull: 17844 triangles between 3 materials and the exterior, bvh tracer",
+  "Material hull: unfolded across 3 reflecting planes for the image sources, 91104 triangles",
+  "Material hull: search \"source_directions\" with 128 bins"
+ ],
+ "settings_in_log_49d968252": [
+  "Added 3682 reflected image sources for 526 physical sources and 3 symmetry planes",
+  "Material hull: 17844 triangles between 3 materials and the exterior, bvh tracer",
+  "Material hull: unfolded across 3 reflecting planes for the image sources, 91104 triangles",
+  "Material hull: search \"source_directions\" with 128 bins"
+ ],
+ "num_sources": 526,
+ "peak_memory_gb_49d968252": 8.57683,
+ "ratios": {
+  "b_over_a": 0.9889862972175602,
+  "c_over_b": 0.8869001359472732,
+  "reduction_of_c_relative_to_b_percent": 11.309986405272676,
+  "reduction_of_c_relative_to_a_percent": 12.286791854775547
+ }
+}

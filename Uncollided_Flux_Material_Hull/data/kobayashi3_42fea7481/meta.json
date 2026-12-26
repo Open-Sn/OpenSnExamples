@@ -1,0 +1,32 @@
+{
+ "opensn_commit": "42fea74819be003cbb63506678f15701a96f1243",
+ "opensn_branches_with_commit": [
+  "uncollided-hull-accel"
+ ],
+ "opensn_tree_clean": true,
+ "executable": "~/repo/opensn-hull-final-campaign/build/python/opensn",
+ "executable_modified": "2026-11-12T22:26:23",
+ "host": "nuen-class03.engr.tamu.edu",
+ "conditions": "Intel oneAPI 2026.1.1 icpx, Release, MPICH 5.0.2; two AMD EPYC 9115 (32 cores, 64 hardware threads), 250 GB, RHEL 9.8",
+ "timing_rule": "a time is quotable when timing_rule_met is true: at least three repetitions during which other processes used less than one processor, before and during the run (campaign.py); solver_seconds is the shortest wall time of solver.Execute() on rank 0 among them",
+ "log_sha256": {
+  "kobayashi3_uncollided_A.log": "655ddf6387557ca5cf008c216a2c815612b377519ddb559dce46b2f2f3e78f77",
+  "kobayashi3_uncollided_B.log": "51a7a4154fff238b4dc5ed0315cd83af90db7bc5ff03f9f3ddbbb7b89c98ba02",
+  "kobayashi3_uncollided_C.log": "1220587753a19a0d634123d5a9937c0b7aaaee1571ec1f546928c35af5d76dba",
+  "kobayashi3_sn_4x8.log": "71a9772b65f621dec365d572aa0b6dd5a395cc7c4c24b573979f4c990bc08158",
+  "kobayashi3_collided_A_4x8.log": "b264a5905466cd1ba4096fdfd48583af92bc0e62516e5b5e59c27e83773233ba",
+  "kobayashi3_collided_C_4x8.log": "b1a809e28faf332a893a81eae0cb1b1390352763c60d0bf786d7423ba0ed36b1",
+  "kobayashi3_sn_8x16.log": "68c400a9aed148222c5e021f5bbc319505bd1d286a2e3e8cf9f61a86c4430b49",
+  "kobayashi3_collided_A_8x16.log": "3ebe1b7dd0a9edb508958ed5dca44878385a4aaafc898a5bd560bef1b27f33f9",
+  "kobayashi3_collided_C_8x16.log": "ed46843cc9ede51b0dd8ea9a5fe59fa11d0be1fcf7bf7b52e204f97500d7f62c",
+  "kobayashi3_sn_16x32.log": "af907dadcb58fa7aeefcc52f30600ff978e05a7e8b8d471c023333b6cab3f301",
+  "kobayashi3_collided_A_16x32.log": "0d8a2d89c28a9d70ad1085834af694d1b7322659ca66d1d1272d79c66f213324",
+  "kobayashi3_collided_C_16x32.log": "546ebbfcc3c50d96e176d5ba12bcffa93e037bbb80a21fb3e95dcc3a1308d2d3",
+  "kobayashi3_sn_24x96.log": "ac9bf59e95db4db846183535e0c7ec2e7955a7b1e5e3b964f050baab93cdf06b",
+  "kobayashi3_collided_A_24x96.log": "5b5b0a612e6a4487ffbea7e7537a66b7d918736f926b2dfb3beabfb5f5446f92",
+  "kobayashi3_collided_C_24x96.log": "653f1d42cd4099453bbe349f41d54640eb95f06d436fca29f7dbca54f5b4b203"
+ },
+ "problem": "Kobayashi problem 3, case ii (scattering ratio 0.5), 111,272 tetrahedra, reflecting planes x = y = z = 0 (inputs/kobayashi3.py)",
+ "reference": "REFERENCE_POINTS of test/python/modules/linear_boltzmann_solvers/transport_uncollided/kobayashi_dog_leg_model.py (OpenSn 160aafb71), which quotes Table 4 of OECD/NEA NSC/DOC(2000)4; the 22 values were compared with the report (all mantissas agree). Case ii is a Monte Carlo result (GMVP) with the fractional standard deviations of points.csv",
+ "source": "the uniform source of the benchmark is replaced by eight point sources at the two-point Gauss rule of the source cube, 125 /s each"
+}

@@ -1,0 +1,6203 @@
+[
+ {
+  "name": "search_T1_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.769568,
+  "solver_seconds_quiet": [
+   0.769568,
+   0.770487
+  ],
+  "solver_seconds_all": [
+   0.769568,
+   0.770487
+  ],
+  "load_before_all": [
+   1.03,
+   0.94
+  ],
+  "other_processors_during_all": [
+   0.03514331153951635,
+   0.033749127753092946
+  ],
+  "started": "2026-12-24T23:01:13",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.748,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.147849,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.769568,
+  "problem": "T1_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.286124,
+  "solver_seconds_quiet": [
+   0.286124,
+   0.286839
+  ],
+  "solver_seconds_all": [
+   0.286124,
+   0.286839
+  ],
+  "load_before_all": [
+   0.87,
+   0.8
+  ],
+  "other_processors_during_all": [
+   0.007492932249093969,
+   0.02288078489573731
+  ],
+  "started": "2026-12-24T23:01:26",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.264,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.15351,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.286124,
+  "problem": "T1_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.6896310690469867,
+  "tracing_speedup_over_segment": 2.833333333333333
+ },
+ {
+  "name": "search_T1_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.095505,
+  "solver_seconds_quiet": [
+   0.09558,
+   0.095505
+  ],
+  "solver_seconds_all": [
+   0.09558,
+   0.095505
+  ],
+  "load_before_all": [
+   0.74,
+   0.68
+  ],
+  "other_processors_during_all": [
+   0.15080188236326242,
+   0.11878723035510898
+  ],
+  "started": "2026-12-24T23:01:42",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.002,
+   "Cell ordering": 0.0,
+   "Ray tracing": 0.068,
+   "Conservation correction": 0.003,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": 0.0,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.002,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.63292,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.095505,
+  "problem": "T1_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.050774,
+  "solver_seconds_quiet": [
+   0.050774,
+   0.051877
+  ],
+  "solver_seconds_all": [
+   0.050774,
+   0.051877
+  ],
+  "load_before_all": [
+   0.62,
+   0.57
+  ],
+  "other_processors_during_all": [
+   0.19472153747688903,
+   0.17429001839834363
+  ],
+  "started": "2026-12-24T23:01:48",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.002,
+   "Cell ordering": 0.0,
+   "Ray tracing": 0.034,
+   "Conservation correction": 0.003,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": 0.0,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.002,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.75564,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.050774,
+  "problem": "T1_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.880982392563123,
+  "tracing_speedup_over_segment": 2.0
+ },
+ {
+  "name": "search_T2_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.358241,
+  "solver_seconds_quiet": [
+   2.358241,
+   2.369225
+  ],
+  "solver_seconds_all": [
+   2.358241,
+   2.369225
+  ],
+  "load_before_all": [
+   0.53,
+   0.52
+  ],
+  "other_processors_during_all": [
+   0.031023878073685264,
+   0.05536428798427175
+  ],
+  "started": "2026-12-24T23:01:58",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.014,
+   "Ray tracing": 2.278,
+   "Conservation correction": 0.046,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.005
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 5.684342e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.263328,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.358241,
+  "problem": "T2_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T2_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.831436,
+  "solver_seconds_quiet": [
+   0.833804,
+   0.831436
+  ],
+  "solver_seconds_all": [
+   0.833804,
+   0.831436
+  ],
+  "load_before_all": [
+   0.48,
+   0.48
+  ],
+  "other_processors_during_all": [
+   0.03533333040740149,
+   0.04924007071092537
+  ],
+  "started": "2026-12-24T23:02:21",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.015,
+   "Ray tracing": 0.761,
+   "Conservation correction": 0.035,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.002,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 5.684342e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.267903,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.831436,
+  "problem": "T2_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.836346994837847,
+  "tracing_speedup_over_segment": 2.9934296977660972
+ },
+ {
+  "name": "search_T2_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.274795,
+  "solver_seconds_quiet": [
+   0.276472,
+   0.274795
+  ],
+  "solver_seconds_all": [
+   0.276472,
+   0.274795
+  ],
+  "load_before_all": [
+   0.44,
+   0.4
+  ],
+  "other_processors_during_all": [
+   0.08921759074017077,
+   0.12761999189902612
+  ],
+  "started": "2026-12-24T23:02:34",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.003,
+   "Cell ordering": 0.001,
+   "Ray tracing": 0.191,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.003,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.82101,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.274795,
+  "problem": "T2_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T2_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.114249,
+  "solver_seconds_quiet": [
+   0.114249,
+   0.116163
+  ],
+  "solver_seconds_all": [
+   0.114249,
+   0.116163
+  ],
+  "load_before_all": [
+   0.37,
+   1.49
+  ],
+  "other_processors_during_all": [
+   0.11701526020883887,
+   0.17374650404517444
+  ],
+  "started": "2026-12-24T23:02:40",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.003,
+   "Cell ordering": 0.001,
+   "Ray tracing": 0.081,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.003,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.96139,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.114249,
+  "problem": "T2_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.4052289297936964,
+  "tracing_speedup_over_segment": 2.3580246913580245
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 19.920693,
+  "solver_seconds_quiet": [
+   19.920693,
+   20.020749
+  ],
+  "solver_seconds_all": [
+   19.920693,
+   20.020749
+  ],
+  "load_before_all": [
+   1.37,
+   1.14
+  ],
+  "other_processors_during_all": [
+   0.04364325288461388,
+   0.0397737139808342
+  ],
+  "started": "2026-12-24T23:02:51",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.19,
+   "Ray tracing": 19.191,
+   "Conservation correction": 0.364,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.054,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43624,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 19.920693,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.972916,
+  "solver_seconds_quiet": [
+   6.972916,
+   6.976957
+  ],
+  "solver_seconds_all": [
+   6.972916,
+   6.976957
+  ],
+  "load_before_all": [
+   1.01,
+   0.92
+  ],
+  "other_processors_during_all": [
+   0.0418979866359908,
+   0.027501983250266607
+  ],
+  "started": "2026-12-24T23:03:52",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.19,
+   "Ray tracing": 6.286,
+   "Conservation correction": 0.349,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.026,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44074,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.972916,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.85686691192035,
+  "tracing_speedup_over_segment": 3.0529748647788737
+ },
+ {
+  "name": "search_T3_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.318253,
+  "solver_seconds_quiet": [
+   2.374708,
+   2.318253
+  ],
+  "solver_seconds_all": [
+   2.374708,
+   2.318253
+  ],
+  "load_before_all": [
+   0.87,
+   1.91
+  ],
+  "other_processors_during_all": [
+   0.0903700631135275,
+   0.14039952159397145
+  ],
+  "started": "2026-12-24T23:04:38",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.019,
+   "Ray tracing": 2.029,
+   "Conservation correction": 0.081,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.007,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.43944,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.318253,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.808798,
+  "solver_seconds_quiet": [
+   0.808798,
+   0.817581
+  ],
+  "solver_seconds_all": [
+   0.808798,
+   0.817581
+  ],
+  "load_before_all": [
+   2.8,
+   3.62
+  ],
+  "other_processors_during_all": [
+   0.09811921620722121,
+   0.10838466305006034
+  ],
+  "started": "2026-12-24T23:04:48",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.019,
+   "Ray tracing": 0.618,
+   "Conservation correction": 0.077,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.023
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.61369,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.808798,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.86629417975811,
+  "tracing_speedup_over_segment": 3.2831715210355985
+ },
+ {
+  "name": "search_P_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.700459,
+  "solver_seconds_quiet": [
+   7.829685,
+   7.700459
+  ],
+  "solver_seconds_all": [
+   7.829685,
+   7.700459
+  ],
+  "load_before_all": [
+   3.33,
+   2.33
+  ],
+  "other_processors_during_all": [
+   0.04237833499912072,
+   0.04269242562140231
+  ],
+  "started": "2026-12-24T23:05:32",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.039,
+   "Ray tracing": 7.521,
+   "Conservation correction": 0.105,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.96368,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.700459,
+  "problem": "P_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_P_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.635673,
+  "solver_seconds_quiet": [
+   3.640069,
+   3.635673
+  ],
+  "solver_seconds_all": [
+   3.640069,
+   3.635673
+  ],
+  "load_before_all": [
+   1.79,
+   1.51
+  ],
+  "other_processors_during_all": [
+   0.04276200080988833,
+   0.041546893542727295
+  ],
+  "started": "2026-12-24T23:06:24",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.039,
+   "Ray tracing": 3.453,
+   "Conservation correction": 0.102,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.97187,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.635673,
+  "problem": "P_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.11802849156126,
+  "tracing_speedup_over_segment": 2.1781059947871415
+ },
+ {
+  "name": "search_P_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.91282,
+  "solver_seconds_quiet": [
+   0.91282,
+   0.925551
+  ],
+  "solver_seconds_all": [
+   0.91282,
+   0.925551
+  ],
+  "load_before_all": [
+   1.26,
+   2.24
+  ],
+  "other_processors_during_all": [
+   0.08878408797165907,
+   0.11289011452998725
+  ],
+  "started": "2026-12-24T23:06:47",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.004,
+   "Ray tracing": 0.704,
+   "Conservation correction": 0.016,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 4.61603,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.91282,
+  "problem": "P_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_P_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.449212,
+  "solver_seconds_quiet": [
+   0.452451,
+   0.449212
+  ],
+  "solver_seconds_all": [
+   0.452451,
+   0.449212
+  ],
+  "load_before_all": [
+   2.06,
+   3.0
+  ],
+  "other_processors_during_all": [
+   0.09869789809609582,
+   0.090178397607781
+  ],
+  "started": "2026-12-24T23:07:13",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.004,
+   "Ray tracing": 0.324,
+   "Conservation correction": 0.015,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.005
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 4.87021,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.449212,
+  "problem": "P_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.032047229370542,
+  "tracing_speedup_over_segment": 2.1728395061728394
+ },
+ {
+  "name": "search_T1r_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.30582,
+  "solver_seconds_quiet": [
+   6.30582,
+   6.343608
+  ],
+  "solver_seconds_all": [
+   6.30582,
+   6.343608
+  ],
+  "load_before_all": [
+   3.71,
+   3.22
+  ],
+  "other_processors_during_all": [
+   0.04179072287158565,
+   0.07296181467594422
+  ],
+  "started": "2026-12-24T23:07:21",
+  "flux_sha256": "1f3d708260dde4af80c46a71b34a589c804a51e0578b66302a5b326c4cb09040",
+  "phase_times": {
+   "Material hull": 0.008,
+   "Cell ordering": 0.049,
+   "Ray tracing": 6.057,
+   "Conservation correction": 0.14,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.025,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9828512,
+  "alpha_max": 1.020525,
+  "max_cell_residual_logged": 4.223623e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 7840,
+  "hull_build_seconds": 0.008,
+  "traced_cells": 38608,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.556986,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.30582,
+  "problem": "T1r_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1r_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.303306,
+  "solver_seconds_quiet": [
+   2.303306,
+   2.307961
+  ],
+  "solver_seconds_all": [
+   2.303306,
+   2.307961
+  ],
+  "load_before_all": [
+   2.71,
+   2.37
+  ],
+  "other_processors_during_all": [
+   0.02908884581979711,
+   0.03564660320614951
+  ],
+  "started": "2026-12-24T23:07:48",
+  "flux_sha256": "1f3d708260dde4af80c46a71b34a589c804a51e0578b66302a5b326c4cb09040",
+  "phase_times": {
+   "Material hull": 0.008,
+   "Cell ordering": 0.05,
+   "Ray tracing": 2.084,
+   "Conservation correction": 0.122,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.007,
+   "Output": 0.009
+  },
+  "alpha_min": 0.9828512,
+  "alpha_max": 1.020525,
+  "max_cell_residual_logged": 4.223623e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 7840,
+  "hull_build_seconds": 0.008,
+  "traced_cells": 38608,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.56227,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.303306,
+  "problem": "T1r_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.737725686469796,
+  "tracing_speedup_over_segment": 2.906429942418426
+ },
+ {
+  "name": "search_T1r_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.728475,
+  "solver_seconds_quiet": [
+   0.737376,
+   0.728475
+  ],
+  "solver_seconds_all": [
+   0.737376,
+   0.728475
+  ],
+  "load_before_all": [
+   2.08,
+   1.91
+  ],
+  "other_processors_during_all": [
+   0.15081731396001133,
+   0.1669742302463573
+  ],
+  "started": "2026-12-24T23:08:13",
+  "flux_sha256": "1f3d708260dde4af80c46a71b34a589c804a51e0578b66302a5b326c4cb09040",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.53,
+   "Conservation correction": 0.027,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9828512,
+  "alpha_max": 1.020525,
+  "max_cell_residual_logged": 4.223623e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 7840,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 38608,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.2721,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.728475,
+  "problem": "T1r_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1r_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.27274,
+  "solver_seconds_quiet": [
+   0.274909,
+   0.27274
+  ],
+  "solver_seconds_all": [
+   0.274909,
+   0.27274
+  ],
+  "load_before_all": [
+   1.76,
+   2.74
+  ],
+  "other_processors_during_all": [
+   0.15971422379668432,
+   0.20462177542801957
+  ],
+  "started": "2026-12-24T23:08:26",
+  "flux_sha256": "1f3d708260dde4af80c46a71b34a589c804a51e0578b66302a5b326c4cb09040",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.186,
+   "Conservation correction": 0.026,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9828512,
+  "alpha_max": 1.020525,
+  "max_cell_residual_logged": 4.223623e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 7840,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 38608,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.42533,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.27274,
+  "problem": "T1r_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.6709503556500698,
+  "tracing_speedup_over_segment": 2.849462365591398
+ },
+ {
+  "name": "search_T1rr_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 55.743374,
+  "solver_seconds_quiet": [
+   55.743374,
+   56.142335
+  ],
+  "solver_seconds_all": [
+   55.743374,
+   56.142335
+  ],
+  "load_before_all": [
+   2.52,
+   1.35
+  ],
+  "other_processors_during_all": [
+   0.04157950029863298,
+   0.047350346085873005
+  ],
+  "started": "2026-12-24T23:08:33",
+  "flux_sha256": "5d0913b6a101fc690e0f1dbdd756ccd6123f9b492c9cf83816a5fbb7f72c8ae1",
+  "phase_times": {
+   "Material hull": 0.086,
+   "Cell ordering": 0.519,
+   "Ray tracing": 53.753,
+   "Conservation correction": 0.99,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.129,
+   "Output": 0.022
+  },
+  "alpha_min": 0.9905257,
+  "alpha_max": 1.008,
+  "max_cell_residual_logged": 4.885194e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-15,
+  "hull_triangles": 31360,
+  "hull_build_seconds": 0.086,
+  "traced_cells": 308864,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.78283,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 55.743374,
+  "problem": "T1rr_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1rr_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 18.841179,
+  "solver_seconds_quiet": [
+   18.870921,
+   18.841179
+  ],
+  "solver_seconds_all": [
+   18.870921,
+   18.841179
+  ],
+  "load_before_all": [
+   1.01,
+   0.92
+  ],
+  "other_processors_during_all": [
+   0.04087542217029648,
+   0.04771769227927255
+  ],
+  "started": "2026-12-24T23:11:46",
+  "flux_sha256": "5d0913b6a101fc690e0f1dbdd756ccd6123f9b492c9cf83816a5fbb7f72c8ae1",
+  "phase_times": {
+   "Material hull": 0.086,
+   "Cell ordering": 0.52,
+   "Ray tracing": 16.954,
+   "Conservation correction": 0.878,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.137,
+   "Output": 0.023
+  },
+  "alpha_min": 0.9905257,
+  "alpha_max": 1.008,
+  "max_cell_residual_logged": 4.885194e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-15,
+  "hull_triangles": 31360,
+  "hull_build_seconds": 0.086,
+  "traced_cells": 308864,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.78321,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 18.841179,
+  "problem": "T1rr_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.9585926655651433,
+  "tracing_speedup_over_segment": 3.1705202312138727
+ },
+ {
+  "name": "search_T1rr_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.766916,
+  "solver_seconds_quiet": [
+   6.766916,
+   6.773352
+  ],
+  "solver_seconds_all": [
+   6.766916,
+   6.773352
+  ],
+  "load_before_all": [
+   0.88,
+   4.09
+  ],
+  "other_processors_during_all": [
+   0.10460665981233723,
+   0.09912865697454151
+  ],
+  "started": "2026-12-24T23:12:25",
+  "flux_sha256": "5d0913b6a101fc690e0f1dbdd756ccd6123f9b492c9cf83816a5fbb7f72c8ae1",
+  "phase_times": {
+   "Material hull": 0.021,
+   "Cell ordering": 0.057,
+   "Ray tracing": 5.786,
+   "Conservation correction": 0.219,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.02,
+   "Output": 0.006
+  },
+  "alpha_min": 0.9905257,
+  "alpha_max": 1.008,
+  "max_cell_residual_logged": 4.885194e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 31360,
+  "hull_build_seconds": 0.021,
+  "traced_cells": 308864,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 6.39225,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.766916,
+  "problem": "T1rr_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T1rr_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.138343,
+  "solver_seconds_quiet": [
+   2.138343,
+   2.151267
+  ],
+  "solver_seconds_all": [
+   2.138343,
+   2.151267
+  ],
+  "load_before_all": [
+   6.19,
+   6.42
+  ],
+  "other_processors_during_all": [
+   0.12622813580740447,
+   0.1115830151731125
+  ],
+  "started": "2026-12-24T23:13:01",
+  "flux_sha256": "5d0913b6a101fc690e0f1dbdd756ccd6123f9b492c9cf83816a5fbb7f72c8ae1",
+  "phase_times": {
+   "Material hull": 0.02,
+   "Cell ordering": 0.056,
+   "Ray tracing": 1.671,
+   "Conservation correction": 0.222,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.018,
+   "Output": 0.006
+  },
+  "alpha_min": 0.9905257,
+  "alpha_max": 1.008,
+  "max_cell_residual_logged": 4.885194e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 31360,
+  "hull_build_seconds": 0.02,
+  "traced_cells": 308864,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 28,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 6.59087,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.138343,
+  "problem": "T1rr_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.164560596686313,
+  "tracing_speedup_over_segment": 3.4625972471573903
+ },
+ {
+  "name": "search_T3r_C_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 175.115846,
+  "solver_seconds_quiet": [
+   179.657199,
+   175.115846
+  ],
+  "solver_seconds_all": [
+   179.657199,
+   175.115846
+  ],
+  "load_before_all": [
+   7.39,
+   1.05
+  ],
+  "other_processors_during_all": [
+   0.04229936356195923,
+   0.03570598659796276
+  ],
+  "started": "2026-12-24T23:17:17",
+  "flux_sha256": "5a259565b6597a157ace6c4e5625c1dabbfc8db2b4d71746a0597d7cb796447d",
+  "phase_times": {
+   "Material hull": 0.254,
+   "Cell ordering": 1.55,
+   "Ray tracing": 169.492,
+   "Conservation correction": 2.683,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.35,
+   "Output": 0.054
+  },
+  "alpha_min": 0.9937677,
+  "alpha_max": 1.005827,
+  "max_cell_residual_logged": 5.112102e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 7.389644e-15,
+  "hull_triangles": 71376,
+  "hull_build_seconds": 0.254,
+  "traced_cells": 890176,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 10.8426,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 175.115846,
+  "problem": "T3r_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3r_C_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 56.935682,
+  "solver_seconds_quiet": [
+   57.97544,
+   56.935682
+  ],
+  "solver_seconds_all": [
+   57.97544,
+   56.935682
+  ],
+  "load_before_all": [
+   0.92,
+   1.06
+  ],
+  "other_processors_during_all": [
+   0.03389698369152676,
+   0.03408092163382903
+  ],
+  "started": "2026-12-24T23:22:50",
+  "flux_sha256": "5a259565b6597a157ace6c4e5625c1dabbfc8db2b4d71746a0597d7cb796447d",
+  "phase_times": {
+   "Material hull": 0.25,
+   "Cell ordering": 1.557,
+   "Ray tracing": 51.292,
+   "Conservation correction": 2.622,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.422,
+   "Output": 0.059
+  },
+  "alpha_min": 0.9937677,
+  "alpha_max": 1.005827,
+  "max_cell_residual_logged": 5.112102e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 7.389644e-15,
+  "hull_triangles": 71376,
+  "hull_build_seconds": 0.25,
+  "traced_cells": 890176,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 10.8445,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 56.935682,
+  "problem": "T3r_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.075678376874453,
+  "tracing_speedup_over_segment": 3.3044529361303905
+ },
+ {
+  "name": "search_T3r_C_segment_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 20.149609,
+  "solver_seconds_quiet": [
+   20.81364,
+   20.149609
+  ],
+  "solver_seconds_all": [
+   20.81364,
+   20.149609
+  ],
+  "load_before_all": [
+   0.93,
+   6.99
+  ],
+  "other_processors_during_all": [
+   0.09693460120773198,
+   0.09184542775841104
+  ],
+  "started": "2026-12-24T23:25:19",
+  "flux_sha256": "5a259565b6597a157ace6c4e5625c1dabbfc8db2b4d71746a0597d7cb796447d",
+  "phase_times": {
+   "Material hull": 0.066,
+   "Cell ordering": 0.176,
+   "Ray tracing": 14.449,
+   "Conservation correction": 0.651,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.041,
+   "Output": 0.013
+  },
+  "alpha_min": 0.9937677,
+  "alpha_max": 1.005827,
+  "max_cell_residual_logged": 5.112102e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.023182e-15,
+  "hull_triangles": 71376,
+  "hull_build_seconds": 0.066,
+  "traced_cells": 890176,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 14.4272,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 20.149609,
+  "problem": "T3r_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3r_C_sd128_np16_nt1",
+  "set": "search_dogleg",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.447476,
+  "solver_seconds_quiet": [
+   6.49839,
+   6.447476
+  ],
+  "solver_seconds_all": [
+   6.49839,
+   6.447476
+  ],
+  "load_before_all": [
+   10.65,
+   11.19
+  ],
+  "other_processors_during_all": [
+   0.0860569521693336,
+   0.08883826366596599
+  ],
+  "started": "2026-12-24T23:26:30",
+  "flux_sha256": "5a259565b6597a157ace6c4e5625c1dabbfc8db2b4d71746a0597d7cb796447d",
+  "phase_times": {
+   "Material hull": 0.055,
+   "Cell ordering": 0.177,
+   "Ray tracing": 4.356,
+   "Conservation correction": 0.611,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.048,
+   "Output": 0.013
+  },
+  "alpha_min": 0.9937677,
+  "alpha_max": 1.005827,
+  "max_cell_residual_logged": 5.112102e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.023182e-15,
+  "hull_triangles": 71376,
+  "hull_build_seconds": 0.055,
+  "traced_cells": 890176,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 14.6519,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.447476,
+  "problem": "T3r_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.125193331468004,
+  "tracing_speedup_over_segment": 3.3170339761248853
+ },
+ {
+  "name": "search_T1_C_sd64_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.281384,
+  "solver_seconds_quiet": [
+   0.28463,
+   0.281384
+  ],
+  "solver_seconds_all": [
+   0.28463,
+   0.281384
+  ],
+  "load_before_all": [
+   11.81,
+   10.86
+  ],
+  "other_processors_during_all": [
+   0.04264411539714439,
+   0.01949967304129156
+  ],
+  "started": "2026-12-24T23:27:04",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.26,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.149131,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.281384,
+  "problem": "T1_C",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.7349387314133,
+  "tracing_speedup_over_segment": 2.876923076923077
+ },
+ {
+  "name": "search_T1_C_sd256_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.307387,
+  "solver_seconds_quiet": [
+   0.307387,
+   0.30743
+  ],
+  "solver_seconds_all": [
+   0.307387,
+   0.30743
+  ],
+  "load_before_all": [
+   10.07,
+   9.34
+  ],
+  "other_processors_during_all": [
+   0.06003652098755274,
+   0.008280476569707184
+  ],
+  "started": "2026-12-24T23:27:09",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.284,
+   "Conservation correction": 0.011,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.172487,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.307387,
+  "problem": "T1_C",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.503580177431056,
+  "tracing_speedup_over_segment": 2.6338028169014085
+ },
+ {
+  "name": "search_T1_C_sd512_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.378069,
+  "solver_seconds_quiet": [
+   0.378069,
+   0.379267
+  ],
+  "solver_seconds_all": [
+   0.378069,
+   0.379267
+  ],
+  "load_before_all": [
+   7.98,
+   7.42
+  ],
+  "other_processors_during_all": [
+   0.036925762017607444,
+   0.04515920917089032
+  ],
+  "started": "2026-12-24T23:27:21",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.353,
+   "Conservation correction": 0.011,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.240787,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.378069,
+  "problem": "T1_C",
+  "search": "sd512",
+  "solver_speedup_over_segment": 2.035522616242009,
+  "tracing_speedup_over_segment": 2.1189801699716715
+ },
+ {
+  "name": "search_T2_C_sd64_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.839788,
+  "solver_seconds_quiet": [
+   0.839788,
+   0.846369
+  ],
+  "solver_seconds_all": [
+   0.839788,
+   0.846369
+  ],
+  "load_before_all": [
+   6.83,
+   6.28
+  ],
+  "other_processors_during_all": [
+   0.02152551787975796,
+   0.08976730459978256
+  ],
+  "started": "2026-12-24T23:27:32",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.015,
+   "Ray tracing": 0.768,
+   "Conservation correction": 0.036,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.002,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 5.684342e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.265691,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.839788,
+  "problem": "T2_C",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.8081384825694107,
+  "tracing_speedup_over_segment": 2.9661458333333335
+ },
+ {
+  "name": "search_T2_C_sd256_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.851442,
+  "solver_seconds_quiet": [
+   0.851442,
+   0.861202
+  ],
+  "solver_seconds_all": [
+   0.851442,
+   0.861202
+  ],
+  "load_before_all": [
+   5.78,
+   4.96
+  ],
+  "other_processors_during_all": [
+   0.04917184332204504,
+   0.03896381501966117
+  ],
+  "started": "2026-12-24T23:27:45",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.014,
+   "Ray tracing": 0.781,
+   "Conservation correction": 0.036,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.002,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 5.684342e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.280588,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.851442,
+  "problem": "T2_C",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.7697024577129152,
+  "tracing_speedup_over_segment": 2.916773367477593
+ },
+ {
+  "name": "search_T2_C_sd512_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.958244,
+  "solver_seconds_quiet": [
+   0.958244,
+   0.967613
+  ],
+  "solver_seconds_all": [
+   0.958244,
+   0.967613
+  ],
+  "load_before_all": [
+   4.72,
+   4.35
+  ],
+  "other_processors_during_all": [
+   0.04244310482621673,
+   0.045813490999893895
+  ],
+  "started": "2026-12-24T23:27:59",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.014,
+   "Ray tracing": 0.874,
+   "Conservation correction": 0.049,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.002,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 5.684342e-16,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.350568,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.958244,
+  "problem": "T2_C",
+  "search": "sd512",
+  "solver_speedup_over_segment": 2.4610026256360595,
+  "tracing_speedup_over_segment": 2.606407322654462
+ },
+ {
+  "name": "search_T3_C_sd64_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.201476,
+  "solver_seconds_quiet": [
+   7.231817,
+   7.201476
+  ],
+  "solver_seconds_all": [
+   7.231817,
+   7.201476
+  ],
+  "load_before_all": [
+   3.83,
+   3.2
+  ],
+  "other_processors_during_all": [
+   0.028823047287062215,
+   0.046774053356147045
+  ],
+  "started": "2026-12-24T23:28:30",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.185,
+   "Ray tracing": 6.523,
+   "Conservation correction": 0.344,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.027,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43357,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.201476,
+  "problem": "T3_C",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.7661958465181304,
+  "tracing_speedup_over_segment": 2.9420512034340027
+ },
+ {
+  "name": "search_T3_C_sd256_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.899506,
+  "solver_seconds_quiet": [
+   6.899506,
+   6.904656
+  ],
+  "solver_seconds_all": [
+   6.899506,
+   6.904656
+  ],
+  "load_before_all": [
+   2.5,
+   2.06
+  ],
+  "other_processors_during_all": [
+   0.04278415362198246,
+   0.04229602446102371
+  ],
+  "started": "2026-12-24T23:28:48",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.186,
+   "Ray tracing": 6.216,
+   "Conservation correction": 0.352,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.027,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.45319,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.899506,
+  "problem": "T3_C",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.887263667862598,
+  "tracing_speedup_over_segment": 3.087355212355212
+ },
+ {
+  "name": "search_T3_C_sd512_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.023794,
+  "solver_seconds_quiet": [
+   7.023794,
+   7.073927
+  ],
+  "solver_seconds_all": [
+   7.023794,
+   7.073927
+  ],
+  "load_before_all": [
+   1.88,
+   1.69
+  ],
+  "other_processors_during_all": [
+   0.03832738893756689,
+   0.03234310763751291
+  ],
+  "started": "2026-12-24T23:29:24",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.184,
+   "Ray tracing": 6.337,
+   "Conservation correction": 0.356,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.026,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.50879,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.023794,
+  "problem": "T3_C",
+  "search": "sd512",
+  "solver_speedup_over_segment": 2.836172729439389,
+  "tracing_speedup_over_segment": 3.028404607858608
+ },
+ {
+  "name": "search_P_C_sd64_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.714906,
+  "solver_seconds_quiet": [
+   3.726412,
+   3.714906
+  ],
+  "solver_seconds_all": [
+   3.726412,
+   3.714906
+  ],
+  "load_before_all": [
+   1.54,
+   1.41
+  ],
+  "other_processors_during_all": [
+   0.03745307295588678,
+   0.038798523926089346
+  ],
+  "started": "2026-12-24T23:30:23",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.039,
+   "Ray tracing": 3.528,
+   "Conservation correction": 0.105,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.01
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.96804,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.714906,
+  "problem": "P_C",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.0728543333263345,
+  "tracing_speedup_over_segment": 2.131802721088435
+ },
+ {
+  "name": "search_P_C_sd256_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.635329,
+  "solver_seconds_quiet": [
+   3.635329,
+   3.661764
+  ],
+  "solver_seconds_all": [
+   3.635329,
+   3.661764
+  ],
+  "load_before_all": [
+   1.39,
+   1.34
+  ],
+  "other_processors_during_all": [
+   0.03729421390473068,
+   0.03845351771277236
+  ],
+  "started": "2026-12-24T23:30:47",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.039,
+   "Ray tracing": 3.451,
+   "Conservation correction": 0.104,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.009
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.99236,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.635329,
+  "problem": "P_C",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.1182289140817794,
+  "tracing_speedup_over_segment": 2.1793682990437553
+ },
+ {
+  "name": "search_P_C_sd512_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.796836,
+  "solver_seconds_quiet": [
+   3.846868,
+   3.796836
+  ],
+  "solver_seconds_all": [
+   3.846868,
+   3.796836
+  ],
+  "load_before_all": [
+   1.14,
+   1.09
+  ],
+  "other_processors_during_all": [
+   0.03877191787477114,
+   0.0397225565208191
+  ],
+  "started": "2026-12-24T23:31:58",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.04,
+   "Ray tracing": 3.609,
+   "Conservation correction": 0.105,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.01
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.07634,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.796836,
+  "problem": "P_C",
+  "search": "sd512",
+  "solver_speedup_over_segment": 2.0281252600849764,
+  "tracing_speedup_over_segment": 2.083956774729842
+ },
+ {
+  "name": "search_T3_C_shaft_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 18.956036,
+  "solver_seconds_quiet": [
+   18.974353,
+   18.956036
+  ],
+  "solver_seconds_all": [
+   18.974353,
+   18.956036
+  ],
+  "load_before_all": [
+   0.98,
+   0.91
+  ],
+  "other_processors_during_all": [
+   0.03833154487820926,
+   0.0401965926839091
+  ],
+  "started": "2026-12-24T23:32:51",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.187,
+   "Ray tracing": 18.24,
+   "Conservation correction": 0.358,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.049,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43538,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 18.956036,
+  "problem": "T3_C",
+  "search": "shaft",
+  "solver_speedup_over_segment": 1.05088917324276,
+  "tracing_speedup_over_segment": 1.0521381578947369
+ },
+ {
+  "name": "search_T3_C_leaf1_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 19.56366,
+  "solver_seconds_quiet": [
+   19.56366,
+   19.729279
+  ],
+  "solver_seconds_all": [
+   19.56366,
+   19.729279
+  ],
+  "load_before_all": [
+   0.86,
+   0.84
+  ],
+  "other_processors_during_all": [
+   0.03609016986981801,
+   0.039275521501377995
+  ],
+  "started": "2026-12-24T23:33:21",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.034,
+   "Cell ordering": 0.188,
+   "Ray tracing": 18.847,
+   "Conservation correction": 0.359,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.049,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.034,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43546,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 19.56366,
+  "problem": "T3_C",
+  "search": "leaf1",
+  "solver_speedup_over_segment": 1.0182498060178924,
+  "tracing_speedup_over_segment": 1.018252241736085
+ },
+ {
+  "name": "search_T3_C_leaf16_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 26.842807,
+  "solver_seconds_quiet": [
+   26.842807,
+   26.89721
+  ],
+  "solver_seconds_all": [
+   26.842807,
+   26.89721
+  ],
+  "load_before_all": [
+   0.82,
+   0.82
+  ],
+  "other_processors_during_all": [
+   0.03365039310245535,
+   0.03459543415924261
+  ],
+  "started": "2026-12-24T23:34:22",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.183,
+   "Ray tracing": 26.123,
+   "Conservation correction": 0.374,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.043,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.4351,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 26.842807,
+  "problem": "T3_C",
+  "search": "leaf16",
+  "solver_speedup_over_segment": 0.7421240632546365,
+  "tracing_speedup_over_segment": 0.7346399724380813
+ },
+ {
+  "name": "search_T3_B_segment_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "B",
+  "timing_rule_met": true,
+  "solver_seconds": 9.669513,
+  "solver_seconds_quiet": [
+   9.678736,
+   9.669513
+  ],
+  "solver_seconds_all": [
+   9.678736,
+   9.669513
+  ],
+  "load_before_all": [
+   0.83,
+   0.8
+  ],
+  "other_processors_during_all": [
+   0.03764256282614408,
+   0.04475503167020828
+  ],
+  "started": "2026-12-24T23:35:58",
+  "flux_sha256": "3400f146ef83f222233a2763d10317aac6fda69a2d237c47c70c417ab26e0db2",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.179,
+   "Ray tracing": 0.12,
+   "Conservation correction": 0.001,
+   "Bulk sweep": 9.162,
+   "Image sources": 0.0,
+   "Balance and moments": 0.082,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9997473,
+  "alpha_max": 1.000321,
+  "max_cell_residual_logged": 3.201366e-16,
+  "removal_rate": 124.8963,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1037,
+  "conservation_error": 1.409717e-14,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.39808,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 9.669513,
+  "problem": "T3_B",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_B_sd128_np1_nt1",
+  "set": "search_dogleg",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "B",
+  "timing_rule_met": true,
+  "solver_seconds": 9.558405,
+  "solver_seconds_quiet": [
+   9.575251,
+   9.558405
+  ],
+  "solver_seconds_all": [
+   9.575251,
+   9.558405
+  ],
+  "load_before_all": [
+   0.78,
+   0.76
+  ],
+  "other_processors_during_all": [
+   0.031094121580235775,
+   0.0393128333942423
+  ],
+  "started": "2026-12-24T23:36:38",
+  "flux_sha256": "3400f146ef83f222233a2763d10317aac6fda69a2d237c47c70c417ab26e0db2",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.179,
+   "Ray tracing": 0.07,
+   "Conservation correction": 0.001,
+   "Bulk sweep": 9.102,
+   "Image sources": 0.0,
+   "Balance and moments": 0.081,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9997473,
+  "alpha_max": 1.000321,
+  "max_cell_residual_logged": 3.201366e-16,
+  "removal_rate": 124.8963,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1037,
+  "conservation_error": 1.409717e-14,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.40007,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 9.558405,
+  "problem": "T3_B",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.0116241151112555,
+  "tracing_speedup_over_segment": 1.714285714285714
+ },
+ {
+  "name": "search_T3_C_segment_np2_nt1",
+  "set": "search_scaling",
+  "ranks": 2,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 11.47112,
+  "solver_seconds_quiet": [
+   11.47112,
+   11.601754
+  ],
+  "solver_seconds_all": [
+   11.47112,
+   11.601754
+  ],
+  "load_before_all": [
+   0.75,
+   0.94
+  ],
+  "other_processors_during_all": [
+   0.051601376152002394,
+   0.04444914238345163
+  ],
+  "started": "2026-12-24T23:36:59",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.019,
+   "Cell ordering": 0.139,
+   "Ray tracing": 8.296,
+   "Conservation correction": 0.227,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.027,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -7.958079e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.019,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.61421,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 11.47112,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np4_nt1",
+  "set": "search_scaling",
+  "ranks": 4,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.235116,
+  "solver_seconds_quiet": [
+   6.235116,
+   6.270217
+  ],
+  "solver_seconds_all": [
+   6.235116,
+   6.270217
+  ],
+  "load_before_all": [
+   1.08,
+   1.41
+  ],
+  "other_processors_during_all": [
+   0.05287091137656152,
+   0.0678473275381636
+  ],
+  "started": "2026-12-24T23:37:40",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.014,
+   "Cell ordering": 0.067,
+   "Ray tracing": 4.969,
+   "Conservation correction": 0.147,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.022,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.014,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.92546,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.235116,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np8_nt1",
+  "set": "search_scaling",
+  "ranks": 8,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.990613,
+  "solver_seconds_quiet": [
+   3.990613,
+   4.054827
+  ],
+  "solver_seconds_all": [
+   3.990613,
+   4.054827
+  ],
+  "load_before_all": [
+   1.66,
+   2.0
+  ],
+  "other_processors_during_all": [
+   0.0785772746531904,
+   0.07098562920986953
+  ],
+  "started": "2026-12-24T23:38:09",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.011,
+   "Cell ordering": 0.038,
+   "Ray tracing": 2.634,
+   "Conservation correction": 0.099,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.003,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -3.410605e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.011,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.47078,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.990613,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np32_nt1",
+  "set": "search_scaling",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.228885,
+  "solver_seconds_quiet": [
+   1.228885,
+   1.244316
+  ],
+  "solver_seconds_all": [
+   1.228885,
+   1.244316
+  ],
+  "load_before_all": [
+   2.69,
+   4.63
+  ],
+  "other_processors_during_all": [
+   0.2857281780098137,
+   0.28948601663458945
+  ],
+  "started": "2026-12-24T23:38:32",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.009,
+   "Cell ordering": 0.007,
+   "Ray tracing": 0.668,
+   "Conservation correction": 0.067,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.005
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -6.82121e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.009,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 5.74226,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.228885,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt2",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 2,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 10.297932,
+  "solver_seconds_quiet": [
+   10.297932,
+   10.353153
+  ],
+  "solver_seconds_all": [
+   10.297932,
+   10.353153
+  ],
+  "load_before_all": [
+   4.26,
+   3.39
+  ],
+  "other_processors_during_all": [
+   0.04739356238422589,
+   0.04411923488742718
+  ],
+  "started": "2026-12-24T23:38:49",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.188,
+   "Ray tracing": 9.586,
+   "Conservation correction": 0.356,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.047,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43935,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 10.297932,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt4",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 4,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 5.801531,
+  "solver_seconds_quiet": [
+   5.83914,
+   5.801531
+  ],
+  "solver_seconds_all": [
+   5.83914,
+   5.801531
+  ],
+  "load_before_all": [
+   2.64,
+   2.42
+  ],
+  "other_processors_during_all": [
+   0.050532393598838904,
+   0.04554917857517533
+  ],
+  "started": "2026-12-24T23:39:48",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.186,
+   "Ray tracing": 5.116,
+   "Conservation correction": 0.362,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.017,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43793,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 5.801531,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt8",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 8,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.704678,
+  "solver_seconds_quiet": [
+   3.704678,
+   3.733443
+  ],
+  "solver_seconds_all": [
+   3.704678,
+   3.733443
+  ],
+  "load_before_all": [
+   2.24,
+   2.4
+  ],
+  "other_processors_during_all": [
+   0.049519227906413485,
+   0.04506291959246592
+  ],
+  "started": "2026-12-24T23:40:05",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.187,
+   "Ray tracing": 2.992,
+   "Conservation correction": 0.334,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.034,
+   "Output": 0.028
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43838,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.704678,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt16",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 16,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.355561,
+  "solver_seconds_quiet": [
+   2.376334,
+   2.355561
+  ],
+  "solver_seconds_all": [
+   2.376334,
+   2.355561
+  ],
+  "load_before_all": [
+   2.53,
+   2.11
+  ],
+  "other_processors_during_all": [
+   0.06183165050084855,
+   0.04936045953160003
+  ],
+  "started": "2026-12-24T23:40:47",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.187,
+   "Ray tracing": 1.67,
+   "Conservation correction": 0.334,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.021,
+   "Output": 0.027
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44067,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.355561,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np1_nt32",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.622529,
+  "solver_seconds_quiet": [
+   1.622529,
+   1.63488
+  ],
+  "solver_seconds_all": [
+   1.622529,
+   1.63488
+  ],
+  "load_before_all": [
+   1.86,
+   1.59
+  ],
+  "other_processors_during_all": [
+   0.07213371404649561,
+   0.05950428016827248
+  ],
+  "started": "2026-12-24T23:41:00",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.195,
+   "Ray tracing": 0.885,
+   "Conservation correction": 0.371,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.023,
+   "Output": 0.028
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43205,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.622529,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np4_nt8",
+  "set": "search_scaling",
+  "ranks": 4,
+  "threads": 8,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.116556,
+  "solver_seconds_quiet": [
+   1.116556,
+   1.117463
+  ],
+  "solver_seconds_all": [
+   1.116556,
+   1.117463
+  ],
+  "load_before_all": [
+   1.42,
+   1.49
+  ],
+  "other_processors_during_all": [
+   0.0950788985155378,
+   0.08411378724736081
+  ],
+  "started": "2026-12-24T23:41:26",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.046,
+   "Ray tracing": 0.741,
+   "Conservation correction": 0.123,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.007,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.94028,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.116556,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_segment_np16_nt2",
+  "set": "search_scaling",
+  "ranks": 16,
+  "threads": 2,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.187537,
+  "solver_seconds_quiet": [
+   1.187537,
+   1.189541
+  ],
+  "solver_seconds_all": [
+   1.187537,
+   1.189541
+  ],
+  "load_before_all": [
+   1.56,
+   3.68
+  ],
+  "other_processors_during_all": [
+   0.16507585883174059,
+   0.18284117595622956
+  ],
+  "started": "2026-12-24T23:41:43",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.009,
+   "Cell ordering": 0.017,
+   "Ray tracing": 0.967,
+   "Conservation correction": 0.071,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.009,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.44613,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.187537,
+  "problem": "T3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_sd128_np2_nt1",
+  "set": "search_scaling",
+  "ranks": 2,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.903219,
+  "solver_seconds_quiet": [
+   3.903219,
+   3.911657
+  ],
+  "solver_seconds_all": [
+   3.903219,
+   3.911657
+  ],
+  "load_before_all": [
+   3.38,
+   2.91
+  ],
+  "other_processors_during_all": [
+   0.04351403914161852,
+   0.0372138668459049
+  ],
+  "started": "2026-12-24T23:42:00",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.019,
+   "Cell ordering": 0.14,
+   "Ray tracing": 2.864,
+   "Conservation correction": 0.213,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.026,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -7.958079e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.019,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.62434,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.903219,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.938887108307272,
+  "tracing_speedup_over_segment": 2.8966480446927374
+ },
+ {
+  "name": "search_T3_C_sd128_np4_nt1",
+  "set": "search_scaling",
+  "ranks": 4,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.09943,
+  "solver_seconds_quiet": [
+   2.10816,
+   2.09943
+  ],
+  "solver_seconds_all": [
+   2.10816,
+   2.09943
+  ],
+  "load_before_all": [
+   2.55,
+   2.45
+  ],
+  "other_processors_during_all": [
+   0.057938979961355615,
+   0.06965849014800266
+  ],
+  "started": "2026-12-24T23:42:36",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.013,
+   "Cell ordering": 0.072,
+   "Ray tracing": 1.628,
+   "Conservation correction": 0.135,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.008,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.013,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.95679,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.09943,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.969908975293294,
+  "tracing_speedup_over_segment": 3.0522113022113024
+ },
+ {
+  "name": "search_T3_C_sd128_np8_nt1",
+  "set": "search_scaling",
+  "ranks": 8,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.29738,
+  "solver_seconds_quiet": [
+   1.29738,
+   1.308016
+  ],
+  "solver_seconds_all": [
+   1.29738,
+   1.308016
+  ],
+  "load_before_all": [
+   2.37,
+   2.18
+  ],
+  "other_processors_during_all": [
+   0.07420025270608581,
+   0.10105457296505678
+  ],
+  "started": "2026-12-24T23:42:46",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.011,
+   "Cell ordering": 0.038,
+   "Ray tracing": 0.885,
+   "Conservation correction": 0.092,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.003,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -3.410605e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.011,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.52527,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.29738,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.075901432117036,
+  "tracing_speedup_over_segment": 2.9762711864406777
+ },
+ {
+  "name": "search_T3_C_sd128_np32_nt1",
+  "set": "search_scaling",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.471938,
+  "solver_seconds_quiet": [
+   0.471938,
+   0.477476
+  ],
+  "solver_seconds_all": [
+   0.471938,
+   0.477476
+  ],
+  "load_before_all": [
+   2.44,
+   4.42
+  ],
+  "other_processors_during_all": [
+   0.30756884228855025,
+   0.4319450052185837
+  ],
+  "started": "2026-12-24T23:43:04",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.009,
+   "Cell ordering": 0.007,
+   "Ray tracing": 0.244,
+   "Conservation correction": 0.065,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.021
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -6.82121e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.009,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 6.05083,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.471938,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.6039119545364007,
+  "tracing_speedup_over_segment": 2.737704918032787
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt2",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 2,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.851056,
+  "solver_seconds_quiet": [
+   3.851056,
+   3.863631
+  ],
+  "solver_seconds_all": [
+   3.851056,
+   3.863631
+  ],
+  "load_before_all": [
+   4.06,
+   3.38
+  ],
+  "other_processors_during_all": [
+   0.06792784256608439,
+   0.05785226769789726
+  ],
+  "started": "2026-12-24T23:43:20",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.187,
+   "Ray tracing": 3.18,
+   "Conservation correction": 0.341,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.02,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44384,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.851056,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.6740540776348096,
+  "tracing_speedup_over_segment": 3.0144654088050316
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt4",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 4,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.33117,
+  "solver_seconds_quiet": [
+   2.349013,
+   2.33117
+  ],
+  "solver_seconds_all": [
+   2.349013,
+   2.33117
+  ],
+  "load_before_all": [
+   2.84,
+   2.58
+  ],
+  "other_processors_during_all": [
+   0.06311494693836729,
+   0.05146396222939121
+  ],
+  "started": "2026-12-24T23:44:03",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.186,
+   "Ray tracing": 1.658,
+   "Conservation correction": 0.324,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.022,
+   "Output": 0.026
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44309,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.33117,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.4886777884066795,
+  "tracing_speedup_over_segment": 3.085645355850422
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt8",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 8,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.641905,
+  "solver_seconds_quiet": [
+   1.641905,
+   1.652909
+  ],
+  "solver_seconds_all": [
+   1.641905,
+   1.652909
+  ],
+  "load_before_all": [
+   2.15,
+   1.89
+  ],
+  "other_processors_during_all": [
+   0.02883105046796631,
+   0.028751557643158288
+  ],
+  "started": "2026-12-24T23:44:16",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.189,
+   "Ray tracing": 0.948,
+   "Conservation correction": 0.342,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.023,
+   "Output": 0.025
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.4445,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.641905,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.256329081158776,
+  "tracing_speedup_over_segment": 3.1561181434599157
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt16",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 16,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.255856,
+  "solver_seconds_quiet": [
+   1.259675,
+   1.255856
+  ],
+  "solver_seconds_all": [
+   1.259675,
+   1.255856
+  ],
+  "load_before_all": [
+   1.67,
+   1.44
+  ],
+  "other_processors_during_all": [
+   0.05201627874024958,
+   0.08653473895609953
+  ],
+  "started": "2026-12-24T23:44:53",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.189,
+   "Ray tracing": 0.585,
+   "Conservation correction": 0.331,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.027,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44501,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.255856,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.8756617000675233,
+  "tracing_speedup_over_segment": 2.8547008547008548
+ },
+ {
+  "name": "search_T3_C_sd128_np1_nt32",
+  "set": "search_scaling",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.100184,
+  "solver_seconds_quiet": [
+   1.100184,
+   1.119761
+  ],
+  "solver_seconds_all": [
+   1.180153,
+   1.100184,
+   1.119761
+  ],
+  "load_before_all": [
+   1.29,
+   4.14,
+   3.58
+  ],
+  "other_processors_during_all": [
+   1.4973735891613074,
+   0.04636294138477976,
+   0.0760309068438262
+  ],
+  "started": "2026-12-25T00:49:17",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.189,
+   "Ray tracing": 0.38,
+   "Conservation correction": 0.365,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.019,
+   "Output": 0.028
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.591616e-15,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43637,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.100184,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.474779673218298,
+  "tracing_speedup_over_segment": 2.3289473684210527
+ },
+ {
+  "name": "search_T3_C_sd128_np4_nt8",
+  "set": "search_scaling",
+  "ranks": 4,
+  "threads": 8,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.511772,
+  "solver_seconds_quiet": [
+   0.53703,
+   0.511772
+  ],
+  "solver_seconds_all": [
+   0.53703,
+   0.511772
+  ],
+  "load_before_all": [
+   2.92,
+   2.69
+  ],
+  "other_processors_during_all": [
+   0.10482986308027044,
+   0.08164458645410239
+  ],
+  "started": "2026-12-25T00:49:50",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.047,
+   "Ray tracing": 0.266,
+   "Conservation correction": 0.119,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.96493,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.511772,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.1817449958184505,
+  "tracing_speedup_over_segment": 2.7857142857142856
+ },
+ {
+  "name": "search_T3_C_sd128_np16_nt2",
+  "set": "search_scaling",
+  "ranks": 16,
+  "threads": 2,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.45753,
+  "solver_seconds_quiet": [
+   0.45753,
+   0.467095
+  ],
+  "solver_seconds_all": [
+   0.45753,
+   0.467095
+  ],
+  "load_before_all": [
+   2.57,
+   2.36
+  ],
+  "other_processors_during_all": [
+   0.2200783993136765,
+   0.19905941171561742
+  ],
+  "started": "2026-12-25T00:49:58",
+  "flux_sha256": "7b26a2f17810b5542db9105611969a789fb89e3f94762d21c9942ed216a63fb1",
+  "phase_times": {
+   "Material hull": 0.008,
+   "Cell ordering": 0.016,
+   "Ray tracing": 0.299,
+   "Conservation correction": 0.075,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.014
+  },
+  "alpha_min": 0.9895916,
+  "alpha_max": 1.010707,
+  "max_cell_residual_logged": 4.537428e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.008,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 3,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.61792,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.45753,
+  "problem": "T3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.5955390903328746,
+  "tracing_speedup_over_segment": 3.234113712374582
+ },
+ {
+  "name": "search_T3_C_region_segment_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 16.369312,
+  "solver_seconds_quiet": [
+   16.450072,
+   16.369312
+  ],
+  "solver_seconds_all": [
+   16.372193,
+   16.450072,
+   16.369312
+  ],
+  "load_before_all": [
+   3.18,
+   7.37,
+   4.78
+  ],
+  "other_processors_during_all": [
+   1.2828387977702917,
+   0.06737205077309162,
+   0.037413863356426276
+  ],
+  "started": "2026-12-25T01:50:09",
+  "flux_sha256": "a61f6b521b638400d73f88fe0ba1aae4a83e7fe2b6d3e91e9dfa95982ffaff2b",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.186,
+   "Ray tracing": 15.652,
+   "Conservation correction": 0.369,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.043,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9868852,
+  "alpha_max": 1.010509,
+  "max_cell_residual_logged": 4.936695e-16,
+  "removal_rate": 563.7338,
+  "production_rate": 1000.0,
+  "outflow_rate": 436.2662,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 14,
+  "exact_neighbor_cells": 69,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43527,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 16.369312,
+  "problem": "T3_C_region",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_region_sd128_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.855687,
+  "solver_seconds_quiet": [
+   6.968775,
+   6.855687
+  ],
+  "solver_seconds_all": [
+   6.968775,
+   6.855687
+  ],
+  "load_before_all": [
+   3.41,
+   2.64
+  ],
+  "other_processors_during_all": [
+   0.04544676956284073,
+   0.04922676990769543
+  ],
+  "started": "2026-12-25T01:50:54",
+  "flux_sha256": "a61f6b521b638400d73f88fe0ba1aae4a83e7fe2b6d3e91e9dfa95982ffaff2b",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.188,
+   "Ray tracing": 6.158,
+   "Conservation correction": 0.361,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.028,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9868852,
+  "alpha_max": 1.010509,
+  "max_cell_residual_logged": 4.936695e-16,
+  "removal_rate": 563.7338,
+  "production_rate": 1000.0,
+  "outflow_rate": 436.2662,
+  "conservation_error": 2.273737e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 14,
+  "exact_neighbor_cells": 69,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44724,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.855687,
+  "problem": "T3_C_region",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.387698271522606,
+  "tracing_speedup_over_segment": 2.5417343293277037
+ },
+ {
+  "name": "search_T3_C_duct_segment_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 12.889087,
+  "solver_seconds_quiet": [
+   12.938633,
+   12.889087
+  ],
+  "solver_seconds_all": [
+   12.938633,
+   12.889087
+  ],
+  "load_before_all": [
+   2.2,
+   1.71
+  ],
+  "other_processors_during_all": [
+   0.0343912488475106,
+   0.04188270294083554
+  ],
+  "started": "2026-12-25T01:51:35",
+  "flux_sha256": "6b8e46e3bdb89dc49b1f503c6c6da79d293ee618a09e1c69d96e7bb106ae0c5f",
+  "phase_times": {
+   "Material hull": 0.031,
+   "Cell ordering": 0.184,
+   "Ray tracing": 12.192,
+   "Conservation correction": 0.349,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.046,
+   "Output": 0.008
+  },
+  "alpha_min": 0.9899825,
+  "alpha_max": 1.006801,
+  "max_cell_residual_logged": 4.518159e-16,
+  "removal_rate": 388.2276,
+  "production_rate": 1000.0,
+  "outflow_rate": 611.7724,
+  "conservation_error": 6.82121e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 1,
+  "exact_neighbor_cells": 96,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43418,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 12.889087,
+  "problem": "T3_C_duct",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_duct_sd128_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.230518,
+  "solver_seconds_quiet": [
+   6.230518,
+   6.264595
+  ],
+  "solver_seconds_all": [
+   6.230518,
+   6.264595
+  ],
+  "load_before_all": [
+   1.39,
+   1.22
+  ],
+  "other_processors_during_all": [
+   0.05205590424884739,
+   0.037931081933344886
+  ],
+  "started": "2026-12-25T01:51:59",
+  "flux_sha256": "6b8e46e3bdb89dc49b1f503c6c6da79d293ee618a09e1c69d96e7bb106ae0c5f",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.187,
+   "Ray tracing": 5.562,
+   "Conservation correction": 0.342,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.019,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9899825,
+  "alpha_max": 1.006801,
+  "max_cell_residual_logged": 4.518159e-16,
+  "removal_rate": 388.2276,
+  "production_rate": 1000.0,
+  "outflow_rate": 611.7724,
+  "conservation_error": 6.82121e-16,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 1,
+  "exact_neighbor_cells": 96,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44989,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.230518,
+  "problem": "T3_C_duct",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.068702313355005,
+  "tracing_speedup_over_segment": 2.192017259978425
+ },
+ {
+  "name": "search_T3_C_shield_segment_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 9.732852,
+  "solver_seconds_quiet": [
+   9.732852,
+   9.804087
+  ],
+  "solver_seconds_all": [
+   9.732852,
+   9.804087
+  ],
+  "load_before_all": [
+   1.08,
+   0.97
+  ],
+  "other_processors_during_all": [
+   0.042290271622885234,
+   0.045128896163010385
+  ],
+  "started": "2026-12-25T01:52:33",
+  "flux_sha256": "67837784231f2daeeb62d54a8a0c858bd725ef693ad2f9e05c6f7a5117848b0e",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.183,
+   "Ray tracing": 9.021,
+   "Conservation correction": 0.361,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.052,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9848685,
+  "alpha_max": 1.017042,
+  "max_cell_residual_logged": 5.172397e-16,
+  "removal_rate": 938.7002,
+  "production_rate": 1000.0,
+  "outflow_rate": 61.29981,
+  "conservation_error": 2.410161e-14,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 74,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.43432,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 9.732852,
+  "problem": "T3_C_shield",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_T3_C_shield_sd128_np1_nt1",
+  "set": "search_position",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 5.706969,
+  "solver_seconds_quiet": [
+   5.732479,
+   5.706969
+  ],
+  "solver_seconds_all": [
+   5.732479,
+   5.706969
+  ],
+  "load_before_all": [
+   0.97,
+   0.9
+  ],
+  "other_processors_during_all": [
+   0.037862051101498845,
+   0.05040839048288105
+  ],
+  "started": "2026-12-25T01:53:31",
+  "flux_sha256": "67837784231f2daeeb62d54a8a0c858bd725ef693ad2f9e05c6f7a5117848b0e",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.187,
+   "Ray tracing": 5.04,
+   "Conservation correction": 0.343,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.022,
+   "Output": 0.007
+  },
+  "alpha_min": 0.9848685,
+  "alpha_max": 1.017042,
+  "max_cell_residual_logged": 5.172397e-16,
+  "removal_rate": 938.7002,
+  "production_rate": 1000.0,
+  "outflow_rate": 61.29981,
+  "conservation_error": 2.410161e-14,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.032,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 16,
+  "exact_neighbor_cells": 74,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.4471,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 5.706969,
+  "problem": "T3_C_shield",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.705432778765751,
+  "tracing_speedup_over_segment": 1.7898809523809525
+ },
+ {
+  "name": "search_chamber_h10_segment_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.466238,
+  "solver_seconds_quiet": [
+   7.525084,
+   7.466238
+  ],
+  "solver_seconds_all": [
+   7.525084,
+   7.466238
+  ],
+  "load_before_all": [
+   1.03,
+   4.85
+  ],
+  "other_processors_during_all": [
+   0.10133086872595769,
+   0.10588817886374771
+  ],
+  "started": "2026-12-25T02:04:30",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.036,
+   "Cell ordering": 0.084,
+   "Ray tracing": 6.053,
+   "Conservation correction": 0.314,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.025,
+   "Output": 0.007
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": -4.440892e-16,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.036,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 7.56444,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.466238,
+  "problem": "chamber_h10",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_chamber_h10_sd64_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.723037,
+  "solver_seconds_quiet": [
+   2.723037,
+   2.742
+  ],
+  "solver_seconds_all": [
+   2.723037,
+   2.742
+  ],
+  "load_before_all": [
+   7.38,
+   8.01
+  ],
+  "other_processors_during_all": [
+   0.11879573778470652,
+   0.11140585968765783
+  ],
+  "started": "2026-12-25T02:04:53",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.036,
+   "Cell ordering": 0.081,
+   "Ray tracing": 1.651,
+   "Conservation correction": 0.311,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.017,
+   "Output": 0.007
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": -4.440892e-16,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.036,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 7.68193,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.723037,
+  "problem": "chamber_h10",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.7418790122939933,
+  "tracing_speedup_over_segment": 3.66626287098728
+ },
+ {
+  "name": "search_chamber_h10_sd128_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.575801,
+  "solver_seconds_quiet": [
+   2.575801,
+   2.579367
+  ],
+  "solver_seconds_all": [
+   2.575801,
+   2.579367
+  ],
+  "load_before_all": [
+   9.06,
+   9.75
+  ],
+  "other_processors_during_all": [
+   0.12034719414053205,
+   0.11054419326653803
+  ],
+  "started": "2026-12-25T02:05:30",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.036,
+   "Cell ordering": 0.084,
+   "Ray tracing": 1.662,
+   "Conservation correction": 0.319,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.017,
+   "Output": 0.007
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": -4.440892e-16,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.036,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 7.91956,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.575801,
+  "problem": "chamber_h10",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.898608238757575,
+  "tracing_speedup_over_segment": 3.6419975932611313
+ },
+ {
+  "name": "search_chamber_h10_sd256_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.579801,
+  "solver_seconds_quiet": [
+   2.579801,
+   2.608511
+  ],
+  "solver_seconds_all": [
+   2.579801,
+   2.608511
+  ],
+  "load_before_all": [
+   9.85,
+   10.31
+  ],
+  "other_processors_during_all": [
+   0.11683430715421664,
+   0.10400123733675057
+  ],
+  "started": "2026-12-25T02:06:06",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.036,
+   "Cell ordering": 0.085,
+   "Ray tracing": 1.766,
+   "Conservation correction": 0.317,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.017,
+   "Output": 0.007
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": -4.440892e-16,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.036,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 8.55391,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.579801,
+  "problem": "chamber_h10",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.894113925841567,
+  "tracing_speedup_over_segment": 3.427519818799547
+ },
+ {
+  "name": "search_chamber_h7_segment_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 21.843078,
+  "solver_seconds_quiet": [
+   21.908109,
+   21.843078
+  ],
+  "solver_seconds_all": [
+   21.908109,
+   21.843078
+  ],
+  "load_before_all": [
+   10.65,
+   12.58
+  ],
+  "other_processors_during_all": [
+   0.09404288338380144,
+   0.0865886416678763
+  ],
+  "started": "2026-12-25T02:07:40",
+  "flux_sha256": "3c1c957481e232c2b448dea230ae93ea636d8d0774b4d93c553fecb14541b05d",
+  "phase_times": {
+   "Material hull": 0.088,
+   "Cell ordering": 0.278,
+   "Ray tracing": 17.581,
+   "Conservation correction": 0.886,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.053,
+   "Output": 0.016
+  },
+  "alpha_min": 0.4409,
+  "alpha_max": 3.2728,
+  "max_cell_residual_logged": 5.161467e-16,
+  "removal_rate": 0.1208948,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791052,
+  "conservation_error": -1.110223e-15,
+  "hull_triangles": 100938,
+  "hull_build_seconds": 0.088,
+  "traced_cells": 1019148,
+  "cells_corrected_above_1_percent": 28416,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 16.8287,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 21.843078,
+  "problem": "chamber_h7",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_chamber_h7_sd64_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.41612,
+  "solver_seconds_quiet": [
+   7.41612,
+   7.421926
+  ],
+  "solver_seconds_all": [
+   7.41612,
+   7.421926
+  ],
+  "load_before_all": [
+   13.36,
+   13.47
+  ],
+  "other_processors_during_all": [
+   0.09893385164199801,
+   0.09603218164635388
+  ],
+  "started": "2026-12-25T02:08:36",
+  "flux_sha256": "3c1c957481e232c2b448dea230ae93ea636d8d0774b4d93c553fecb14541b05d",
+  "phase_times": {
+   "Material hull": 0.087,
+   "Cell ordering": 0.266,
+   "Ray tracing": 4.927,
+   "Conservation correction": 0.859,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.014,
+   "Output": 0.014
+  },
+  "alpha_min": 0.4409,
+  "alpha_max": 3.2728,
+  "max_cell_residual_logged": 5.161467e-16,
+  "removal_rate": 0.1208948,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791052,
+  "conservation_error": -1.110223e-15,
+  "hull_triangles": 100938,
+  "hull_build_seconds": 0.087,
+  "traced_cells": 1019148,
+  "cells_corrected_above_1_percent": 28416,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 17.042,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.41612,
+  "problem": "chamber_h7",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.945351207909257,
+  "tracing_speedup_over_segment": 3.5682971382179827
+ },
+ {
+  "name": "search_chamber_h7_sd128_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.687391,
+  "solver_seconds_quiet": [
+   6.687391,
+   6.757995
+  ],
+  "solver_seconds_all": [
+   6.687391,
+   6.757995
+  ],
+  "load_before_all": [
+   13.42,
+   13.4
+  ],
+  "other_processors_during_all": [
+   0.09152116868582,
+   0.10352393257409341
+  ],
+  "started": "2026-12-25T02:10:00",
+  "flux_sha256": "3c1c957481e232c2b448dea230ae93ea636d8d0774b4d93c553fecb14541b05d",
+  "phase_times": {
+   "Material hull": 0.086,
+   "Cell ordering": 0.279,
+   "Ray tracing": 4.831,
+   "Conservation correction": 0.863,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.014,
+   "Output": 0.013
+  },
+  "alpha_min": 0.4409,
+  "alpha_max": 3.2728,
+  "max_cell_residual_logged": 5.161467e-16,
+  "removal_rate": 0.1208948,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791052,
+  "conservation_error": -1.110223e-15,
+  "hull_triangles": 100938,
+  "hull_build_seconds": 0.086,
+  "traced_cells": 1019148,
+  "cells_corrected_above_1_percent": 28416,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 17.1434,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.687391,
+  "problem": "chamber_h7",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.266307891971622,
+  "tracing_speedup_over_segment": 3.63920513351273
+ },
+ {
+  "name": "search_chamber_h7_sd256_np16_nt1",
+  "set": "search_chamber",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 6.549147,
+  "solver_seconds_quiet": [
+   6.549147,
+   6.616727
+  ],
+  "solver_seconds_all": [
+   6.549147,
+   6.616727
+  ],
+  "load_before_all": [
+   13.39,
+   13.55
+  ],
+  "other_processors_during_all": [
+   0.09347069715745528,
+   0.1011546414731646
+  ],
+  "started": "2026-12-25T02:11:22",
+  "flux_sha256": "3c1c957481e232c2b448dea230ae93ea636d8d0774b4d93c553fecb14541b05d",
+  "phase_times": {
+   "Material hull": 0.085,
+   "Cell ordering": 0.275,
+   "Ray tracing": 4.801,
+   "Conservation correction": 0.864,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.014,
+   "Output": 0.013
+  },
+  "alpha_min": 0.4409,
+  "alpha_max": 3.2728,
+  "max_cell_residual_logged": 5.161467e-16,
+  "removal_rate": 0.1208948,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791052,
+  "conservation_error": -1.110223e-15,
+  "hull_triangles": 100938,
+  "hull_build_seconds": 0.085,
+  "traced_cells": 1019148,
+  "cells_corrected_above_1_percent": 28416,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 17.9547,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 6.549147,
+  "problem": "chamber_h7",
+  "search": "sd256",
+  "solver_speedup_over_segment": 3.335255415705282,
+  "tracing_speedup_over_segment": 3.6619454280358257
+ },
+ {
+  "name": "search_blocks_b24_segment_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.766225,
+  "solver_seconds_quiet": [
+   0.773592,
+   0.766225
+  ],
+  "solver_seconds_all": [
+   0.773592,
+   0.766225
+  ],
+  "load_before_all": [
+   0.85,
+   0.78
+  ],
+  "other_processors_during_all": [
+   0.11365808848726973,
+   0.13528824425864136
+  ],
+  "started": "2026-12-25T01:53:55",
+  "flux_sha256": "b2977f4b4e22f74da2547494d6083e06ee4c9856a789f0537d7758079f4f9dd5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.012,
+   "Ray tracing": 0.52,
+   "Conservation correction": 0.069,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.011
+  },
+  "alpha_min": 0.9999856,
+  "alpha_max": 1.000012,
+  "max_cell_residual_logged": 4.313247e-16,
+  "removal_rate": 0.09565964,
+  "production_rate": 1.0,
+  "outflow_rate": 0.9043404,
+  "conservation_error": 0.0,
+  "hull_triangles": 6912,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.98416,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.766225,
+  "problem": "blocks_b24",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b24_sd64_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.345999,
+  "solver_seconds_quiet": [
+   0.355898,
+   0.345999
+  ],
+  "solver_seconds_all": [
+   0.355898,
+   0.345999
+  ],
+  "load_before_all": [
+   1.84,
+   1.69
+  ],
+  "other_processors_during_all": [
+   0.1696150104938566,
+   0.19556030827157828
+  ],
+  "started": "2026-12-25T01:54:09",
+  "flux_sha256": "b2977f4b4e22f74da2547494d6083e06ee4c9856a789f0537d7758079f4f9dd5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.012,
+   "Ray tracing": 0.228,
+   "Conservation correction": 0.063,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.009
+  },
+  "alpha_min": 0.9999856,
+  "alpha_max": 1.000012,
+  "max_cell_residual_logged": 4.313247e-16,
+  "removal_rate": 0.09565964,
+  "production_rate": 1.0,
+  "outflow_rate": 0.9043404,
+  "conservation_error": 0.0,
+  "hull_triangles": 6912,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.00916,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.345999,
+  "problem": "blocks_b24",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.214529521761624,
+  "tracing_speedup_over_segment": 2.280701754385965
+ },
+ {
+  "name": "search_blocks_b24_sd128_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.351883,
+  "solver_seconds_quiet": [
+   0.351883,
+   0.357006
+  ],
+  "solver_seconds_all": [
+   0.351883,
+   0.357006
+  ],
+  "load_before_all": [
+   1.55,
+   2.49
+  ],
+  "other_processors_during_all": [
+   0.15840500671015728,
+   0.1281938559266512
+  ],
+  "started": "2026-12-25T01:54:16",
+  "flux_sha256": "b2977f4b4e22f74da2547494d6083e06ee4c9856a789f0537d7758079f4f9dd5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.011,
+   "Ray tracing": 0.227,
+   "Conservation correction": 0.062,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.017
+  },
+  "alpha_min": 0.9999856,
+  "alpha_max": 1.000012,
+  "max_cell_residual_logged": 4.313247e-16,
+  "removal_rate": 0.09565964,
+  "production_rate": 1.0,
+  "outflow_rate": 0.9043404,
+  "conservation_error": 0.0,
+  "hull_triangles": 6912,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.06346,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.351883,
+  "problem": "blocks_b24",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.1774993392690187,
+  "tracing_speedup_over_segment": 2.290748898678414
+ },
+ {
+  "name": "search_blocks_b24_sd256_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.359899,
+  "solver_seconds_quiet": [
+   0.359899,
+   0.373204
+  ],
+  "solver_seconds_all": [
+   0.359899,
+   0.373204
+  ],
+  "load_before_all": [
+   2.29,
+   3.12
+  ],
+  "other_processors_during_all": [
+   0.16686599977248256,
+   0.1285237102051659
+  ],
+  "started": "2026-12-25T01:54:31",
+  "flux_sha256": "b2977f4b4e22f74da2547494d6083e06ee4c9856a789f0537d7758079f4f9dd5",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.012,
+   "Ray tracing": 0.248,
+   "Conservation correction": 0.063,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.009
+  },
+  "alpha_min": 0.9999856,
+  "alpha_max": 1.000012,
+  "max_cell_residual_logged": 4.313247e-16,
+  "removal_rate": 0.09565964,
+  "production_rate": 1.0,
+  "outflow_rate": 0.9043404,
+  "conservation_error": 0.0,
+  "hull_triangles": 6912,
+  "hull_build_seconds": 0.004,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.21615,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.359899,
+  "problem": "blocks_b24",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.1290000805781624,
+  "tracing_speedup_over_segment": 2.096774193548387
+ },
+ {
+  "name": "search_blocks_b3_segment_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.264161,
+  "solver_seconds_quiet": [
+   3.269915,
+   3.264161
+  ],
+  "solver_seconds_all": [
+   3.269915,
+   3.264161
+  ],
+  "load_before_all": [
+   2.87,
+   3.61
+  ],
+  "other_processors_during_all": [
+   0.12991841526054684,
+   0.108937497987375
+  ],
+  "started": "2026-12-25T01:54:55",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.018,
+   "Cell ordering": 0.013,
+   "Ray tracing": 1.614,
+   "Conservation correction": 0.069,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": 2.220446e-16,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.018,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.05474,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.264161,
+  "problem": "blocks_b3",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b3_sd64_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.16301,
+  "solver_seconds_quiet": [
+   1.163071,
+   1.16301
+  ],
+  "solver_seconds_all": [
+   1.163071,
+   1.16301
+  ],
+  "load_before_all": [
+   4.23,
+   3.97
+  ],
+  "other_processors_during_all": [
+   0.13494505644662277,
+   0.11484085830661295
+  ],
+  "started": "2026-12-25T01:55:12",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.018,
+   "Cell ordering": 0.013,
+   "Ray tracing": 0.636,
+   "Conservation correction": 0.066,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": 2.220446e-16,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.018,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.30886,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.16301,
+  "problem": "blocks_b3",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.806649125974841,
+  "tracing_speedup_over_segment": 2.5377358490566038
+ },
+ {
+  "name": "search_blocks_b3_sd128_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.200873,
+  "solver_seconds_quiet": [
+   1.200873,
+   1.207124
+  ],
+  "solver_seconds_all": [
+   1.200873,
+   1.207124
+  ],
+  "load_before_all": [
+   3.36,
+   4.1
+  ],
+  "other_processors_during_all": [
+   0.11219834486187244,
+   0.1232605110026659
+  ],
+  "started": "2026-12-25T01:55:20",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.017,
+   "Cell ordering": 0.011,
+   "Ray tracing": 0.689,
+   "Conservation correction": 0.064,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": 2.220446e-16,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.017,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.72283,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.200873,
+  "problem": "blocks_b3",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.7181567076618425,
+  "tracing_speedup_over_segment": 2.342525399129173
+ },
+ {
+  "name": "search_blocks_b3_sd256_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.419943,
+  "solver_seconds_quiet": [
+   1.420839,
+   1.419943
+  ],
+  "solver_seconds_all": [
+   1.420839,
+   1.419943
+  ],
+  "load_before_all": [
+   3.77,
+   4.37
+  ],
+  "other_processors_during_all": [
+   0.12794738024743435,
+   0.14427215664638393
+  ],
+  "started": "2026-12-25T01:55:44",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.018,
+   "Cell ordering": 0.011,
+   "Ray tracing": 0.912,
+   "Conservation correction": 0.065,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": 2.220446e-16,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.018,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 5.53447,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.419943,
+  "problem": "blocks_b3",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.2987972052399286,
+  "tracing_speedup_over_segment": 1.7697368421052633
+ },
+ {
+  "name": "search_blocks_b3_segment_np1_nt1",
+  "set": "search_blocks",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 26.800614,
+  "solver_seconds_quiet": [
+   26.800614,
+   26.977289
+  ],
+  "solver_seconds_all": [
+   26.800614,
+   26.977289
+  ],
+  "load_before_all": [
+   4.02,
+   2.47
+  ],
+  "other_processors_during_all": [
+   0.04445064416202131,
+   0.03965932700801691
+  ],
+  "started": "2026-12-25T01:55:52",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.026,
+   "Cell ordering": 0.109,
+   "Ray tracing": 26.284,
+   "Conservation correction": 0.295,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.033,
+   "Output": 0.006
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": -1.776357e-15,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.026,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.08252,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 26.800614,
+  "problem": "blocks_b3",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b3_sd64_np1_nt1",
+  "set": "search_blocks",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 9.900536,
+  "solver_seconds_quiet": [
+   9.900536,
+   10.030109
+  ],
+  "solver_seconds_all": [
+   9.900536,
+   10.030109
+  ],
+  "load_before_all": [
+   1.74,
+   1.45
+  ],
+  "other_processors_during_all": [
+   0.042219127475734614,
+   0.038082192272150386
+  ],
+  "started": "2026-12-25T01:57:04",
+  "flux_sha256": "3dee58459ec0efcd866045e37378e78ece5b1a8b10b5bacc4eb007a24ae20579",
+  "phase_times": {
+   "Material hull": 0.024,
+   "Cell ordering": 0.103,
+   "Ray tracing": 9.411,
+   "Conservation correction": 0.283,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.028,
+   "Output": 0.005
+  },
+  "alpha_min": 0.9909602,
+  "alpha_max": 1.012754,
+  "max_cell_residual_logged": 4.658301e-16,
+  "removal_rate": 0.120549,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879451,
+  "conservation_error": -1.776357e-15,
+  "hull_triangles": 31104,
+  "hull_build_seconds": 0.024,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 24,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.09655,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 9.900536,
+  "problem": "blocks_b3",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.706986167213573,
+  "tracing_speedup_over_segment": 2.7929019232812666
+ },
+ {
+  "name": "search_blocks_b1_segment_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.722394,
+  "solver_seconds_quiet": [
+   7.722394,
+   7.742986
+  ],
+  "solver_seconds_all": [
+   7.722394,
+   7.742986
+  ],
+  "load_before_all": [
+   1.27,
+   3.25
+  ],
+  "other_processors_during_all": [
+   0.10952181310486502,
+   0.10721429000111656
+  ],
+  "started": "2026-12-25T01:57:42",
+  "flux_sha256": "bc16537230725c0a722f4015dbd0e021c18e1df3bbeec58db28261c0d8460d59",
+  "phase_times": {
+   "Material hull": 0.05,
+   "Cell ordering": 0.011,
+   "Ray tracing": 3.996,
+   "Conservation correction": 0.07,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.006,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9634424,
+  "alpha_max": 1.027576,
+  "max_cell_residual_logged": 4.537808e-16,
+  "removal_rate": 0.1211862,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8788138,
+  "conservation_error": 0.0,
+  "hull_triangles": 86400,
+  "hull_build_seconds": 0.049,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 4410,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.19003,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.722394,
+  "problem": "blocks_b1",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b1_sd64_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.928798,
+  "solver_seconds_quiet": [
+   2.941132,
+   2.928798
+  ],
+  "solver_seconds_all": [
+   2.941132,
+   2.928798
+  ],
+  "load_before_all": [
+   4.79,
+   5.23
+  ],
+  "other_processors_during_all": [
+   0.13744451221474147,
+   0.10069955941894687
+  ],
+  "started": "2026-12-25T01:58:20",
+  "flux_sha256": "bc16537230725c0a722f4015dbd0e021c18e1df3bbeec58db28261c0d8460d59",
+  "phase_times": {
+   "Material hull": 0.051,
+   "Cell ordering": 0.012,
+   "Ray tracing": 1.59,
+   "Conservation correction": 0.067,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9634424,
+  "alpha_max": 1.027576,
+  "max_cell_residual_logged": 4.537808e-16,
+  "removal_rate": 0.1211862,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8788138,
+  "conservation_error": 0.0,
+  "hull_triangles": 86400,
+  "hull_build_seconds": 0.051,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 4410,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 4.01752,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.928798,
+  "problem": "blocks_b1",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.636711032990326,
+  "tracing_speedup_over_segment": 2.513207547169811
+ },
+ {
+  "name": "search_blocks_b1_sd128_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.038404,
+  "solver_seconds_quiet": [
+   3.041774,
+   3.038404
+  ],
+  "solver_seconds_all": [
+   3.041774,
+   3.038404
+  ],
+  "load_before_all": [
+   5.61,
+   5.92
+  ],
+  "other_processors_during_all": [
+   0.12374117365878057,
+   0.18632807239773674
+  ],
+  "started": "2026-12-25T01:58:39",
+  "flux_sha256": "bc16537230725c0a722f4015dbd0e021c18e1df3bbeec58db28261c0d8460d59",
+  "phase_times": {
+   "Material hull": 0.05,
+   "Cell ordering": 0.011,
+   "Ray tracing": 1.708,
+   "Conservation correction": 0.065,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9634424,
+  "alpha_max": 1.027576,
+  "max_cell_residual_logged": 4.537808e-16,
+  "removal_rate": 0.1211862,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8788138,
+  "conservation_error": 0.0,
+  "hull_triangles": 86400,
+  "hull_build_seconds": 0.05,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 4410,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 5.40014,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.038404,
+  "problem": "blocks_b1",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.5415955218595028,
+  "tracing_speedup_over_segment": 2.339578454332553
+ },
+ {
+  "name": "search_blocks_b1_sd256_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.662259,
+  "solver_seconds_quiet": [
+   3.667249,
+   3.662259
+  ],
+  "solver_seconds_all": [
+   3.667249,
+   3.662259
+  ],
+  "load_before_all": [
+   6.19,
+   6.5
+  ],
+  "other_processors_during_all": [
+   0.10087018499945387,
+   0.14238944527482084
+  ],
+  "started": "2026-12-25T01:58:59",
+  "flux_sha256": "bc16537230725c0a722f4015dbd0e021c18e1df3bbeec58db28261c0d8460d59",
+  "phase_times": {
+   "Material hull": 0.051,
+   "Cell ordering": 0.012,
+   "Ray tracing": 2.36,
+   "Conservation correction": 0.067,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9634424,
+  "alpha_max": 1.027576,
+  "max_cell_residual_logged": 4.537808e-16,
+  "removal_rate": 0.1211862,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8788138,
+  "conservation_error": 0.0,
+  "hull_triangles": 86400,
+  "hull_build_seconds": 0.051,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 4410,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 9.90416,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.662259,
+  "problem": "blocks_b1",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.1086422342057185,
+  "tracing_speedup_over_segment": 1.693220338983051
+ },
+ {
+  "name": "search_blocks_b0_segment_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 7.715751,
+  "solver_seconds_quiet": [
+   7.733131,
+   7.715751
+  ],
+  "solver_seconds_all": [
+   7.733131,
+   7.715751
+  ],
+  "load_before_all": [
+   6.68,
+   7.46
+  ],
+  "other_processors_during_all": [
+   0.12127515839240736,
+   0.10124668627098524
+  ],
+  "started": "2026-12-25T01:59:24",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.056,
+   "Cell ordering": 0.012,
+   "Ray tracing": 4.124,
+   "Conservation correction": 0.071,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 1.110223e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.056,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.20746,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 7.715751,
+  "problem": "blocks_b0",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b0_sd64_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.403993,
+  "solver_seconds_quiet": [
+   2.409237,
+   2.403993
+  ],
+  "solver_seconds_all": [
+   2.409237,
+   2.403993
+  ],
+  "load_before_all": [
+   8.07,
+   8.01
+  ],
+  "other_processors_during_all": [
+   0.12186771464960726,
+   0.11858911527834799
+  ],
+  "started": "2026-12-25T01:59:48",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.056,
+   "Cell ordering": 0.012,
+   "Ray tracing": 1.578,
+   "Conservation correction": 0.063,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 1.110223e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.056,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 4.05392,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.403993,
+  "problem": "blocks_b0",
+  "search": "sd64",
+  "solver_speedup_over_segment": 3.2095563506216536,
+  "tracing_speedup_over_segment": 2.613434727503168
+ },
+ {
+  "name": "search_blocks_b0_sd128_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 2.511491,
+  "solver_seconds_quiet": [
+   2.511491,
+   2.533739
+  ],
+  "solver_seconds_all": [
+   2.511491,
+   2.533739
+  ],
+  "load_before_all": [
+   7.37,
+   7.41
+  ],
+  "other_processors_during_all": [
+   0.10289638570862136,
+   0.11131684186986529
+  ],
+  "started": "2026-12-25T01:59:57",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.056,
+   "Cell ordering": 0.011,
+   "Ray tracing": 1.739,
+   "Conservation correction": 0.062,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.001,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 1.110223e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.056,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 5.44486,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 2.511491,
+  "problem": "blocks_b0",
+  "search": "sd128",
+  "solver_speedup_over_segment": 3.0721794344475057,
+  "tracing_speedup_over_segment": 2.371477860839563
+ },
+ {
+  "name": "search_blocks_b0_sd256_np16_nt1",
+  "set": "search_blocks",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 3.211419,
+  "solver_seconds_quiet": [
+   3.211706,
+   3.211419
+  ],
+  "solver_seconds_all": [
+   3.211706,
+   3.211419
+  ],
+  "load_before_all": [
+   7.45,
+   7.49
+  ],
+  "other_processors_during_all": [
+   0.13266642799250897,
+   0.11677649488143221
+  ],
+  "started": "2026-12-25T02:00:25",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.057,
+   "Cell ordering": 0.014,
+   "Ray tracing": 2.409,
+   "Conservation correction": 0.066,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.004
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 1.110223e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.057,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 9.97316,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.211419,
+  "problem": "blocks_b0",
+  "search": "sd256",
+  "solver_speedup_over_segment": 2.4025986643287593,
+  "tracing_speedup_over_segment": 1.7119136571191367
+ },
+ {
+  "name": "search_blocks_b0_segment_np1_nt1",
+  "set": "search_blocks",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 64.718984,
+  "solver_seconds_quiet": [
+   64.718984,
+   65.061957
+  ],
+  "solver_seconds_all": [
+   64.718984,
+   65.061957
+  ],
+  "load_before_all": [
+   7.51,
+   2.78
+  ],
+  "other_processors_during_all": [
+   0.04113903626817185,
+   0.0739222038751506
+  ],
+  "started": "2026-12-25T02:00:35",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.055,
+   "Cell ordering": 0.115,
+   "Ray tracing": 64.142,
+   "Conservation correction": 0.315,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.038,
+   "Output": 0.006
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 6.661338e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.055,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.09814,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 64.718984,
+  "problem": "blocks_b0",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_blocks_b0_sd64_np1_nt1",
+  "set": "search_blocks",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 22.801709,
+  "solver_seconds_quiet": [
+   22.801709,
+   22.839712
+  ],
+  "solver_seconds_all": [
+   22.801709,
+   22.839712
+  ],
+  "load_before_all": [
+   1.43,
+   1.18
+  ],
+  "other_processors_during_all": [
+   0.03766521796988143,
+   0.037025345273781395
+  ],
+  "started": "2026-12-25T02:03:03",
+  "flux_sha256": "90c440a0ceb50bb2c6e5d95bb971e2bdb537687914fd2e395f36329dcc8cf2dc",
+  "phase_times": {
+   "Material hull": 0.051,
+   "Cell ordering": 0.115,
+   "Ray tracing": 22.242,
+   "Conservation correction": 0.305,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.032,
+   "Output": 0.006
+  },
+  "alpha_min": 0.9419249,
+  "alpha_max": 1.077344,
+  "max_cell_residual_logged": 4.90508e-16,
+  "removal_rate": 0.120913,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879087,
+  "conservation_error": 6.661338e-16,
+  "hull_triangles": 88456,
+  "hull_build_seconds": 0.051,
+  "traced_cells": 82944,
+  "cells_corrected_above_1_percent": 8223,
+  "exact_neighbor_cells": 42,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.13202,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 22.801709,
+  "problem": "blocks_b0",
+  "search": "sd64",
+  "solver_speedup_over_segment": 2.8383391788747065,
+  "tracing_speedup_over_segment": 2.8838233971765126
+ },
+ {
+  "name": "search_k3_C_segment_np32_nt1",
+  "set": "search_reflecting",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 47.303576,
+  "solver_seconds_quiet": [
+   47.573652,
+   47.303576
+  ],
+  "solver_seconds_all": [
+   47.573652,
+   47.303576
+  ],
+  "load_before_all": [
+   13.52,
+   22.22
+  ],
+  "other_processors_during_all": [
+   0.19106701560766295,
+   0.18679211142543622
+  ],
+  "started": "2026-12-25T02:13:40",
+  "flux_sha256": "b72385fc4d1d81b44dfdeb42a9ad677b534093547cd9e4e46b5b4b86f1975a99",
+  "phase_times": {
+   "Material hull": 0.072,
+   "Cell ordering": 0.061,
+   "Ray tracing": 4.414,
+   "Conservation correction": 0.549,
+   "Bulk sweep": 0.0,
+   "Image sources": 39.01,
+   "Balance and moments": 0.008,
+   "Output": 0.043
+  },
+  "alpha_min": 0.9898772,
+  "alpha_max": 1.017335,
+  "max_cell_residual_logged": 4.763149e-16,
+  "removal_rate": 998.9235,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.07644,
+  "conservation_error": 3.139165e-08,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.072,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 7,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 6.08808,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 47.303576,
+  "problem": "k3_C",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_k3_B_segment_np1_nt32",
+  "set": "search_reflecting",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "B",
+  "timing_rule_met": true,
+  "solver_seconds": 37.811682,
+  "solver_seconds_quiet": [
+   37.811682,
+   40.453474
+  ],
+  "solver_seconds_all": [
+   37.811682,
+   40.453474
+  ],
+  "load_before_all": [
+   25.64,
+   21.95
+  ],
+  "other_processors_during_all": [
+   0.12468038350429832,
+   0.12368869206573953
+  ],
+  "started": "2026-12-25T02:14:35",
+  "flux_sha256": "3adb335ec1395b1d7aa5a2328b6b5909e1f9d90d4db1cc07944010133d4bcc00",
+  "phase_times": {
+   "Material hull": 0.081,
+   "Cell ordering": 1.426,
+   "Ray tracing": 0.08,
+   "Conservation correction": 0.017,
+   "Bulk sweep": 6.181,
+   "Image sources": 29.337,
+   "Balance and moments": 0.344,
+   "Output": 0.033
+  },
+  "alpha_min": 0.9940223,
+  "alpha_max": 1.004939,
+  "max_cell_residual_logged": 3.855887e-16,
+  "removal_rate": 998.87,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.074117,
+  "conservation_error": 5.583873e-05,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.081,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.44364,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 37.811682,
+  "problem": "k3_B",
+  "search": "segment",
+  "solver_speedup_over_segment": 1.0,
+  "tracing_speedup_over_segment": 1.0
+ },
+ {
+  "name": "search_k3_C_sd128_np32_nt1",
+  "set": "search_reflecting",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 16.940694,
+  "solver_seconds_quiet": [
+   16.940694,
+   17.070178
+  ],
+  "solver_seconds_all": [
+   16.940694,
+   17.070178
+  ],
+  "load_before_all": [
+   17.59,
+   19.12
+  ],
+  "other_processors_during_all": [
+   0.24107180138156503,
+   0.23151962231678144
+  ],
+  "started": "2026-12-25T02:16:18",
+  "flux_sha256": "1d16a95e32d70994a16ede6ab81d6b7ab910d239789cef4bd8fa8696862f144a",
+  "phase_times": {
+   "Material hull": 0.072,
+   "Cell ordering": 0.058,
+   "Ray tracing": 2.085,
+   "Conservation correction": 0.509,
+   "Bulk sweep": 0.0,
+   "Image sources": 13.336,
+   "Balance and moments": 0.01,
+   "Output": 0.044
+  },
+  "alpha_min": 0.9898772,
+  "alpha_max": 1.017335,
+  "max_cell_residual_logged": 4.763149e-16,
+  "removal_rate": 998.9235,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.07644,
+  "conservation_error": 3.139165e-08,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.072,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 7,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 9.7893,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 16.940694,
+  "problem": "k3_C",
+  "search": "sd128",
+  "solver_speedup_over_segment": 2.7923044947273117,
+  "tracing_speedup_over_segment": 2.81590039556449
+ },
+ {
+  "name": "search_k3_B_sd128_np1_nt32",
+  "set": "search_reflecting",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "B",
+  "timing_rule_met": true,
+  "solver_seconds": 25.664413,
+  "solver_seconds_quiet": [
+   25.9525,
+   25.664413
+  ],
+  "solver_seconds_all": [
+   25.9525,
+   25.664413
+  ],
+  "load_before_all": [
+   20.95,
+   20.29
+  ],
+  "other_processors_during_all": [
+   0.10477036465241263,
+   0.12153258351721528
+  ],
+  "started": "2026-12-25T02:17:45",
+  "flux_sha256": "d32733923f4e05a40e8c582a9ac3b2ed20407f0f63b944d4e2b139baaa6662f6",
+  "phase_times": {
+   "Material hull": 0.08,
+   "Cell ordering": 1.453,
+   "Ray tracing": 0.308,
+   "Conservation correction": 0.017,
+   "Bulk sweep": 6.06,
+   "Image sources": 17.068,
+   "Balance and moments": 0.345,
+   "Output": 0.034
+  },
+  "alpha_min": 0.9940223,
+  "alpha_max": 1.004939,
+  "max_cell_residual_logged": 3.855887e-16,
+  "removal_rate": 998.87,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.074117,
+  "conservation_error": 5.583873e-05,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.08,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.53554,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 25.664413,
+  "problem": "k3_B",
+  "search": "sd128",
+  "solver_speedup_over_segment": 1.4733117800122684,
+  "tracing_speedup_over_segment": 1.6929673112338857
+ }
+]

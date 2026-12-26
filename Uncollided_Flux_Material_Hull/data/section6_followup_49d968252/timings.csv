@@ -1,0 +1,37 @@
+case,set,template_case,processes,repetitions,solver_seconds_of_each,shortest_valid_solver_seconds,valid_repetitions,excluded,ray_tracing_seconds,correction_seconds,bulk_sweep_seconds,peak_memory_gb,campaign_same_case_seconds,launch,opensn_commit
+dogleg_P_U_np1_nt1,dogleg,dogleg:dogleg_P_C_np1_nt1,1,3,3.525290 3.562760 3.571918,3.525290,3,,3.447,0.005,0.0,1.96472,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+dogleg_T3r_U_np1_nt1,scaling_large,scaling_large:dogleg_T3r_C_np1_nt1,1,3,56.579114 56.699162 56.570291,56.570291,3,,53.311,0.241,0.0,10.5949,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h5p2_U_np16_nt1,chamber,chamber:chamber_h5p2_C_np16_nt1,16,3,46.753856 46.462530 46.552410,46.462530,3,,26.442,0.128,0.0,68.9755,,mpiexec -n 16 -bind-to core,49d968252
+chamber_h5p2_U_np1_nt1,chamber,chamber:chamber_h5p2_C_np1_nt1,1,3,414.286231 406.309521 417.935151,406.309521,3,,376.012,1.612,0.0,59.6959,,mpiexec -n 1 -bind-to core,49d968252
+dogleg_T3_C_np1_nt1,dogleg,dogleg:dogleg_T3_C_np1_nt1,1,3,7.037428 7.046217 7.074778,7.037428,3,,6.389,0.328,0.0,1.44144,6.974963,taskset -c 16 mpiexec -n 1 -bind-to none,49d968252
+dogleg_T3r_C_np1_nt1,scaling_large,scaling_large:dogleg_T3r_C_np1_nt1,1,3,59.754877 58.923536 58.537560,58.537560,3,,53.001,2.649,0.0,10.8166,58.366056,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+dogleg_T3_C_np32_nt1,scaling,scaling:dogleg_T3_C_np32_nt1,32,3,0.447875 0.472554 0.478467,0.447875,3,,0.246,0.063,0.0,6.06868,0.455009,mpiexec -n 32 -bind-to core,49d968252
+chamber_h7_C_np1_nt1,chamber,chamber:chamber_h7_C_np1_nt1,1,3,66.766413 67.435232 67.404809,66.766413,3,,58.726,3.682,0.0,12.3318,66.445891,taskset -c 24 mpiexec -n 1 -bind-to none,49d968252
+chamber_h5p2_C_np16_nt1,chamber,chamber:chamber_h5p2_C_np16_nt1,16,3,50.787194 51.257323 51.582882,50.787194,3,,26.488,4.521,0.0,69.4248,51.920714,mpiexec -n 16 -bind-to core,49d968252
+dogleg_T1_U_np1_nt1,dogleg,dogleg:dogleg_T1_C_np1_nt1,1,3,0.292249 0.285741 0.284710,0.284710,3,,0.272,0.001,0.0,0.151658,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+dogleg_T2_U_np1_nt1,dogleg,dogleg:dogleg_T2_C_np1_nt1,1,3,0.855076 0.849101 0.848557,0.848557,3,,0.801,0.005,0.0,0.259867,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h10_U_np1_nt1,chamber,chamber:chamber_h10_C_np16_nt1,1,3,22.950019 22.669867 22.601137,22.601137,3,,21.004,0.117,0.0,4.51258,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h10_C_np1_nt1,chamber,chamber:chamber_h10_C_np16_nt1,1,3,23.830024 23.787228 23.570496,23.570496,3,,20.851,1.308,0.0,4.59472,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h5_U_np1_nt1,chamber,chamber:chamber_h5_C_np16_nt1,1,3,180.116788 177.956063 180.602273,177.956063,3,,163.191,0.88,0.0,32.3756,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h5_C_np1_nt1,chamber,chamber:chamber_h5_C_np16_nt1,1,3,187.134816 189.116714 189.033134,187.134816,3,,162.671,11.409,0.0,32.7939,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h10p2_U_np1_nt1,chamber,chamber:chamber_h10p2_C_np16_nt1,1,5,265.267928 266.018278 268.061942 263.631463 264.593757,263.631463,3,rep 0: other processes used 0.66 processor; rep 1: other processes used 1.09 processor,247.01,0.91,0.0,34.6213,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h10p2_C_np1_nt1,chamber,chamber:chamber_h10p2_C_np16_nt1,1,5,276.630450 276.845447 274.627348 276.923395 277.800316,274.627348,3,rep 0: other processes used 0.56 processor; rep 1: other processes used 0.64 processor,248.383,11.84,0.0,35.0672,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+dogleg_T3_U_np2_nt1,scaling,scaling:dogleg_T3_C_np2_nt1,2,3,3.851465 3.790358 3.841513,3.790358,3,,2.963,0.019,0.0,1.5953,,mpiexec -n 2 -bind-to core,49d968252
+dogleg_T3_U_np4_nt1,scaling,dogleg:dogleg_T3_C_np4_nt1,4,3,2.015376 2.018244 2.031053,2.015376,3,,1.653,0.011,0.0,1.90992,,mpiexec -n 4 -bind-to core,49d968252
+dogleg_T3_U_np8_nt1,scaling,scaling:dogleg_T3_C_np8_nt1,8,3,1.243957 1.255592 1.257077,1.243957,3,,0.917,0.005,0.0,2.48676,,mpiexec -n 8 -bind-to core,49d968252
+dogleg_T1_U_np32_nt1,dogleg,dogleg:dogleg_T1_C_np16_nt1,32,3,0.041091 0.039067 0.040181,0.039067,3,,0.022,0.0,0.0,3.44724,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_T1_C_np32_nt1,dogleg,dogleg:dogleg_T1_C_np16_nt1,32,3,0.041946 0.045027 0.043555,0.041946,3,,0.022,0.003,0.0,3.45051,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_T2_U_np32_nt1,dogleg,dogleg:dogleg_T2_C_np16_nt1,32,3,0.069528 0.086020 0.071005,0.069528,3,,0.053,0.0,0.0,3.72478,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_T2_C_np32_nt1,dogleg,dogleg:dogleg_T2_C_np16_nt1,32,3,0.077519 0.078768 0.079041,0.077519,3,,0.053,0.009,0.0,3.72222,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_P_U_np32_nt1,dogleg,dogleg:dogleg_P_C_np16_nt1,32,3,0.232672 0.238717 0.235263,0.232672,3,,0.162,0.0,0.0,7.30305,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_P_C_np32_nt1,dogleg,dogleg:dogleg_P_C_np16_nt1,32,3,0.246265 0.253253 0.250353,0.246265,3,,0.162,0.013,0.0,7.30229,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h10_U_np32_nt1,chamber,chamber:chamber_h10_C_np16_nt1,32,3,1.213446 1.216266 1.210706,1.210706,3,,0.747,0.004,0.0,11.842,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h10_C_np32_nt1,chamber,chamber:chamber_h10_C_np16_nt1,32,3,1.471278 1.488194 1.484387,1.471278,3,,0.745,0.263,0.0,11.828,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h5_U_np32_nt1,chamber,chamber:chamber_h5_C_np16_nt1,32,3,9.275111 9.351005 9.367882,9.275111,3,,6.9,0.034,0.0,66.7287,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h5_C_np32_nt1,chamber,chamber:chamber_h5_C_np16_nt1,32,3,11.386839 11.516301 11.405326,11.386839,3,,6.839,2.125,0.0,66.7376,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h10p2_U_np32_nt1,chamber,chamber:chamber_h10p2_C_np16_nt1,32,3,16.398892 16.306644 16.594603,16.306644,3,,5.739,0.035,0.0,70.912,,mpiexec -n 32 -bind-to core,49d968252
+chamber_h10p2_C_np32_nt1,chamber,chamber:chamber_h10p2_C_np16_nt1,32,3,18.448298 18.622298 18.906301,18.448298,3,,5.725,2.142,0.0,70.9087,,mpiexec -n 32 -bind-to core,49d968252
+dogleg_T3r_W_np1_nt1,scaling_large,scaling_large:dogleg_T3r_C_np1_nt1,1,1,5916.705485,5916.705485,1,,5910.761,3.367,0.0,11.2286,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h7_W_np1_nt1,chamber_walk,chamber:chamber_h7_C_np1_nt1,1,1,4567.822045,4567.822045,1,,4559.079,4.667,0.0,12.7325,,taskset -c 24 mpiexec -n 1 -bind-to none,49d968252
+chamber_h5_W_np1_nt1,chamber_walk,chamber:chamber_h5_C_np16_nt1,1,1,14901.270690,14901.270690,1,,14875.654,13.535,0.0,33.8918,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252
+chamber_h10p2_W_np1_nt1,chamber_walk,chamber:chamber_h10p2_C_np16_nt1,1,1,25722.989269,25722.989269,1,,25697.533,13.525,0.0,36.2583,,taskset -c 0 mpiexec -n 1 -bind-to none,49d968252

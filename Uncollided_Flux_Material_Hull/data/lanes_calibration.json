@@ -1,0 +1,468 @@
+{
+ "tolerance": 0.02,
+ "lanes": {
+  "4": {
+   "cases": {
+    "dogleg_P_A_np1_nt1": {
+     "alone_seconds": 31.404391,
+     "alone_quiet_repetitions": [
+      31.404391,
+      31.553955,
+      31.761265
+     ],
+     "together_seconds": 31.463793,
+     "together_quiet_repetitions": [
+      31.463793,
+      31.809477,
+      31.84871
+     ],
+     "relative_difference": 0.0018915189280377387,
+     "same_flux": true
+    },
+    "dogleg_P_B_np1_nt1": {
+     "alone_seconds": 31.446232,
+     "alone_quiet_repetitions": [
+      31.446232,
+      32.228953,
+      32.333324
+     ],
+     "together_seconds": 31.807893,
+     "together_quiet_repetitions": [
+      31.807893,
+      31.9069,
+      31.940355
+     ],
+     "relative_difference": 0.011500932766762118,
+     "same_flux": true
+    },
+    "dogleg_P_W_np1_nt1": {
+     "alone_seconds": 61.255424,
+     "alone_quiet_repetitions": [
+      61.255424,
+      61.288436,
+      77.1069
+     ],
+     "together_seconds": 60.892506,
+     "together_quiet_repetitions": [
+      60.892506,
+      60.90757,
+      61.002794
+     ],
+     "relative_difference": -0.005924667177228282,
+     "same_flux": true
+    },
+    "dogleg_T1_A_np1_nt1": {
+     "alone_seconds": 0.281417,
+     "alone_quiet_repetitions": [
+      0.281417,
+      0.283525,
+      0.285111
+     ],
+     "together_seconds": 0.279736,
+     "together_quiet_repetitions": [
+      0.279736,
+      0.280988,
+      0.281304
+     ],
+     "relative_difference": -0.005973342051119879,
+     "same_flux": true
+    },
+    "dogleg_T1_B_np1_nt1": {
+     "alone_seconds": 0.289764,
+     "alone_quiet_repetitions": [
+      0.289764,
+      0.290104,
+      0.294746
+     ],
+     "together_seconds": 0.290703,
+     "together_quiet_repetitions": [
+      0.290703,
+      0.292255,
+      0.293451
+     ],
+     "relative_difference": 0.003240568186524184,
+     "same_flux": true
+    },
+    "dogleg_T1_C_np1_nt1": {
+     "alone_seconds": 0.93824,
+     "alone_quiet_repetitions": [
+      0.93824,
+      0.945837,
+      0.960086
+     ],
+     "together_seconds": 0.947453,
+     "together_quiet_repetitions": [
+      0.947453,
+      0.948867,
+      0.952688
+     ],
+     "relative_difference": 0.00981944918144606,
+     "same_flux": true
+    },
+    "dogleg_T1_W_np1_nt1": {
+     "alone_seconds": 3.24132,
+     "alone_quiet_repetitions": [
+      3.24132,
+      3.24171,
+      3.249654
+     ],
+     "together_seconds": 3.248992,
+     "together_quiet_repetitions": [
+      3.248992,
+      3.251005,
+      3.260803
+     ],
+     "relative_difference": 0.002366936926931018,
+     "same_flux": true
+    },
+    "dogleg_T2_A_np1_nt1": {
+     "alone_seconds": 0.834312,
+     "alone_quiet_repetitions": [
+      0.834312,
+      0.834416,
+      0.844923
+     ],
+     "together_seconds": 0.834495,
+     "together_quiet_repetitions": [
+      0.834495,
+      0.835129,
+      0.837404
+     ],
+     "relative_difference": 0.00021934240428023166,
+     "same_flux": true
+    },
+    "dogleg_T2_B_np1_nt1": {
+     "alone_seconds": 0.829507,
+     "alone_quiet_repetitions": [
+      0.829507,
+      0.835309,
+      0.836601
+     ],
+     "together_seconds": 0.833151,
+     "together_quiet_repetitions": [
+      0.833151,
+      0.838071,
+      0.848033
+     ],
+     "relative_difference": 0.004392970764562465,
+     "same_flux": true
+    },
+    "dogleg_T2_C_np1_nt1": {
+     "alone_seconds": 2.886055,
+     "alone_quiet_repetitions": [
+      2.886055,
+      2.913585,
+      2.92147
+     ],
+     "together_seconds": 2.905201,
+     "together_quiet_repetitions": [
+      2.905201,
+      2.953879,
+      2.995674
+     ],
+     "relative_difference": 0.006633969207101131,
+     "same_flux": true
+    },
+    "dogleg_T2_W_np1_nt1": {
+     "alone_seconds": 13.584811,
+     "alone_quiet_repetitions": [
+      13.584811,
+      13.590451,
+      13.625483
+     ],
+     "together_seconds": 13.524507,
+     "together_quiet_repetitions": [
+      13.524507,
+      13.530343,
+      13.590634
+     ],
+     "relative_difference": -0.004439075376168278,
+     "same_flux": true
+    },
+    "dogleg_T3_A_np1_nt1": {
+     "alone_seconds": 6.864004,
+     "alone_quiet_repetitions": [
+      6.864004,
+      6.879875,
+      6.933116
+     ],
+     "together_seconds": 6.986614,
+     "together_quiet_repetitions": [
+      6.986614,
+      7.001242,
+      7.009313
+     ],
+     "relative_difference": 0.01786275182823327,
+     "same_flux": true
+    },
+    "dogleg_T3_B_np1_nt1": {
+     "alone_seconds": 6.552344,
+     "alone_quiet_repetitions": [
+      6.552344,
+      6.643073,
+      6.722039
+     ],
+     "together_seconds": 6.639259,
+     "together_quiet_repetitions": [
+      6.639259,
+      6.643966,
+      6.652108
+     ],
+     "relative_difference": 0.013264718702192813,
+     "same_flux": true
+    },
+    "dogleg_T3_C_np1_nt1": {
+     "alone_seconds": 24.901956,
+     "alone_quiet_repetitions": [
+      24.901956,
+      25.287455,
+      25.291805
+     ],
+     "together_seconds": 25.077847,
+     "together_quiet_repetitions": [
+      25.077847,
+      25.0785,
+      25.154755
+     ],
+     "relative_difference": 0.007063340727130107,
+     "same_flux": true
+    }
+   },
+   "largest_relative_difference": 0.01786275182823327,
+   "accepted": true,
+   "executable": "/home/jean.ragusa/repo/opensn-hull-campaign/build/python/opensn"
+  },
+  "8": {
+   "cases": {
+    "dogleg_P_A_np1_nt1": {
+     "alone_seconds": 31.404391,
+     "alone_quiet_repetitions": [
+      31.404391,
+      31.553955,
+      31.761265
+     ],
+     "together_seconds": 31.914104,
+     "together_quiet_repetitions": [
+      31.914104,
+      32.079722,
+      32.396126
+     ],
+     "relative_difference": 0.01623062838569278,
+     "same_flux": true
+    },
+    "dogleg_P_B_np1_nt1": {
+     "alone_seconds": 31.446232,
+     "alone_quiet_repetitions": [
+      31.446232,
+      32.228953,
+      32.333324
+     ],
+     "together_seconds": 31.666131,
+     "together_quiet_repetitions": [
+      31.666131,
+      31.95415,
+      32.38859
+     ],
+     "relative_difference": 0.006992856886637533,
+     "same_flux": true
+    },
+    "dogleg_P_W_np1_nt1": {
+     "alone_seconds": 61.255424,
+     "alone_quiet_repetitions": [
+      61.255424,
+      61.288436,
+      77.1069
+     ],
+     "together_seconds": 60.898627,
+     "together_quiet_repetitions": [
+      60.898627,
+      60.988807,
+      61.021787
+     ],
+     "relative_difference": -0.005824741332294159,
+     "same_flux": true
+    },
+    "dogleg_T1_A_np1_nt1": {
+     "alone_seconds": 0.281417,
+     "alone_quiet_repetitions": [
+      0.281417,
+      0.283525,
+      0.285111
+     ],
+     "together_seconds": 0.284742,
+     "together_quiet_repetitions": [
+      0.284742,
+      0.285518,
+      0.286478
+     ],
+     "relative_difference": 0.011815206615094498,
+     "same_flux": true
+    },
+    "dogleg_T1_B_np1_nt1": {
+     "alone_seconds": 0.289764,
+     "alone_quiet_repetitions": [
+      0.289764,
+      0.290104,
+      0.294746
+     ],
+     "together_seconds": 0.295445,
+     "together_quiet_repetitions": [
+      0.295445,
+      0.296477,
+      0.296631
+     ],
+     "relative_difference": 0.01960561008268802,
+     "same_flux": true
+    },
+    "dogleg_T1_C_np1_nt1": {
+     "alone_seconds": 0.93824,
+     "alone_quiet_repetitions": [
+      0.93824,
+      0.945837,
+      0.960086
+     ],
+     "together_seconds": 0.952217,
+     "together_quiet_repetitions": [
+      0.952217,
+      0.9721,
+      0.973617
+     ],
+     "relative_difference": 0.01489704126875857,
+     "same_flux": true
+    },
+    "dogleg_T1_W_np1_nt1": {
+     "alone_seconds": 3.24132,
+     "alone_quiet_repetitions": [
+      3.24132,
+      3.24171,
+      3.249654
+     ],
+     "together_seconds": 3.276164,
+     "together_quiet_repetitions": [
+      3.276164,
+      3.279095,
+      3.284199
+     ],
+     "relative_difference": 0.010749941381906103,
+     "same_flux": true
+    },
+    "dogleg_T2_A_np1_nt1": {
+     "alone_seconds": 0.834312,
+     "alone_quiet_repetitions": [
+      0.834312,
+      0.834416,
+      0.844923
+     ],
+     "together_seconds": 0.848475,
+     "together_quiet_repetitions": [
+      0.848475,
+      0.851321,
+      0.85215
+     ],
+     "relative_difference": 0.01697566378045612,
+     "same_flux": true
+    },
+    "dogleg_T2_B_np1_nt1": {
+     "alone_seconds": 0.829507,
+     "alone_quiet_repetitions": [
+      0.829507,
+      0.835309,
+      0.836601
+     ],
+     "together_seconds": 0.846712,
+     "together_quiet_repetitions": [
+      0.846712,
+      0.851732,
+      0.858405
+     ],
+     "relative_difference": 0.02074123545672313,
+     "same_flux": true
+    },
+    "dogleg_T2_C_np1_nt1": {
+     "alone_seconds": 2.886055,
+     "alone_quiet_repetitions": [
+      2.886055,
+      2.913585,
+      2.92147
+     ],
+     "together_seconds": 2.919332,
+     "together_quiet_repetitions": [
+      2.919332,
+      2.946164,
+      2.991336
+     ],
+     "relative_difference": 0.011530272292108013,
+     "same_flux": true
+    },
+    "dogleg_T2_W_np1_nt1": {
+     "alone_seconds": 13.584811,
+     "alone_quiet_repetitions": [
+      13.584811,
+      13.590451,
+      13.625483
+     ],
+     "together_seconds": 13.431368,
+     "together_quiet_repetitions": [
+      13.431368,
+      13.524433,
+      13.572469
+     ],
+     "relative_difference": -0.011295188427722702,
+     "same_flux": true
+    },
+    "dogleg_T3_A_np1_nt1": {
+     "alone_seconds": 6.864004,
+     "alone_quiet_repetitions": [
+      6.864004,
+      6.879875,
+      6.933116
+     ],
+     "together_seconds": 7.026709,
+     "together_quiet_repetitions": [
+      7.026709,
+      7.065059,
+      7.068014
+     ],
+     "relative_difference": 0.023704094578033352,
+     "same_flux": true
+    },
+    "dogleg_T3_B_np1_nt1": {
+     "alone_seconds": 6.552344,
+     "alone_quiet_repetitions": [
+      6.552344,
+      6.643073,
+      6.722039
+     ],
+     "together_seconds": 6.680592,
+     "together_quiet_repetitions": [
+      6.680592,
+      6.716427,
+      6.815378
+     ],
+     "relative_difference": 0.01957284293987005,
+     "same_flux": true
+    },
+    "dogleg_T3_C_np1_nt1": {
+     "alone_seconds": 24.901956,
+     "alone_quiet_repetitions": [
+      24.901956,
+      25.287455,
+      25.291805
+     ],
+     "together_seconds": 25.183323,
+     "together_quiet_repetitions": [
+      25.183323,
+      25.212834,
+      25.35044
+     ],
+     "relative_difference": 0.011298991934609592,
+     "same_flux": true
+    }
+   },
+   "largest_relative_difference": 0.023704094578033352,
+   "accepted": false,
+   "executable": "/home/jean.ragusa/repo/opensn-hull-campaign/build/python/opensn"
+  }
+ },
+ "chosen_lanes": 4
+}

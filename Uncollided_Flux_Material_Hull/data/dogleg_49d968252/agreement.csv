@@ -1,0 +1,23 @@
+mesh,compared,reference,bitwise_identical,max_nodal_relative_difference,max_abs_difference_over_max_flux,max_relative_difference_above_1e-6_of_max
+P,strategy C: 3 cases at 1x1 4x1 16x1 ranks x threads,,yes,,,
+P,strategy B,strategy A,no,1.828e-13,1.833e-15,1.828e-13
+P,strategy W,strategy C,no,1.043e-12,1.833e-15,9.366e-13
+K1,strategy B,strategy A,no,3.835e-12,1.845e-14,1.216e-12
+K2,strategy B,strategy A,no,3.834e-13,2.800e-14,3.834e-13
+T1,strategy C: 3 cases at 1x1 4x1 16x1 ranks x threads,,yes,,,
+T1,strategy B,strategy A,no,6.788e-11,4.577e-15,5.006e-12
+T1,strategy W,strategy C,no,6.009e-11,4.577e-15,4.405e-11
+T2,strategy C: 3 cases at 1x1 4x1 16x1 ranks x threads,,yes,,,
+T2,strategy B,strategy A,no,7.532e-11,5.969e-15,5.995e-12
+T2,strategy W,strategy C,no,2.613e-10,5.969e-15,2.535e-11
+T3,strategy A: 3 cases at 1x1 1x16 ranks x threads,,yes,,,
+T3,strategy B: 2 cases at 1x1 1x16 ranks x threads,,yes,,,
+T3,strategy C: 17 cases at 1x1 1x2 1x4 1x8 1x16 1x32 2x1 2x16 4x1 4x8 8x1 8x4 16x1 16x2 32x1 64x1 ranks x threads,,yes,,,
+T3,strategy B,strategy A,no,1.469e-11,1.073e-15,1.310e-12
+T3,strategy W,strategy C,no,1.293e-09,1.073e-15,9.965e-12
+T1r,strategy B,strategy A,no,4.070e-11,1.052e-15,1.141e-11
+T1r,strategy W,strategy C,no,1.182e-10,1.052e-15,3.309e-11
+T3r,strategy C: 7 cases at 1x1 1x32 4x1 4x8 16x1 32x1 64x1 ranks x threads,,yes,,,
+T3r,strategy B,strategy A,no,3.703e-13,2.172e-16,3.703e-13
+T1rr,strategy B,strategy A,no,4.096e-13,2.213e-16,4.096e-13
+T1rr,strategy W,strategy C,no,4.274e-11,2.213e-16,3.351e-12

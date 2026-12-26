@@ -1,0 +1,8 @@
+Number of Mesh Elements: 2862
+Relative L2 Error: 0.009428861660143183
+
+Number of Mesh Elements: 17908
+Relative L2 Error: 0.00280135703492045
+
+Number of Mesh Elements: 135017
+Relative L2 Error: 0.0007331295680946625

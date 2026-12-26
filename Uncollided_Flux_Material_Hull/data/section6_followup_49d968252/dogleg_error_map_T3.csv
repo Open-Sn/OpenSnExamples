@@ -1,0 +1,4 @@
+strategy,flux_file,cells,largest_cell_error,median_cell_error,cells_above_10_percent,cells_above_1_percent
+A,dogleg/dogleg_T3_A_np1_nt1.h5,111272,9.926774e-01,1.943716e-02,6738,78263
+C,dogleg/dogleg_T3_C_np1_nt1.h5,111272,9.926774e-01,3.878830e-03,206,23183
+U,scaling/dogleg_T3_U_np1_nt1.h5,111272,9.926774e-01,3.873284e-03,206,23171

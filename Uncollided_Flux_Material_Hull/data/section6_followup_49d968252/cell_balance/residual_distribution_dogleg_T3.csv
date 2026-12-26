@@ -1,0 +1,49 @@
+quantity,statistic,value,fraction_of_cells
+abs_R_over_source_strength,quantile 0.5,1.386621e-15,
+abs_R_over_source_strength,quantile 0.9,1.327856e-11,
+abs_R_over_source_strength,quantile 0.99,6.665944e-09,
+abs_R_over_source_strength,quantile 0.999,1.075847e-07,
+abs_R_over_source_strength,quantile 0.9999,5.902026e-07,
+abs_R_over_source_strength,quantile 1.0,4.040329e-06,
+abs_R_over_source_strength,"cells with value in [0, 1e-16)",36857,0.331233
+abs_R_over_source_strength,"cells with value in [1e-16, 1e-15)",16498,0.148267
+abs_R_over_source_strength,"cells with value in [1e-15, 1e-14)",14966,0.134499
+abs_R_over_source_strength,"cells with value in [1e-14, 1e-13)",11421,0.102640
+abs_R_over_source_strength,"cells with value in [1e-13, 1e-12)",9478,0.085179
+abs_R_over_source_strength,"cells with value in [1e-12, 1e-11)",9807,0.088135
+abs_R_over_source_strength,"cells with value in [1e-11, 1e-10)",7015,0.063044
+abs_R_over_source_strength,"cells with value in [1e-10, 1e-09)",2793,0.025101
+abs_R_over_source_strength,"cells with value in [1e-09, 1e-08)",1535,0.013795
+abs_R_over_source_strength,"cells with value in [1e-08, 1e-07)",779,0.007001
+abs_R_over_source_strength,"cells with value in [1e-07, 1e-06)",118,0.001060
+abs_R_over_source_strength,"cells with value in [1e-06, 1e-05)",5,0.000045
+abs_R_over_source_strength,"cells with value in [1e-05, 1e-04)",0,0.000000
+abs_R_over_source_strength,"cells with value in [1e-04, 1e-03)",0,0.000000
+abs_R_over_source_strength,"cells with value in [1e-03, 1e-02)",0,0.000000
+abs_R_over_source_strength,"cells with value in [1e-02, 1e-01)",0,0.000000
+abs_R_over_source_strength,"cells with value in [1e-01, 1e+00)",0,0.000000
+abs_R_over_source_strength,"cells with value in [1e+00, inf)",0,0.000000
+abs_R_over_entering,quantile 0.5,6.085503e-09,
+abs_R_over_entering,quantile 0.9,1.720702e-04,
+abs_R_over_entering,quantile 0.99,1.828641e-03,
+abs_R_over_entering,quantile 0.999,4.789427e-03,
+abs_R_over_entering,quantile 0.9999,8.560506e-03,
+abs_R_over_entering,quantile 1.0,1.268652e-02,
+abs_R_over_entering,"cells with value in [0, 1e-16)",0,0.000000
+abs_R_over_entering,"cells with value in [1e-16, 1e-15)",0,0.000000
+abs_R_over_entering,"cells with value in [1e-15, 1e-14)",5,0.000045
+abs_R_over_entering,"cells with value in [1e-14, 1e-13)",34,0.000306
+abs_R_over_entering,"cells with value in [1e-13, 1e-12)",411,0.003694
+abs_R_over_entering,"cells with value in [1e-12, 1e-11)",2891,0.025981
+abs_R_over_entering,"cells with value in [1e-11, 1e-10)",10398,0.093447
+abs_R_over_entering,"cells with value in [1e-10, 1e-09)",20228,0.181789
+abs_R_over_entering,"cells with value in [1e-09, 1e-08)",27896,0.250701
+abs_R_over_entering,"cells with value in [1e-08, 1e-07)",21829,0.196177
+abs_R_over_entering,"cells with value in [1e-07, 1e-06)",8035,0.072210
+abs_R_over_entering,"cells with value in [1e-06, 1e-05)",2535,0.022782
+abs_R_over_entering,"cells with value in [1e-05, 1e-04)",3786,0.034025
+abs_R_over_entering,"cells with value in [1e-04, 1e-03)",10277,0.092359
+abs_R_over_entering,"cells with value in [1e-03, 1e-02)",2944,0.026458
+abs_R_over_entering,"cells with value in [1e-02, 1e-01)",3,0.000027
+abs_R_over_entering,"cells with value in [1e-01, 1e+00)",0,0.000000
+abs_R_over_entering,"cells with value in [1e+00, inf)",0,0.000000
