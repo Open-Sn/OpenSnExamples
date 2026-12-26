@@ -1,38 +1,26 @@
 # BEAVRS quarter-core slices and full-height fuel assemblies
 
-## Summary
+How closely can a 70-group discrete ordinates calculation reproduce continuous-energy
+pin powers using cross sections generated in **local cells and slabs**?
+This example solves five BEAVRS problems on four GPUs with Cartesian CMFD acceleration.
+The largest absolute eigenvalue difference is **24.92 pcm**. The midplane pin-power
+RMS difference is **0.581%**, and the H8 axial profile differs by **0.350% RMS**.
+The largest local discrepancies occur near the core perimeter and the fuel ends.
 
-OpenSn solves two radial slices of the first BEAVRS core and three full-height
-assembly cases. The slices compare the core midplane with the elevation of the
-bank D steel tips. The assembly cases compare two positions of bank D in H8 and
-test a second fuel enrichment with 16 burnable poison rods in G8. All five use
-70 energy groups, GPU sweeps and coarse mesh finite difference (CMFD) acceleration
-on a Cartesian overlay.
+> **Scope of the example**
+> The mesh, cross-section preparation, solver settings and OpenMC comparisons
+> were chosen for this benchmark. They do not necessarily reflect a production
+> reactor analysis workflow.
 
-**All multigroup cross sections come from one-dimensional OpenMC calculations.**
-Three cylindrical fuel pins supply the fuel data. A fourth cylinder contains a
-burnable poison rod. Two slab calculations supply structural data. The same six
-models serve all five cases. The core and assembly OpenMC runs provide independent
-comparisons of multiplication factors and power distributions. The OpenSn inputs
-need only the meshes, material maps and cross sections in [assets](assets).
+[Run the example](#running-opensn) · [Eigenvalues](#eigenvalues-and-convergence) ·
+[Power distributions](#spatial-power-distributions) · [Build the libraries](#rebuilding-the-cross-sections)
 
-OpenSn predicts lower multiplication factors in all five cases. The
-differences from continuous-energy OpenMC range from **−174 to −112 pcm**,
-within the 200 pcm target. The calculated change from the midplane to the
-tip slice differs from OpenMC by 3.23 pcm. The midplane pin powers show a radial shift, with an RMS
-difference of **1.19%**. In H8, the RMS difference is **0.053%** for
-height-integrated pin powers and **1.11%** for the axial profile.
+**Explore the solutions** · [Quarter core](figures/midplane.html) ·
+[H8 in 3D](figures/h8.html) · [Pin errors by assembly and height](figures/errors.html)
 
-How much of the difference comes from the transport calculation? With the
-same 70-group, transport-corrected isotropic data in both codes, OpenSn and
-OpenMC differ by **+19 ± 10 pcm** in H8. Changing OpenMC from continuous
-energy to those group data shifts k by **−180 ± 12 pcm**. The
-[matched calculation](#matched-multigroup-openmc-calculation) separates
-these two effects for one assembly and scattering approximation.
-
-The [midplane map](figures/midplane.html) and [H8 axial sections](figures/h8.html)
-show the two matched power comparisons. Download either HTML file and open it
-locally to inspect individual pins.
+Download any HTML file and open it in a browser. Each viewer works offline.
+The [saved results](validation) and [OpenMC comparisons](reference) also support
+analysis on a laptop without either transport code installed.
 
 ![Stepped three-dimensional cutaway of the G8 fuel assembly and cross sections of its fuel, poison and guide sites](figures/g8.png)
 
@@ -40,21 +28,6 @@ locally to inspect individual pins.
 the full OpenMC lattice and physical radii at an active-fuel elevation. Successive rows
 are cut at different heights to expose the materials. The colors and exposed lengths
 illustrate construction. Coolant, spacer grids and the rest of the axial stack are omitted.*
-
-## Contents
-
-- [Problem description](#problem-description)
-- [Nuclear data and energy groups](#nuclear-data-and-energy-groups)
-  - [One-dimensional cross-section models](#one-dimensional-cross-section-models)
-- [Transport and acceleration](#transport-and-acceleration)
-- [Comparison with continuous-energy OpenMC](#comparison-with-continuous-energy-openmc)
-  - [Matched multigroup OpenMC calculation](#matched-multigroup-openmc-calculation)
-- [Spatial power distributions](#spatial-power-distributions)
-- [Sensitivity to the discretization](#sensitivity-to-the-discretization)
-  - [G8 transverse mesh refinement](#g8-transverse-mesh-refinement)
-- [Computational cost](#computational-cost)
-- [Conclusions](#conclusions)
-- [Reproducing the results](#reproducing-the-results)
 
 ## Problem description
 
@@ -70,8 +43,8 @@ operating three-dimensional core.
 |---|---|---|---:|---:|
 | [`mid`](reference/mid.xml) | 2D quarter core | 220–230 cm, water below the tips | 1,317,516 | 21,122 |
 | [`tip`](reference/tip.xml) | 2D quarter core | 377–378 cm, bank D steel fittings | 1,317,516 | 21,122 |
-| [`assembly228`](reference/assembly228.xml) | 3D quarter of H8 | 1.6% fuel, bank D at 228 steps | 453,464 | 7,047 |
-| [`assembly213`](reference/assembly213.xml) | 3D quarter of H8 | Same fuel, bank D at 213 steps | 453,464 | 7,128 |
+| [`assembly228`](reference/assembly228.xml) | 3D quarter of H8 | 1.6% fuel, bank D at 228 steps | 463,770 | 7,047 |
+| [`assembly213`](reference/assembly213.xml) | 3D quarter of H8 | Same fuel, bank D at 213 steps | 463,770 | 7,128 |
 | [`g8`](reference/g8.xml) | 3D quarter of G8 | 2.4% fuel, 16 burnable poison rods | 480,753 | 7,290 |
 
 The input links open the corresponding OpenMC geometry. All distances are in cm.
@@ -85,8 +58,7 @@ boundary conditions, energy groupsets, quadrature and CMFD overlay.
 *Figure 2. The left panel shows the actual polygonal core mesh. White pin interiors
 mark the bank D tips. The white outline at the origin locates H8 and its neighbor G8.
 The right panel shows G8 in its own local coordinates. Thin dark edges bound transport
-cells. The lighter Cartesian lines bound CMFD cells. The white square marks
-the four sites shown at three mesh resolutions in [Figure 9](#g8-transverse-mesh-refinement).*
+cells. The lighter Cartesian lines bound CMFD cells.*
 
 The full transverse OpenMC model contains 193 assemblies. Its symmetric variant replaces
 the instruments at 58 positions with empty guide tubes so the planes `x = 0` and
@@ -123,7 +95,7 @@ from 36.748 to 402.508 cm, a length of 365.76 cm.
 Reducing withdrawal by 15 steps moves the lower fittings and absorbers down by
 `15 × 1.58193 = 23.72895 cm` while the fuel and grids stay fixed. At 228 steps the
 absorber begins 0.00004 cm above the fuel top. At 213 steps it overlaps the upper
-23.72891 cm of active fuel. Both meshes have 5,153 base polygons and 88 axial layers.
+23.72891 cm of active fuel. Both meshes have 5,153 base polygons and 90 axial layers.
 
 **G8** lies one assembly pitch along the positive x axis from H8. Universe 271
 contains lattice 270 and its original 16 burnable poison rods. Each borosilicate-glass
@@ -159,15 +131,11 @@ the prisms independently and compare every G8 poison location with the full latt
 
 ## Nuclear data and energy groups
 
-### One-dimensional cross-section models
-
-[generate_1d.py](generate_1d.py) uses the benchmark [compositions](assets/materials.xml)
-and ENDF/B-VIII.0 at 566.483 K. Every calculation tallies material reaction rates,
-scalar flux and scattering moments through P3 on the SHEM-361 grid. Fuel tallies
-also supply the fission spectrum, neutron production and recoverable fission energy.
-The selection in [assemble_xs.py](assemble_xs.py) depends on the material and its
-local environment. [core_data.py](core_data.py) maps the 103 mesh labels in
-each core slice to 16 distinct datasets.
+[Seven 1D calculations and one small 2D lattice](generate_1d.py) use the benchmark [materials](assets/materials.xml)
+and ENDF/B-VIII.0 data with temperature interpolation. Each uses 20,000 particles per
+batch, 200 inactive and 2,000 active batches. The core and full-height OpenMC
+calculations supply validation data only. Reusing a library at another rod
+position requires no new full-geometry Monte Carlo calculation.
 
 | Model | Geometry and boundary conditions | Data retained | Seed |
 |---|---|---|---:|
@@ -176,7 +144,9 @@ each core slice to 16 distinct datasets.
 | `pin31` | Cylindrical 3.1% fuel pin | Fuel, gap, clad, moderator | 63010012 |
 | `poison` | Cylindrical G8 poison rod surrounded by a fuel annulus | Air, stainless steel, glass | 63010015 |
 | `vessel` | Reflected slab with fuel, water and two steels | SS304, carbon steel | 63010008 |
-| `axial` | Layered H8 slab with vacuum ends | SS304, Ag–In–Cd, Inconel, and the water and steel below the lower nozzle | 63020001 |
+| `axial` | Layered H8 slab with vacuum ends | SS304, Inconel and the lower nozzle region | 63020001 |
+| `baffle` | Six fuel periods driving a steel and water slab | Baffle steel, gap water and reflector water | 63010008 |
+| `absorber` | Reflected 2D control rod with eight neighboring 1.6% pins | Ag–In–Cd for both H8 rod positions | 63020001 |
 
 For each fuel pin the outer moderator radius is the pitch divided by $\sqrt{\pi}$.
 This preserves the area of a square lattice cell. The poison cell retains the
@@ -194,73 +164,75 @@ repeats of a symmetric stack of pure materials fill each interval. Reflection on
 the lateral faces removes transverse leakage. G8 reuses the H8 grid and lower
 structure data.
 
-Each enrichment has one fuel dataset. The 56 position labels identify mesh regions
-and OpenMC tally cells. Guide tubes and interior water use the 2.4%
-pin environment. Water in the reflector uses the 3.1% pin data, an approximation
-to the spectrum at the edge of the fuel. The steel rod tips use the SS304 data from the poison cell.
-Their shape and location are still explicit in the transport calculation.
+The baffle model preserves the cross-sectional inventory of each 3.1% pin in a
+sequence of plane layers. The assembly edge and water gap precede 2.2225 cm of
+steel and 16.73324 cm of water. The inner end reflects and the outer end is
+vacuum. [The core map](core_data.py) distinguishes the gap and bulk reflector
+spectra even though both are borated water. The two slices use the same 18
+datasets. Guide tubes and interior water use the 2.4% environment. Bank D tip
+steel uses the poison-cell SS304 data.
 
-The advantage of these approximations is reuse. Moving a rod or changing the
-loading pattern requires no new cross-section tally if the compositions and
-temperatures stay fixed. The main limitation is the assumed spectrum. The
-returning current in an isolated cell cannot represent leakage into the
-reflector or exchange with a dissimilar assembly. Likewise, the poison model
-preserves neighboring fuel inventory but loses its direction dependence.
+**The H8 absorber is the only 2D cross-section calculation.** A single
+control rod occupies the center of a 3 × 3 array of sites. Its Ag–In–Cd
+radius is 0.38227 cm. The helium gap ends at 0.38608 cm, the stainless
+steel at 0.48387 cm and the guide tube at 0.60198 cm. The eight adjacent
+pins contain 1.6% fuel. Reflection on all six faces removes net leakage.
+The explicit rod captures the flux depression inside the absorber when
+weighting the absorption cross section.
 
-The SHEM-361 data show how much these spectra differ. Each column below gives
-the fraction of the material integral below the 0.624999 eV group edge. The
-absorption fraction weights the flux in each band by its absorption cross section.
+[Both H8 cases](geometry.py) use the same Ag–In–Cd data from
+`absorber_70.h5` and the same 1D data from `h8_p1.h5` for every other
+material. All fuel data come from 1D cylindrical cells. Moving bank D
+changes the geometry without requiring a new cross-section calculation.
 
-| Material in the 1D calculation | Fraction of flux | Fraction of absorption |
-|---|---:|---:|
-| 1.6% fuel | 21.05% | 62.89% |
-| 2.4% fuel | 17.17% | 62.15% |
-| 3.1% fuel | 14.74% | 61.09% |
-| G8 poison glass | 9.45% | 80.42% |
+### From fine groups to 70 transport groups
 
-Increasing enrichment reduces the fraction of low-energy neutrons in the fuel.
-The effect of energy weighting is particularly strong in the glass. Less than
-a tenth of its flux accounts for four fifths of its absorption. This is why
-the glass uses its own spectrum. A single glass spectrum still averages over
-the flux depression through the annulus. Refining the transport mesh can
-resolve spatial variation in the group fluxes but cannot recover variations
-within each energy group.
+The three fuel cells use [600 fine energy groups](assets/grid600.txt) with
+additional resolution in the resonance range. The other five models use SHEM-361.
+The 70 transport bands have edges near [CASMO-70](assets/casmo70.txt), snapped
+to SHEM boundaries shared by both fine grids. The library stores scattering
+moments through P3. The OpenMC export rescales each sampled scattering row
+to the track-length estimate of total minus absorption after accounting for
+neutron multiplicity. Where the scattering tally is empty the row stays zero,
+so the unrepresented scattering acts as removal. This affects one helium band
+in H8, two helium bands and five air bands in G8.
 
-### Energy condensation
-
-All five default cases use the same 70 energy intervals. Interior CASMO-70
-boundaries move to the nearest SHEM-361 edges. The endpoints retain the entire
-SHEM-361 range. The 24-group and nested 70-group calculations use the same
-fine data and fluxes.
-
-For material $m$, reaction $r$ and coarse band $G$, [collapse.py](collapse.py)
-computes a scalar-flux-weighted macroscopic cross section
+For a material $m$ and coarse group $G$, [condensation](collapse.py) uses
 
 $$
-\Sigma^{m}_{r,G} =
-\frac{\sum_{g\in G}\phi^{m}_g\,\Sigma^{m}_{r,g}}
-     {\sum_{g\in G}\phi^{m}_g}.
+\Sigma^m_{r,G} = \frac{\sum_{g\in G} \Phi^m_g \Sigma^m_{r,g}}
+                         {\sum_{g\in G} \Phi^m_g}.
 $$
 
-Here $\phi^{m}_g$ is the material's track-length flux integrated over fine group $g$
-in the cross-section calculation. For each scattering moment, outgoing probabilities
-are summed over the destination band and the incoming group is weighted as above.
-Fission-spectrum probabilities are summed over the receiving band. The script checks
-weighted reaction rates and the P0 transfer rates. The eigenvalue reference does
-not enter the weighting.
+Each scattering moment is summed over outgoing groups before applying the
+incident weights. Fission spectrum probabilities are summed over receiving
+groups. Structural and absorber data use the local OpenMC track-length spectra.
 
-![H8 absorption near the 6.67 eV uranium resonance on the original 361 groups and three condensed grids](figures/resonance.png)
+Fuel, gap, cladding and water use material-integrated fluxes from a
+[600-group P3 radial transport solve](refinement/pin.py) with a white outer
+surface. A [superhomogenization (SPH) iteration](refinement/build.py)
+matches those fine-group reaction rates on the 70-group grid. Let $T_{mG}$ be
+the summed fine flux and $F_{mG}$ the current coarse flux. The update is
 
-*Figure 4. H8 fuel macroscopic absorption on four grids. The labels give the energy
-interval containing 6.67 eV and its group average. The curves are step functions of
-the tabulated multigroup data. SHEM-361 itself still averages over finite intervals.*
+$$
+\mu_{mG}^{\rm new} = \frac{T_{mG}}{F_{mG}}
+                   \frac{\sum_n F_{nG}}{\sum_n T_{nG}} .
+$$
 
-The difference between a 0.2214 cm⁻¹ average over 4.0000–9.5000 eV and a 75.81 cm⁻¹
-average over 6.5718–6.7167 eV illustrates the importance of the denominator. The
-narrow band contains little of the surrounding flux. A large change in the plotted
-cross section need not produce the same change in the integrated absorption rate.
-Collapse conserves that rate for the weighting spectrum. The transport solve produces
-a new spectrum that depends on position and leakage.
+The group normalization fixes the free scalar in the SPH factors. Each factor
+multiplies the macroscopic response coefficients and incident scattering rows
+of its material. The fission spectrum is unchanged. The iteration checks the
+largest relative factor update below $2\times10^{-8}$, the largest relative
+flux-product error below $10^{-7}$ and pin eigenvalue agreement within $10^{-8}$.
+The 600-group calculation uses 24 fuel rings graded toward the pellet surface,
+two gap rings, six cladding rings and 24 moderator rings. The coarse calculation
+uses 12, 1, 3 and 12 rings respectively.
+
+The SPH factors depend on scattering order. The slices load the P3 libraries
+for all three enrichments. The H8 and G8 assemblies use the P1 and P2 libraries,
+respectively. This procedure preserves the isolated pin response for its training
+spectrum. Leakage and exchange between unlike neighboring assemblies still
+change the spectrum in the application.
 
 ## Transport and acceleration
 
@@ -279,14 +251,14 @@ the eigenvector is arbitrary, so the power maps below use relative normalization
 |---|---|---|---|
 | Spatial discretization | PWLD polygons | PWLD prisms | PWLD prisms |
 | Legendre scattering order | P3 | P1 | P2 |
-| Polar × azimuthal counts | 4 × 64 | 4 × 32 | 4 × 64 |
-| Discrete directions | 128 in x-y | 128 | 256 |
+| Polar × azimuthal counts | 8 × 64 | 8 × 64 | 8 × (64, 32, 16, 24) |
+| Discrete directions | 256 in x-y | 512 | 512, 256, 128, 192 |
 | Groupset starts, zero based | 0, 13, 25, 36, 47, 58 | 0, 35 | 0, 18, 35, 53 |
 | CMFD energy groups | 5 | 8 | 8 |
 
 The transport discretization uses piecewise linear discontinuous (PWLD) elements,
 Gauss–Legendre and Chebyshev product quadrature, polar angle aggregation and GPU
-AAH sweeps. Energy groups run from fast to thermal. Each groupset takes one classical
+AAH sweeps. Energy groups run from fast to thermal. G8 uses a separate azimuthal count for each groupset in this order, limiting storage for angular fluxes. Each groupset takes one classical
 Richardson sweep per update. The inner iteration limit printed in the log is expected
 for this configuration. Power iteration drives convergence of the coupled problem.
 
@@ -299,13 +271,54 @@ symmetry planes. The transport mesh retains every physical interface and limits 
 layers to 6 cm. CMFD combines the 0.00004 cm interval in H8 at 228 steps and the
 0.038 cm interval near the base of the G8 poison with adjacent layers.
 
+At the first spacer grid in H8, the spectrum and the local power change
+rapidly where Inconel displaces water. [The H8 mesh](geometry.py) splits
+the 2.7959 cm interval from the grid bottom to the guide tube dashpot
+plane into three equal layers. They share one CMFD interval and one power
+tally interval. This preserves the OpenMC scoring boundaries and the
+coarse mesh while resolving the spacer in the transport sweep.
+
 OpenSn assigns transport cells to coarse cells by centroid and sums currents on
 the actual fine faces. The fraction of interface area away from an overlay plane
 was 34.67% in the core and about 0.40% in the assemblies. CMFD collapses to five
 or eight groups for its correction. The next transport update still resolves all
 70 groups.
 
-### Iterative convergence
+## Eigenvalues and convergence
+
+The signed difference is $10^5(k_{\rm OpenSn}-k_{\rm OpenMC})$ in pcm.
+Positive values mean that OpenSn predicts a higher multiplication factor.
+The uncertainties are one standard error of the continuous-energy OpenMC
+estimate. They exclude uncertainty in the cross-section libraries and the
+effects of model reduction.
+
+| Case | OpenSn | OpenMC | OpenMC σ (pcm) | Δk (pcm) | Iterations | CMFD updates |
+|---|---:|---:|---:|---:|---:|---:|
+| Midplane | 1.00605113 | 1.00587970 | 4.21 | +17.14 | 79 | 78 |
+| Rod tips | 1.00382520 | 1.00362480 | 8.07 | +20.04 | 79 | 78 |
+| H8, 228 steps | 0.99252825 | 0.99238911 | 5.77 | +13.91 | 86 | 85 |
+| H8, 213 steps | 0.99211568 | 0.99186653 | 19.71 | +24.92 | 85 | 84 |
+| G8 | 0.97133827 | 0.97144649 | 11.61 | −10.82 | 81 | 80 |
+
+![Differences in k and one standard error for each of the five states](figures/comparison.png)
+
+*Figure 4. The shaded band marks the stricter 20 pcm study goal. All five
+absolute differences fall below the 50 pcm example check. Three are below 20 pcm.*
+
+The change from the midplane to the rod tips is −222.59 pcm in OpenSn and
+−225.49 pcm in OpenMC. In H8, moving bank D from 228 to 213 steps
+reduces $k$ by **41.26 pcm** in OpenSn. The [fixed OpenMC reference
+pair](reference/keff.csv) gives a decrease of 52.26 ± 20.54 pcm. These
+values measure changes in $k$. The uncertainty combines the two independent
+OpenMC standard errors in quadrature.
+
+A second OpenMC 0.16.0 pair used 100,000 particles per batch, 800 inactive
+and 2,000 active batches, with the source distributed over the active fuel.
+Seeds 73199467 (228 steps) and 13577317 (213 steps) gave $k$ values of
+0.99239496 and 0.99212865. The corresponding OpenSn differences are
++13.33 and −1.30 pcm. This pair gives a decrease of 26.63 ± 8.35 pcm.
+The spread between OpenMC estimates limits how precisely we can assess
+the effect of rod motion.
 
 ![Relative eigenvalue change and fission source change on a logarithmic scale through the final power iteration](figures/convergence.png)
 
@@ -317,127 +330,15 @@ The iteration tolerances are $10^{-6}$, with a limit of 300 power iterations.
 The plots show successive changes, whereas the stopping tests also account for
 the estimated convergence rate. The eigenvalue can appear stationary while the
 source shape still changes. A final transport update without acceleration passed
-in all five cases. The largest relative flux change on that update was
-5.90 × 10⁻⁸.
-
-The 3D models contain thin and optically thick intervals. The solver warns about
-conditioning and slow convergence. When a coarse linear solve misses its criterion,
-OpenSn skips that correction and continues iterating. The table reports the actual
-counts. No skipped correction was counted as a successful CMFD update.
-
-| Case | Power iterations | Groupset sweeps | CMFD applied / skipped | Final source change | Relative imbalance |
-|---|---:|---:|---:|---:|---:|
-| `mid` | 79 | 474 | 78 / 0 | 1.37 × 10⁻⁸ | +5.29 × 10⁻¹² |
-| `tip` | 78 | 468 | 77 / 0 | 1.49 × 10⁻⁸ | −1.02 × 10⁻¹¹ |
-| `assembly228` | 85 | 170 | 81 / 3 | 9.23 × 10⁻⁸ | +5.85 × 10⁻¹² |
-| `assembly213` | 82 | 164 | 80 / 1 | 1.02 × 10⁻⁷ | +8.28 × 10⁻¹² |
-| `g8` | 80 | 320 | 78 / 1 | 9.53 × 10⁻⁸ | +6.07 × 10⁻¹² |
-
-The [comparison script](compare.py) checks $(P-A-J_\mathrm{out}+J_\mathrm{in})/P$,
-where the balance table already includes $1/k$ in production $P$. Absorption $A$
-is inferred from total minus neutron-weighted P0 scattering. Multiplying reactions
-can give negative net absorption in fast groups and trigger a warning. Some
-fine-group scattering rows in air and helium have no sampled events. The balance
-check tests consistency with the supplied data. It cannot bound the model error.
-The acceptance limit of $10^{-5}$ per produced neutron is ten times the iteration
-tolerance.
-
-## Comparison with continuous-energy OpenMC
-
-The signed difference in this example is
-
-$$
-\Delta k_\mathrm{pcm}=10^5(k_\mathrm{OpenSn}-k_\mathrm{OpenMC}).
-$$
-
-This convention uses the difference in eigenvalues. A reactivity difference would
-use their reciprocals. The acceptance check uses the unrounded
-[OpenMC means](reference/keff.csv), with no allowance added for Monte Carlo uncertainty.
-
-| Case | OpenSn k | OpenMC k | OpenMC 1σ (pcm) | Difference (pcm) |
-|---|---:|---:|---:|---:|
-| [`mid`](validation/mid/result.json) | 1.00472760 | 1.00587970 | 4.21 | −115.21 |
-| [`tip`](validation/tip/result.json) | 1.00250500 | 1.00362480 | 8.07 | −111.98 |
-| [`assembly228`](validation/assembly228/result.json) | 0.99092764 | 0.99238911 | 5.77 | −146.15 |
-| [`assembly213`](validation/assembly213/result.json) | 0.99050850 | 0.99186653 | 19.71 | −135.80 |
-| [`g8`](validation/g8/result.json) | 0.96970251 | 0.97144649 | 11.61 | −174.40 |
-
-![OpenSn minus OpenMC eigenvalues for the default, 24-group and alternate 70-group calculations](figures/comparison.png)
-
-*Figure 6. The shaded part of the plotted range is within 200 pcm of zero. Circles
-use the default energy boundaries. Squares show 24 groups. Diamonds show a nested
-70-group grid. The whiskers include only the reported OpenMC standard error.
-The last row is a separate, lower-resolution G8 calculation.*
-
-The differences span 6.9 to 27.4 reported OpenMC standard errors.
-The reference errors exclude uncertainties in the multigroup cross sections,
-source correlation beyond the reported estimator, nuclear data and model choices.
-
-### What changes with the control rod position?
-
-| Change | OpenSn (pcm) | OpenMC (pcm) | OpenMC 1σ (pcm) | Difference in changes (pcm) |
-|---|---:|---:|---:|---:|
-| Tip slice minus midplane | −222.26 | −225.49 | 9.10 | +3.23 |
-| H8 at 213 minus H8 at 228 | −41.91 | −52.26 | 20.54 | +10.34 |
-
-The uncertainty of each change combines independent OpenMC standard errors in
-quadrature. Both changes agree within one combined standard error. These are
-paired comparisons. A bias common to both calculations cancels in the difference.
-
-The two changes measure different effects. In the slice pair, steel replaces
-water across the entire modeled height at the bank D locations. In H8, insertion
-affects only the upper end of the fuel where the axial power is low. Neither pair
-measures full-core 3D control bank worth.
-
-### Matched multigroup OpenMC calculation
-
-A separate calculation of H8 at 228 steps uses the same [70-group P0 data](assets/h8_p0.h5)
-in OpenSn and OpenMC. It isolates the transport comparison from the change in
-energy treatment. The default H8 result above uses P1 scattering.
-
-[check_p0.py](check_p0.py) subtracts the **within-group** P1 transfer coefficient
-from the total cross section and the diagonal P0 coefficient for each incident
-group. This leaves total minus within-group scattering unchanged. The correction
-uses only the diagonal P1 element. Summing the entire P1 row would make many
-water self-scattering terms negative on this energy grid. The code checks that
-all corrected transfer coefficients are nonnegative.
-
-OpenSn uses a neutron-weighted transfer matrix $S$. To reproduce that operator in
-OpenMC, each scattering event from group $g$ gets a weight multiplier of
-$\sum_h S_{gh}/(\Sigma_{t,g}-\Sigma_{a,g})$. A row with zero transfer is pure
-removal in both models. The total and scattering cross sections here include
-the correction. Its inputs come entirely from the 1D libraries.
-
-[OpenSn](diagnostics/p0/result.json) gives **0.99078215** and
-[multigroup OpenMC](diagnostics/p0/openmc.json) gives **0.99058899 ± 0.00010400**.
-OpenMC 0.16.0 used 50,000 particles per batch, 600 inactive and 1,000 active batches
-with seed 7139081. The two differences below add to the corrected P0 result
-relative to continuous energy. Their statistical uncertainties are correlated
-because the same multigroup estimate enters with opposite signs.
-
-| Difference | Δk (pcm) | OpenMC 1σ (pcm) |
-|---|---:|---:|
-| OpenSn P0 minus OpenMC P0 | +19.32 | 10.40 |
-| OpenMC P0 minus continuous-energy OpenMC | −180.01 | 11.89 |
-| OpenSn P0 minus continuous-energy OpenMC | −160.70 | 5.77 |
-
-Most of the 161 pcm shortfall is present in OpenMC before switching
-transport methods. With the group data held fixed the two codes differ by
-1.86 reported standard errors. The sign of that difference partly offsets
-the larger negative shift. The latter includes the choice of 1D spectra,
-energy condensation and the corrected P0 scattering approximation.
-
-The comparison includes polygonal versus circular interfaces, spatial and angular
-discretization, and Monte Carlo sampling. It cannot distinguish angular from
-spatial error. The residual for this isotropic model also cannot be subtracted
-from the P1 comparison as an exact correction.
+in all five cases. The largest relative flux change was $5.76 \times 10^{-8}$.
+The absolute neutron imbalance divided by production was below $10^{-11}$ in every saved result.
 
 ## Spatial power distributions
 
-The [midplane run](validation/mid/power_run.json) and the
-[H8 run at 228 steps](validation/assembly228/power_run.json) include pin tallies.
-The matching OpenMC tallies come from the continuous-energy runs used for
-the eigenvalue comparisons.
+The [midplane](validation/mid) and [H8 at 228 steps](validation/assembly228)
+include pin tallies. The power comparisons use independent OpenMC runs pooled
+by active history count. Their sampling plans differ from those for the
+eigenvalues above.
 
 Both codes score **kappa-fission**, the recoverable energy from fission. OpenSn
 integrates the scalar flux times the energy-weighted macroscopic fission cross
@@ -458,191 +359,119 @@ p_i = \frac{Q_i}{\sum_j w_j Q_j / \sum_j w_j},
 $$
 
 These dimensionless power factors describe the eigenmode at hot zero power. They
-carry no absolute thermal power normalization. The 200 pcm criterion applies only
-to the eigenvalues.
+carry no absolute thermal power normalization.
+
+| Distribution | RMS | Maximum absolute error | Weight outside ±1% |
+|---|---:|---:|---:|
+| Midplane assembly means | 0.493% | 1.067% | 1.55% |
+| Midplane pins | 0.581% | 1.972% | 7.23% |
+| H8 pins integrated over height | 0.031% | 0.074% | 0.00% |
+| H8 axial profile | 0.350% | 0.927% | 0.00% |
+| H8 individual pin segments | 0.363% | 2.668% | 0.80% |
+
+The axial profile weights intervals by height. Segment statistics use the
+product of height and reflection multiplicity. These are engineering
+comparisons for the specified reduced models. They do not qualify a method
+for reactor operation. Full-core depletion, feedback, operating measurements
+and uncertainty propagation are outside the example.
 
 ### Midplane pin map
 
-![OpenSn and OpenMC relative pin powers in the quarter core, with the signed difference at every fuel site](figures/midplane.png)
+![Midplane OpenSn and continuous-energy pin powers with their signed relative differences](figures/midplane.png)
 
-*Figure 7. The first two panels share one power scale. The right panel shows
-the percentage difference relative to OpenMC. Blue indicates lower OpenSn power
-and red indicates higher power. The origin at lower left is the center of H8.
-Blank sites in the lattice contain no fuel.*
+*Figure 6. Both power maps use the same color scale. [Inspect a pin](figures/midplane.html)
+to see its assembly, coordinates, power and estimated OpenMC tally uncertainty.*
 
-[Inspect individual pins on the interactive midplane map](figures/midplane.html).
-Select a position in the quarter core to enlarge its 17 × 17 lattice. The map
-shows the 12,828 sites represented in OpenSn, including 180 half pins. Reflection gives the 50,952 fuel
-pins in 193 assemblies. The enlarged map includes the reflected part of each
-assembly intersected by a symmetry plane.
+The solvers agree on D4 as the highest-power **assembly**. Their highest-power
+**pins** are in different assemblies. OpenSn's maximum is 1.57573 in B4 and
+OpenMC's is 1.56955 in D4, a difference of +0.394% in magnitude. At the
+OpenMC peak location, OpenSn differs by −0.231%. At the OpenSn peak location
+the difference is +1.066%.
 
-The pinwise RMS difference is **1.190%**. The signed differences range
-from −3.65% to +4.28%. The table compares the same locations in both
-solutions. Pin coordinates are relative to the core center.
+![Quarter-core locations and signed errors versus reference power for pins outside one percent](figures/errors.png)
 
-| Location | OpenSn factor | OpenMC factor | Difference |
-|---|---:|---:|---:|
-| D4 assembly mean | 1.43813 | 1.43567 | +0.17% |
-| B4, OpenSn peak at (122.72264, 80.9752) cm | 1.57906 | 1.55231 | +1.72% |
-| D4, OpenMC peak at (86.01456, 87.2744) cm | 1.56687 | 1.57099 | −0.26% |
-| B3, largest relative difference at (136.58088, 106.25836) cm | 0.68744 | 0.65926 | +4.28% |
+*Figure 7. The map shades every pin within 1% in gray. The scatter plot shows
+one point per simulated quarter-core site outside the band. The headline
+count includes the reflected copies.*
 
-The RMS difference across the 193 assembly means is 1.083%. The
-differences at H8 and G8 are −1.75% and −2.08%, respectively.
-Both codes predict the highest assembly mean in D4. OpenSn gives less
-power near the center and more near the periphery. The assembly averaging
-removes some pin-to-pin variation but leaves most of the RMS difference.
-Matching k alone would give little indication of this radial shift.
+Of the 50,952 fuel pins, 3,684 differ by more than 1%. All are within 2%.
+The 99th percentile absolute error is 1.358%. The largest absolute difference
+occurs in H7 at 0.711 times mean power. OpenSn tends to predict less
+power around the center and more near parts of the reflector. Among the
+hottest tenth of pins by OpenMC power, 256 of 5,096 differ by more than 1%,
+with a maximum of 1.566%.
 
-The [OpenMC tallies](reference/mid_power.npz) resolve each physical instance
-of the 56 fuel cells with a distributed cell filter. The median relative standard
-error of a symmetry-averaged pin tally is 0.415%. This estimate adds the variances
-of the reflected tallies and divides their sum by the square of the image count.
-It neglects correlations between images and uncertainty in the common normalization.
+Two independent OpenMC midplane tallies differ from each other by 0.804% pin
+RMS using the second run as denominator. This gives a scale for run-to-run
+variation. The plotted differences include that uncertainty. No estimated
+noise term is subtracted, and low-power pins remain in the statistics.
 
 ### H8 through the active fuel
 
-![Quarter assembly colored by OpenSn linear pin power, axial profiles from both solvers and differences over common intervals](figures/axial.png)
+![OpenSn power along H8 pins and comparison of the axial profiles](figures/axial.png)
 
-*Figure 8. At left, the colors give linear power in the 72 represented fuel sites.
-The rendering compresses the active length by a factor of 16 and draws complete
-cylinders on the symmetry planes. At right, vertical gray bands mark spacer grids.
-The gold band around zero in the lower panel spans one estimated relative standard
-error of the OpenMC profile in either direction.*
+*Figure 8. The rendering compresses height by a factor of 16. Each staircase
+uses its own axial grid. The lower panel compares only intervals with shared
+edges. The gold band estimates one standard error from 80 OpenMC tally blocks.*
 
-[Rotate the complete H8 power distribution](figures/h8.html). The viewer reflects
-the quarter solution to show all 264 fuel pins. Move the cut from 36.748 to
-402.508 cm to see the change from one end of the fuel to the other. Select
-**Use physical proportions** to remove the viewer's tenfold axial compression.
-Figure 3 shows the additional structures outside the active length.
+[Move the cut plane through H8](figures/h8.html). The 66 OpenSn tallies
+along the fuel and 45 active OpenMC bins have 19 common intervals. Power is summed
+between common edges, divided by interval height and normalized to a single
+mean over the 365.76 cm active length. Renormalizing each plane independently
+would remove the axial variation under study.
 
-For each pin, divide the energy release in a layer by its thickness and normalize
-by the mean over all 264 pins and the 365.76 cm active length. The upper profile
-averages those linear powers across the lattice on each code's original grid.
-[OpenSn](validation/assembly228/pin_power.npz) resolves 66 active layers and
-[OpenMC](reference/assembly228_power.npz) resolves 45. To compare like volumes,
-we sum the integrals between successive shared edges and divide by their separation.
-This gives 19 intervals with no interpolation. The axial RMS weights each interval
-by its length.
+![Integrated and interval-wise H8 pin errors in 19 shared axial intervals](figures/intervals.png)
 
-| Distribution | OpenSn peak | OpenMC peak | RMS difference | Largest absolute difference |
-|---|---:|---:|---:|---:|
-| Height-integrated pin factors | 1.03319 | 1.03298 | 0.053% | 0.120% |
-| Assembly mean over shared intervals | 1.50555 | 1.50414 | 1.111% | 2.476% |
+*Figure 9. Each label gives the number of fuel pins outside ±1% and the signed
+error of the worst pin. The first panel integrates over height. The others
+descend from the fuel top. [Explore the residuals](figures/errors.html) with a
+different threshold or compare the two peak locations.*
 
-The strongest interval in both calculations spans 208.134–254.616 cm. Its means
-differ by only +0.094%. OpenSn predicts more relative power toward the bottom and
-less toward the top. The differences reach +2.19% at 37.162–39.958 cm and −2.48%
-at 400.638–402.508 cm. The latter interval has about a tenth of the mean linear
-power. The opposing differences largely cancel when each pin is integrated over
-height. A comparison of only the integrated pin powers would miss this axial tilt.
+**The two solvers locate the H8 peak in the same pin and axial interval.**
+At quarter pin 43, between 208.134 and 254.616 cm, the mean linear power
+factor is 1.55482 in OpenSn and 1.55837 in OpenMC, a difference of −0.228%.
+Every segment at or above the OpenMC mean agrees within 0.712%. All
+264 height-integrated pin powers agree within 0.075%.
 
-The OpenMC reference includes eight consecutive blocks of 250 active batches.
-We repeat the symmetry averaging and normalization for each block and divide the
-sample standard deviation by $\sqrt{8}$ to estimate the standard error. The median
-relative estimate is 0.040% for integrated pin factors. For the axial profile it
-ranges from 0.28% to 1.40%. Adjacent blocks may retain source correlations, and
-normalization couples the intervals. The band gives a scale for Monte Carlo noise,
-so individual excursions should be interpreted cautiously.
+### Power near the ends of the fuel
 
-## Sensitivity to the discretization
+**All 19 axial means agree within 1% and all 5,016 pin segments within 3%**
+against the pooled reference. The largest axial difference is +0.927% at
+the second spacer (98.025–103.740 cm). The most difficult individual pin
+is much closer to the bottom of the fuel. Between 39.958 and 40.520 cm,
+quarter pin 11 has an OpenMC power factor of 0.131. OpenSn predicts
+2.668% more power there. The estimated relative OpenMC standard error
+at that location is 0.667%.
 
-### Do 70 groups improve on 24?
+![H8 segment differences and sampling uncertainty in four end intervals](figures/fuel_ends.png)
 
-The following table gives signed differences from continuous-energy OpenMC in pcm.
-Within each row the spatial mesh, angular quadrature, scattering order, fine library
-and weighting spectra are unchanged. The groupsets change with the number of groups.
-The 24-group calculations and the P1 nested grids split at 8.13027 eV.
-The default 70-group grid has different energy boundaries.
+*Figure 10. Each blue point represents one of 72 sites in the modeled
+quarter. The diamonds show the signed error of the mean in each interval.
+The green points use an additional symmetry check. Median SE estimates
+the relative OpenMC standard error across the 72 quarter sites. The
+last column counts all reflected pins outside ±3% using the blue comparison.*
 
-| Assembly calculation | [24 groups](validation24) | 70 groups, nearest CASMO edges | [70 groups, nested](sensitivity) |
-|---|---:|---:|---:|
-| H8, 228 steps | −139.30 | −146.15 | −265.64 |
-| H8, 213 steps | −128.22 | −135.80 | −255.23 |
-| G8, P2 and eight glass layers | −129.48 | −174.40 | — |
-| G8, P1 and one glass layer | [−286.29](sensitivity/24/g8_p1/result.json) | [−328.28](sensitivity/70/g8_p1/result.json) | −438.69 |
+The three lower rows span the fuel bottom through the first spacer.
+The upper row covers the final 1.870 cm below the absorber. Their combined
+height- and multiplicity-weighted pin RMS difference is **0.795%**.
+From 37.1621 to 39.9580 cm in the first spacer, the mean difference is
++0.526%. At the opposite end the mean difference is −0.699%.
 
-The 24-group H8 correction count at 228 steps was recovered from the solver log.
-For the three default assembly configurations the 24-group grid gives k
-closer to continuous-energy OpenMC. Switching from 24 groups to the default
-70 shifts k by −6.85 and −7.58 pcm in H8 and −44.92 pcm in G8. The same
-change shifts the lower-resolution G8 result by −41.99 pcm.
+[The end analysis](figures/ends.py) checks that exchanging x and y preserves
+the H8 lattice, transverse boundary planes and pin weights. Averaging the
+two equivalent OpenMC sites reduces the maximum pin-segment difference
+to 1.720% and preserves each plane mean. The reported errors and pass counts
+use the original quarter-assembly reflections alone, with no power cutoff.
 
-**Changing the boundaries while keeping 70 groups moves H8 by about
-119.5 pcm** at both bank positions. The nested grid retains every 24-group edge,
-with extra resolution near resonances and thermal energies. It converges but misses
-the accuracy target in all three runs shown. The dash denotes an untested combination.
-
-There is a physical reason for a coarse library to perform well in this test. The
-flux weighting already incorporates the effect of narrow energy structure on
-material-integrated rates in the 1D problem. Increasing the number of groups
-changes those weights, the scattering transfer between bands and the energy-dependent
-spatial solution. Errors in the spectra, angle, space and material averaging can cancel
-in an integral quantity such as k. None of the columns establishes an energy-converged
-solution. Selecting a minimum group count on the basis of these eigenvalues alone
-would miss the largest effect in the table.
-
-### What changed in G8?
-
-The optional `g8_p1` case uses the same loading, poison inventory, cross sections
-and reference as `g8`. It has one glass layer, 5,045 polygons per plane, 459,095 prisms,
-P1 scattering and 4 × 32 quadrature. The default uses eight glass layers, 4 × 64
-quadrature and P2 scattering. The 70-group default also distributes energy over four
-groupsets instead of two.
-
-At fixed default energy boundaries, the combined changes increase k by **153.89 pcm**.
-At 24 groups the increase is **156.81 pcm**. Refining the treatment of the poisoned
-lattice has a larger effect here than the change from 24 groups to the default 70.
-The full-height comparison cannot separate the contributions of radial resolution,
-angular integration and scattering order.
-
-### G8 transverse mesh refinement
-
-![Three transverse G8 meshes at identical scale showing fuel, gap, clad, poison glass and the pin-sized CMFD overlay](figures/refinement.png)
-
-*Figure 9. The lower pair shows a fuel pin and an adjacent poison rod. Dashed
-circles trace the physical fuel and outer glass radii. White squares mark the
-CMFD overlay. The colored polygons are transport cells.*
-
-The 3D mesh uses eight sectors with equal-area polygonal interfaces. Preserving
-area preserves the material inventory, but it does not preserve the angular
-distribution of chord lengths. The fuel boundary of an equal-area octagon
-extends about 5.4% beyond the pellet radius at a vertex. Sixteen sectors reduce
-that discrepancy to 1.3%.
-
-The [G8 slab](reference/g8_slice.xml) isolates the transverse effect at 225 cm.
-All three meshes resolve the glass in eight radial layers. The second mesh
-doubles the sector count. The third retains 16 sectors and adds fuel interfaces
-at depths of 0.02, 0.06, 0.14 and 0.30 cm from the pellet surface. All use the
-same P2 scattering, 4 × 64 quadrature, 70 groups, CMFD grid and reflecting faces.
-The OpenMC slab covers 220–230 cm with reflecting ends.
-
-Continuous-energy OpenMC gives 0.97633483 ± 0.00018744.
-The last column compares successive OpenSn solutions with all physics settings fixed.
-
-| Transverse mesh | Cells | OpenSn k | Δk from OpenMC (pcm) | Change (pcm) |
-|---|---:|---:|---:|---:|
-| [8 sectors](diagnostics/g8_slice8/result.json) | 5,283 | 0.97462634 | −170.85 | — |
-| [16 sectors](diagnostics/g8_slice16/result.json) | 9,809 | 0.97477494 | −155.99 | +14.86 |
-| [16 sectors, graded fuel](diagnostics/g8_slice_fine/result.json) | 14,081 | 0.97462942 | −170.54 | −14.55 |
-
-The first refinement increases k by 14.86 pcm. The extra fuel rings then
-lower it by 14.55 pcm. Comparing only the first and last grids would hide
-both effects. These changes are small compared with the 156–171 pcm difference
-from continuous-energy OpenMC. They do not explain the low eigenvalue on their
-own. The same Monte Carlo estimate appears in all three rows, so its sampling
-error cancels in the last column.
-
-The full 3D G8 model has 91 axial layers. Extruding the finest transverse mesh
-through the same layers would increase the cell count from 480,753 to 1,281,371.
-The eight-sector 3D solve already uses 218.6 GB of host memory, so we retain
-that mesh for the full-height example on class03. The slab test measures
-transverse sensitivity at one elevation. It cannot establish
-the axial error or the mesh error near structural interfaces.
+The maximum depends on the Monte Carlo sample. Leaving out one seed at a
+time gives maxima from 2.369% to 3.128%. Six of these seven comparisons
+stay below 3%. Omitting seed 73199531 leaves four reflected segments over
+3%. The pooled result therefore meets the target, with limited margin
+relative to the sampling uncertainty.
 
 ## Computational cost
 
-These are individual observed runs on `nuen-class03`. Each used four NVIDIA RTX PRO
+These are individual observed runs on `class03`. Each used four NVIDIA RTX PRO
 6000 Blackwell Server Edition GPUs and four MPI ranks. The solver reported MPICH 4.3.2,
 Python 3.13.17 and SuperLU_DIST in the validation environment. The installed OpenSn
 executable reported `1.0.1+g91f25a2.dirty`. Its build record identifies GPU source
@@ -650,148 +479,116 @@ executable reported `1.0.1+g91f25a2.dirty`. Its build record identifies GPU sour
 SHA-256 was `8e6988ed5aed4dec02f00f16edebf74fa708205232ac13de6b306af0c412ace2`.
 A clean checkout at the displayed commit alone may differ.
 
-| Case | OpenSn threads per rank | Elapsed (min) | Peak host memory (GB) |
-|---|---:|---:|---:|
-| `mid` | 6 | 43.9 | 191.0 |
-| `tip` | 6 | 53.7 | 190.9 |
-| `assembly228` | 5 | 39.9 | 120.0 |
-| `assembly213` | 5 | 38.0 | 120.2 |
-| `g8` | 5 | 43.9 | 218.6 |
+| Case | Elapsed (min) | Peak host memory across four ranks (GB) |
+|---|---:|---:|
+| Midplane | 41.4 | 192.1 |
+| Rod tips | 42.3 | 191.7 |
+| H8, 228 steps | 82.6 | 225.8 |
+| H8, 213 steps | 85.3 | 233.4 |
+| G8 | 41.7 | 245.3 |
 
-Times are from the driver, including setup and solve, without optional pin
-postprocessing. The memory column gives the reported total host peak across the
-four ranks. The higher scattering order and additional angular directions in G8
-make its memory requirement substantial even though its cell count is close to H8.
-The runs overlapped other work on the machine. The table indicates resource
-requirements, and timings can vary with machine load. The 24-group runs used
-one, six and five threads per rank for H8 at 228 steps, H8 at 213 steps and G8,
-respectively. Both power calculations used six threads per rank. The eigenvalues with
-and without pin tallies agree within 0.001 pcm in each case.
+Both four-rank H8 calculations use a 2 × 2 transverse KBA
+partition with cuts at 4.5 pin pitches in both directions. Each rank owns
+complete axial columns. The average ratio of ghost cells to owned cells
+is 3.68%. The other cases
+use ParMETIS. The partition determines which rank owns each cell. Both
+H8 states retain the same angular quadrature and transport group structure.
 
-The `pin24`, `pin31`, `poison` and `vessel` jobs ran concurrently on class03,
-with one 12-thread process per model. They took 17–23 minutes apiece, including
-inactive batches. These costs apply once for the supplied compositions. Both H8 cases
-use the same pin and axial slab data, and the core slices share all their
-material data. The longer continuous-energy reference calculations are needed
-only to repeat the comparisons.
-
-## Conclusions
-
-Six 1D calculations supply material data for all five problems, including
-the G8 burnable poison rods. A change in bank position requires no new
-cross-section calculation. The two core slices reproduce the change in k
-to 3.23 pcm even though both absolute values are low by over 110 pcm.
-
-The H8 check points to the group data and scattering treatment as the
-larger contribution to the corrected P0 discrepancy. The G8 mesh study
-shows that nearly equal eigenvalues on two meshes can hide compensating
-changes in polygon shape and fuel resolution. Moving energy boundaries
-can also have a larger effect than increasing the number of groups.
-
-For spatial power, the two informative comparisons are the radial pattern
-in the core and the axial shape in H8. Averaging over pins leaves a radial
-trend in the core. Integrating over height nearly cancels the axial
-differences in H8.
-
-The model reductions still matter. The core slices omit axial leakage and use the
-symmetric instrument treatment. The isolated assemblies retain leakage through the
-ends but omit lateral coupling to dissimilar fuel. A full-core 3D validation would
-need to put those effects back together.
+Times cover driver setup and solution through the balance calculation.
+The optional pin integrations follow the timer. The large host memory
+footprint is one reason to run the cases sequentially. Check the shared
+host memory limit and other jobs before launching. Free GPU memory alone
+does not establish that the case will fit.
 
 ## Reproducing the results
 
-### Files
-
-| Path | Purpose |
-|---|---|
-| [run.py](run.py), [beavrs.py](beavrs.py) | Sequential MPI launcher and single-case OpenSn input |
-| [geometry.py](geometry.py), [assets](assets) | Meshes, material maps, axial interfaces and overlay coordinates |
-| [generate_1d.py](generate_1d.py), [assemble_xs.py](assemble_xs.py) | Generate and select 1D material data |
-| [collapse.py](collapse.py), [core_data.py](core_data.py) | Condense the energy groups and assign data to core regions |
-| [check_p0.py](check_p0.py), [diagnostics](diagnostics) | Matched multigroup check and saved diagnostics |
-| [reference](reference), [reference_power.py](reference_power.py) | OpenMC XML inputs, eigenvalue means, standard errors and pin tallies |
-| [validation](validation), [validation24](validation24) | Default and 24-group OpenSn result files |
-| [sensitivity](sensitivity) | Energy grid and G8 sensitivity calculations |
-| [pin_power.py](pin_power.py), [figures](figures) | Power integration, analysis, rendering scripts and offline viewer |
-| [compare.py](compare.py), [test_beavrs.py](test_beavrs.py) | Numerical acceptance checks and geometry, data and figure tests |
-
 ### Checking the saved results
 
-From this directory, the first two commands require only Python. The tests also use
-NumPy, h5py and pytest. Neither the GPU build nor a Monte Carlo data installation
-is needed to inspect the saved solutions.
+From the BEAVRS directory, use Python 3.11 or later with NumPy, h5py and pytest.
+The reference files are local. These commands require no MPI or GPU.
 
 ```bash
 python3 compare.py validation
-python3 compare.py --groups 24 validation24
+python3 figures/power.py
+python3 figures/ends.py
 python3 -m pytest -q test_beavrs.py
 ```
 
-The checks require the correct energy grid and case, convergence, at least one
-applied CMFD correction, a final fission source change no greater than $10^{-6}$,
-relative neutron imbalance no greater than $10^{-5}$ and an absolute difference
-no greater than 200 pcm. The diagnostic results deliberately exercise the same
-checks. These commands each report the accuracy misses and return a nonzero status.
-
-```bash
-python3 compare.py --nested sensitivity assembly228 assembly213 g8_p1
-python3 compare.py --groups 24 sensitivity/24 g8_p1
-python3 compare.py sensitivity/70 g8_p1
-```
+[compare.py](compare.py) checks the case, group count, angular resolution,
+cross-section provenance, convergence, source change, CMFD corrections and
+neutron balance. It reports the signed eigenvalue difference and fails at
+an absolute difference of 50 pcm or more. The tests check geometry against the
+OpenMC inputs, group boundaries and material assignments, integrated power,
+symmetry and agreement with the saved continuous-energy tallies. With the
+OpenMC Python package installed, an additional test checks the 2D absorber
+cell against the H8 radii and material assignments.
 
 ### Running OpenSn
 
-Use an OpenSn CUDA build with CMFD, ParMETIS, a parallel PETSc direct solver such
-as SuperLU_DIST, NumPy and mpi4py. Use the MPI and Python environment matching
-the build. On class03, with four GPUs available and the executable path set for
-your installation, start with one assembly or launch the complete set.
+Use a CUDA build with CMFD, ParMETIS, a parallel PETSc direct solver such as
+SuperLU_DIST, NumPy and mpi4py. Use the MPI and Python environment matching
+the build. Set `OPENSN` to the console executable. On class03 use the
+`opensn/gcc-cuda/16.2.0` module. The following commands reproduce all
+five solves with power tallies on the two matched problems.
 
 ```bash
-module load opensn/gcc-cuda/16.2.0
-export OPENSN=/path/to/build/python/opensn
-python3 run.py --output first g8
-python3 run.py --output results
+OPENSN_NUM_THREADS=6 python3 run.py --pin-power --output results mid
+OPENSN_NUM_THREADS=5 python3 run.py --pin-power --output results assembly228
+OPENSN_NUM_THREADS=5 python3 run.py --output results tip assembly213 g8
 python3 compare.py results
 ```
 
-The launcher runs the selected cases sequentially. It defaults to four ranks and
-six OpenSn threads per rank. Change the rank count with `--ranks` and the thread
-count with `OPENSN_NUM_THREADS`. Use a shared working directory and a fresh output
-location. Each case writes `run.log` and, after convergence, `result.json`.
-The compressed core mesh expands to about 92 MiB during setup.
+Each invocation runs the cases sequentially with four MPI ranks. The driver
+requires a fresh output subdirectory per case. For just one case use
+`python3 run.py --output first g8`. For a different number of GPUs use
+`--ranks` with one rank per GPU. Inspect memory availability before changing
+the decomposition. Each directory contains a log and `result.json`.
+
+The two power runs also write `pin_power.npz`. The arrays `xy[pin, coordinate]`
+and `z[edge]` are in cm. The array `power[layer, pin]` contains unnormalized
+full-pin integrals in increasing elevation order. H8 sums the three refined
+layers into one tally between 37.1621 and 39.9580 cm. The 2D integral is per unit
+height. The scalar `quarter_total` holds the integral before symmetry correction.
+For a direct console run, set `BEAVRS_CASE` and optionally `BEAVRS_PIN_POWER=1`
+in a new working directory. The default case is `assembly228`.
+
+### Rebuilding the cross sections
+
+All seven 70-group HDF5 libraries needed by OpenSn are included in [assets](assets).
+The following optional workflow starts with [materials.xml](assets/materials.xml),
+the local geometries and the energy edges. It does not read the validation solutions.
+Use the OpenMC executable and Python package with `OPENMC_CROSS_SECTIONS`
+pointing to the ENDF/B-VIII.0 data index. The radial response kernel requires
+a C++17 compiler. The command below uses GCC and OpenMP on Linux.
 
 ```bash
-python3 run.py --output slices mid tip
-python3 run.py --groups 24 --output results24
-python3 run.py --pin-power --output power
+example=$PWD
+mkdir xs-build
+(
+    set -e
+    cd xs-build
+    for model in pin16 pin24 pin31 poison axial vessel baffle absorber
+    do
+        python3 "$example/generate_1d.py" "$model" --threads 12
+    done
+    g++ -std=c++17 -O3 -shared -fPIC -fopenmp "$example/refinement/chord.cpp" -o chord.so
+    OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=6 \
+        python3 "$example/refinement/build.py"
+)
 ```
 
-The last command selects `mid` and `assembly228` and writes `pin_power.npz`
-beside each result. The arrays `xy[pin, coordinate]` and `z[edge]` are in cm.
-The array `power[layer, pin]` holds unnormalized full-pin integrals in increasing
-elevation order, with one row per 2D slice or active transport layer. The scalar
-`quarter_total` holds the integral before symmetry correction. The 2D calculation
-is per unit height. The plotted quantities are ratios. To run one input directly from a fresh working directory,
-set `BEAVRS_CASE` (default `assembly228`) and use
-`mpirun -np 4 "$OPENSN" -i /path/to/BEAVRS/beavrs.py`. The direct input reads
-`BEAVRS_GROUPS` (default 70), `BEAVRS_NESTED` and `BEAVRS_PIN_POWER` (both
-default 0). Set a switch to 1 to enable it.
-
-To repeat the sensitivity runs, issue each command separately. After an accuracy
-miss the launcher retains the result and continues to the next selected case,
-then returns a nonzero status.
-
-```bash
-python3 run.py --nested --output nested assembly228 assembly213 g8_p1
-python3 run.py --groups 24 --output coarse24 g8_p1
-python3 run.py --output coarse70 g8_p1
-```
+The final libraries are `h8_p1.h5`, `g8_p2.h5`, `h8_p3.h5`, `g8_p3.h5`,
+`outer_p3.h5`, `absorber_70.h5` and `baffle_70.h5`. Other HDF5 files in the
+build directory are intermediates. To use newly generated data, replace only these seven files
+in a separate copy of `assets/`. Preserve each model's summary and final
+statepoint for `--export-only`. The supplied axial data were generated with
+OpenMC 0.14 and the other models with 0.16. Sampling and library versions
+can change the results.
 
 ### Running the OpenMC references
 
-The XML files use ENDF/B-VIII.0 with temperature interpolation. In a separate
-shell with OpenMC installed and `OPENMC_CROSS_SECTIONS` pointing at that library's
-XML file, copy the chosen input into its own directory. For example,
+The supplied XML files have the geometry, settings and tallies for their
+corresponding states. Use a separate directory for each run. For example,
 
 ```bash
 mkdir openmc-tip
@@ -799,8 +596,9 @@ cp reference/tip.xml openmc-tip/model.xml
 (cd openmc-tip && openmc -s 32)
 ```
 
-Use the combined estimator in the final statepoint. The following histories
-produced the [five reference eigenvalues](reference/keff.csv) and the separate G8 slab estimate.
+The combined estimator in the final statepoint supplies the eigenvalue.
+The following histories produced [keff.csv](reference/keff.csv).
+
 
 | Case | OpenMC | Seed | Particles per batch | Inactive batches | Active batches |
 |---|---|---:|---:|---:|---:|
@@ -809,116 +607,70 @@ produced the [five reference eigenvalues](reference/keff.csv) and the separate G
 | `assembly228` | 0.14 with low-energy speed fix | 73199430 | 100,000 | 800 | 2,000 |
 | `assembly213` | 0.16.0 | 13577293 | 30,000 | 400 | 600 |
 | `g8` | 0.16.0 | 69331607 | 50,000 | 500 | 1,000 |
-| [G8 slab](diagnostics/g8_slice_openmc.json) | 0.16.0 | 76561397 | 25,000 | 150 | 800 |
 
-The midplane mean comes from the symmetric core CMFD validation study. Its XML
-includes the 56 distributed pin tallies. None of these full-geometry runs supplies
-multigroup data. The 228-step reference is the uniform-source run from the November 2026
-BEAVRS study. The remaining references come from class03. An independent tip run
-with seed 751927, 50,000 particles, 175 inactive and 300 active batches gave
-1.00329460 ± 0.00022854. The longer run differs by 1.36 combined standard errors
-and supplies the reference in the CSV. Versions and sampling affect exact results.
+The power comparisons use additional OpenMC runs. The two midplane
+checkpoints have 400,000 particles per batch, 500 inactive batches, and
+1,000 and 1,250 active batches for seeds 3476197 and 3476201. Their unnormalized
+tallies are pooled with weights 4 and 5 for a total of 900 million active histories.
 
-To regenerate the power references, run the `mid` and `assembly228` XML files as
-above in separate directories named `openmc-mid` and `openmc-h8`. Keep all eight
-active H8 statepoints. Use Python 3.11 or later with the corresponding OpenMC
-Python bindings and shared library.
+The H8 power reference pools **2 billion active histories** from seven
+independent seeds. Each run used 100,000 particles per batch and 800
+inactive batches. The materials, geometry and tallies match.
 
-```bash
-python3 reference_power.py mid openmc-mid
-python3 reference_power.py assembly228 openmc-h8
-```
+| Seeds | OpenMC | Active batches per run | Source |
+|---|---|---:|---|
+| 73199429, 73199430 | 0.14 with low-energy speed fix | 2,000 | Two initial axial distributions |
+| 73199467, 73199489 | 0.16 | 2,000 | Uniform in fissionable fuel |
+| 73199509, 73199531, 73199557 | 0.16 | 4,000 | Uniform in fissionable fuel |
 
-The extractor writes `mid_power.npz` and `assembly228_power.npz` in the respective
-run directories. The midplane extractor derives pin coordinates from the lattice and
-queries the new model for the cell instance at each reflected position. The H8
-extractor differences successive cumulative tally sums to recover the eight blocks.
-It checks the mesh total against a separate global tally. Use the resulting files
-in a copy of `reference/` to replot with new Monte Carlo data.
+The H8 calculation averages raw scores across 80 blocks of 25 million
+histories before normalizing. A 4,000-batch run contributes twice as much
+as a 2,000-batch run. The array `block_seed` records the seed of each block
+in order. The estimated standard errors use variation across normalized
+blocks. Correlation between successive source generations can affect them.
+The midplane estimate neglects correlations between reflected sites.
 
-### Rebuilding the cross sections
-
-For regrouping alone, run `python3 collapse.py` and then
-`python3 check_p0.py --build` in a working copy. These steps use only NumPy,
-h5py and the saved fine-group data. The H8, G8 and outer fuel libraries are
-`assembly361.h5`, `g8_361.h5` and `outer_361.h5`. Their normalized flux arrays
-are in `spectra.npz`, `g8_spectra.npz` and `outer_spectra.npz`, respectively.
-The scripts store each material's flux from high to low energy. The group
-boundaries in HDF5 are in increasing energy order.
-
-OpenSn can run directly with the supplied libraries. To repeat all six 1D
-calculations, use a working copy with OpenMC 0.16.0 and ENDF/B-VIII.0 configured.
-Run the following from the example directory. Each generator creates a fresh
-case directory. The last three commands replace files under `assets/`.
+To regenerate the power comparisons with the same sampling plans, use
+a separate shell with the OpenMC Python package and shared library. The
+preparation commands create one directory per seed. Use an OpenMC installation
+compatible with the source syntax in each case. The script checks run metadata
+before combining extracted tallies.
 
 ```bash
-for model in pin16 pin24 pin31 poison vessel axial
+python3 pool_power.py mid --prepare
+python3 pool_power.py assembly228 --prepare
+for seed in 3476197 3476201 73199429 73199430 73199467 73199489 73199509 73199531 73199557
 do
-    python3 generate_1d.py "$model" --threads 12 || exit 1
+    (cd "$seed" && openmc -s 16) || exit 1
+    case "$seed" in
+        347*) model=mid ;;
+        *) model=assembly228 ;;
+    esac
+    python3 reference_power.py "$model" "$seed" || exit 1
 done
-python3 assemble_xs.py
-python3 collapse.py
-python3 check_p0.py --build
+python3 pool_power.py mid
+python3 pool_power.py assembly228
 ```
 
-All six cases use 20,000 particles per batch, 200 inactive batches and 2,000
-active batches. The supplied H8 components come from the original pin and slab
-calculations (OpenMC 0.14.0, 20 threads). The other four used OpenMC 0.16.0
-with 12 threads per model. To reuse the supplied H8 data, omit `pin16` and
-`axial` and use `python3 assemble_xs.py --reuse-h8`. To repeat only the export
-for a finished model, append `--export-only` to its generator command. Retain the model's
-summary and final statepoint.
-
-The transfer estimator normalizes each nonempty analog scattering row to the
-track-length total minus absorption after removing neutron multiplicity. The
-same factor multiplies every moment and outgoing group, retaining neutron
-multiplicity in the exported matrix. Rows with no observed scattering stay zero.
-The generator reports their counts. After condensation to 70 groups, helium
-has one such row in H8, two in G8 and one in the outer library. Air has five
-in G8. These rows act as removal. All other materials have sampled scattering
-in every coarse group. The collapse checks weighted reaction and
-P0 transfer rates. Energy edges are in eV. Macroscopic cross sections are in
-inverse cm. Transfer data use incident group, outgoing group and moment order.
-
-### Repeating the mesh and multigroup checks
-
-Use fresh directories for each diagnostic. In the OpenSn environment, run the
-following from the example directory.
-
-```bash
-example=$PWD
-for model in g8_slice8 g8_slice16 g8_slice_fine
-do
-    mkdir "$model" || exit 1
-    (cd "$model" && BEAVRS_CASE="$model" mpirun -np 4 "$OPENSN" -i "$example/beavrs.py") || exit 1
-done
-mkdir h8-p0
-(cd h8-p0 && BEAVRS_CASE=assembly228 BEAVRS_P0=1 mpirun -np 4 "$OPENSN" -i "$example/beavrs.py")
-```
-
-For the matched OpenMC run, use the OpenMC Python environment in a separate
-shell. This run uses only the P0 library. It needs no continuous-energy data.
-
-```bash
-mkdir h8-mg
-(cd h8-mg && python3 ../check_p0.py --threads 4)
-```
+[reference_power.py](reference_power.py) identifies each midplane tally by
+its cell instance at the physical pin coordinate. For H8 it checks the mesh
+sum against the global tally and differences successive cumulative
+scores to obtain eight or sixteen equal-history blocks per seed. The pooled files are written in the
+current directory. Use them in a copy of `reference/` to replot.
 
 ### Mesh and material files
 
-The `material_map.npz`, `g8_map.npz` and `g8_p1_map.npz` files hold physical
-interface heights in `axial_edges_cm` and material IDs in `block_ids[layer, column]`.
-Columns correspond to zero-based BlockIDs in `base.vtu`, `g8.vtu` and
-`g8_p1.vtu`, respectively. The two finer G8 meshes follow the same convention.
-The core uses `core.obj.gz` with `blocks.json`. The keys in
+The `material_map.npz` and `g8_map.npz` files hold physical interface heights
+in `axial_edges_cm` and material IDs in `block_ids[layer, column]`. Columns
+correspond to zero-based BlockIDs in `base.vtu` and `g8.vtu`. The core uses
+`core.obj.gz` with `blocks.json`. The keys in
 [core_materials.json](assets/core_materials.json) are the region names. Their
 values are the benchmark material numbers at the midplane. The driver changes
 only the bank D interiors for the tip slice.
 
 ### Displaying the interactive maps on a website
 
-Each viewer is a standalone HTML page. Serve [midplane.html](figures/midplane.html)
-or [h8.html](figures/h8.html) as `text/html` on a static site, link to it directly
+Each viewer is a standalone HTML page. Serve [midplane.html](figures/midplane.html), [errors.html](figures/errors.html) or [h8.html](figures/h8.html) as `text/html` on a static site, link to it directly
 or embed it. All data, styles and scripts are inside the file. The page needs a
 browser with JavaScript and Canvas enabled. If your site enforces a content security
 policy, it must allow the viewer's embedded scripts and styles.
@@ -933,14 +685,15 @@ the panels stack vertically. A direct link gives mobile readers more space.
 
 ### Regenerating the figures
 
-The static plots use NumPy, h5py and Matplotlib. Both HTML viewers use only local data. The analysis reads the
+The static plots use NumPy, h5py and Matplotlib. All three HTML viewers use only local data. The analysis reads the
 bundled arrays, so it can run on a laptop. To analyze a rerun, use a copy of
-this directory and replace the two `validation/<case>/pin_power.npz` files
-with the corresponding outputs from `run.py --pin-power`.
+this directory and replace the five `validation/<case>/result.json` files and the two `pin_power.npz` files
+with the corresponding outputs from the `run.py` commands.
 
 ```bash
 python3 figures/power.py
-python3 figures/plots.py geometry elevations resonance convergence comparison midplane axial refinement
+python3 figures/ends.py
+python3 figures/plots.py
 python3 figures/viewer.py
 ```
 

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 The OpenSn Authors <https://open-sn.github.io/opensn/>
 # SPDX-License-Identifier: MIT
 
-"""Calculate SHEM-361 material data in one-dimensional OpenMC models."""
+"""Calculate fine-group material data in local OpenMC cells and slabs."""
 import argparse
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 PITCH = 1.25984
 FUEL = .39218
 SEEDS = {"pin16": 63010003, "pin24": 63010011, "pin31": 63010012,
-         "poison": 63010015, "vessel": 63010008, "axial": 63020001}
+         "poison": 63010015, "vessel": 63010008, "axial": 63020001, "baffle": 63010008, "absorber": 63020001}
 
 
 def radial(case):
@@ -107,15 +107,114 @@ def model_1d(case):
     settings.particles = 20000
     settings.inactive = 200
     settings.batches = 2200
+    if case.startswith("pin"):
+        settings.output = {"tallies": False}
     return model, [materials[i] for i in selected]
 
 
-def library(model, materials):
+def baffle():
+    """Six fuel periods followed by the water gap, baffle and reflector."""
+    import openmc
+
+    m = {mat.id: mat for mat in openmc.Materials.from_xml((ROOT / "assets") / "materials.xml")}
+    for new in [116, 216]:
+        a = m[16].clone()
+        a.id = new
+        m[new] = a
+    p = PITCH
+    r0, r1, r2 = FUEL, 0.40005, 0.4572
+    fu, gap, cl = np.diff(np.pi * np.array([0.0, r0, r1, r2]) ** 2 / p)
+    w = p - (fu + gap + cl)
+    pitch = [
+        (16, w / 2),
+        (7, cl / 2),
+        (5, gap / 2),
+        (12, fu),
+        (5, gap / 2),
+        (7, cl / 2),
+        (16, w / 2),
+    ]
+    # Preserve the water at the assembly edge plus the separate baffle gap.
+    pad = (21.50364 - 17 * p) / 2
+    layers = pitch * 6 + [(116, pad + 0.1627), (2, 2.2225), (216, 16.73324)]
+    cells = []
+    low = openmc.ZPlane(z0=0.0, boundary_type="reflective")
+    box = +openmc.XPlane(x0=-0.5, boundary_type="reflective") & -openmc.XPlane(
+        x0=0.5, boundary_type="reflective"
+    )
+    box &= +openmc.YPlane(y0=-0.5, boundary_type="reflective") & -openmc.YPlane(
+        y0=0.5, boundary_type="reflective"
+    )
+    z = 0.0
+    for i, (mid, width) in enumerate(layers):
+        z += width
+        top = openmc.ZPlane(
+            z0=z, boundary_type="vacuum" if i == len(layers) - 1 else "transmission"
+        )
+        cells.append(openmc.Cell(fill=m[mid], region=box & +low & -top))
+        low = top
+    model = openmc.Model(geometry=openmc.Geometry(cells))
+    model.materials = openmc.Materials([m[i] for i in sorted(set(k for k, d in layers))])
+    s = model.settings
+    s.source = openmc.IndependentSource(
+        space=openmc.stats.Box([-0.5, -0.5, 0], [0.5, 0.5, 6 * p]),
+        constraints={"fissionable": True},
+    )
+    s.temperature = {"method": "interpolation"}
+    s.seed = SEEDS["baffle"]
+    s.particles = 20000
+    s.inactive = 200
+    s.batches = 2200
+    s.output = {"tallies": False}
+    return model, [m[i] for i in [2, 116, 216]]
+
+
+def absorber():
+    """A reflected 3 × 3 lattice with the bank D control rod in its center."""
+    import openmc
+
+    mats = {m.id: m for m in openmc.Materials.from_xml(ROOT / "assets/materials.xml")}
+    half = 1.5 * PITCH
+    box = +openmc.ZPlane(z0=-.5, boundary_type="reflective")
+    box &= -openmc.ZPlane(z0=.5, boundary_type="reflective")
+    for plane in (openmc.XPlane, openmc.YPlane):
+        box &= +plane(-half, boundary_type="reflective")
+        box &= -plane(half, boundary_type="reflective")
+    cells = []
+    water = box
+    for x in (-PITCH, 0, PITCH):
+        for y in (-PITCH, 0, PITCH):
+            if x or y:
+                layers = [(10, FUEL), (5, .40005), (7, .4572)]
+            else:
+                layers = [(3, .38227), (5, .38608), (2, .48387), (16, .56134), (7, .60198)]
+            region = box
+            for mid, radius in layers:
+                face = openmc.ZCylinder(x0=x, y0=y, r=radius)
+                cells.append(openmc.Cell(fill=mats[mid], region=region & -face))
+                region &= +face
+            water &= +face
+    cells.append(openmc.Cell(fill=mats[16], region=water))
+    model = openmc.Model(geometry=openmc.Geometry(cells))
+    model.materials = openmc.Materials([mats[i] for i in (2, 3, 5, 7, 10, 16)])
+    settings = model.settings
+    space = openmc.stats.Box([-half, -half, -.5], [half, half, .5])
+    settings.source = openmc.IndependentSource(space=space, constraints={"fissionable": True})
+    settings.temperature = {"method": "interpolation"}
+    settings.seed = SEEDS["absorber"]
+    settings.particles = 20000
+    settings.inactive = 200
+    settings.batches = 2200
+    settings.output = {"tallies": False}
+    return model, [mats[3]]
+
+
+def library(model, materials, edges=None):
     import openmc
     import openmc.mgxs as mgxs
 
     lib = mgxs.Library(model.geometry)
-    lib.energy_groups = mgxs.EnergyGroups(mgxs.GROUP_STRUCTURES["SHEM-361"])
+    lib.energy_groups = mgxs.EnergyGroups(mgxs.GROUP_STRUCTURES["SHEM-361"] if edges is None else edges)
     lib.domain_type = "material"
     lib.domains = materials
     lib.by_nuclide = False
@@ -190,8 +289,14 @@ if __name__ == "__main__":
     parser.add_argument("--export-only", action="store_true")
     args = parser.parse_args()
     folder = Path(args.case)
-    model, selected = model_1d(args.case)
-    lib = library(model, selected)
+    if args.case == "baffle":
+        model, selected = baffle()
+    elif args.case == "absorber":
+        model, selected = absorber()
+    else:
+        model, selected = model_1d(args.case)
+    edges = np.loadtxt(ROOT / "assets/grid600.txt") if args.case.startswith("pin") else None
+    lib = library(model, selected, edges)
     if not args.export_only:
         folder.mkdir()
         model.run(cwd=folder, threads=args.threads)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from power import PITCH, WIDTH, core_indices, line_power, load, pin_factor
+from power import PITCH, WIDTH, core_indices, line_power, load, pin_factor, intervals
 
 HERE = Path(__file__).resolve().parent
 
@@ -36,6 +36,20 @@ def midplane():
     write("midplane.html.in", "midplane.html", data)
 
 
+def errors():
+    xy, w, s, m, _ = load("mid")
+    core = dict(xy=xy, ij=core_indices(xy), w=w, s=pin_factor(s, w), m=pin_factor(m, w))
+    xy, w, sn, mc = load("assembly228")
+    h8 = dict(xy=xy, ij=np.rint(xy / PITCH).astype(int), w=w,
+              s=pin_factor(sn[1].sum(0), w), m=pin_factor(mc[1].sum(0), w))
+    z, s, m = intervals(sn, mc, w)
+    data = dict(core=core, h=h8, z=z, ax_s=s, ax_m=m)
+    content = (HERE / "errors.html.in").read_text()
+    raw = json.dumps(data, default=lambda v: v.tolist(), separators=(",", ":"), allow_nan=False)
+    (HERE / "errors.html").write_text(content.replace("__POWER__", raw))
+
+
 if __name__ == "__main__":
     h8()
     midplane()
+    errors()

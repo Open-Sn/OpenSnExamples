@@ -25,7 +25,7 @@ def tally(problem, case, rank):
         bounds = [dict(infz=True)]
         z = [220., 230.]
     else:
-        # The H8 guide sites are omitted. Each tally is one full transport layer.
+        # The H8 guide sites are omitted. The first spacer tally sums three transport layers.
         xy = pin_centers(case)
         fuel = [10]
         z = [v for v in assembly_layers(case)[0] if 36.748 <= v <= 402.508]

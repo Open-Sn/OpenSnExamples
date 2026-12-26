@@ -1,16 +1,14 @@
 # SPDX-FileCopyrightText: 2026 The OpenSn Authors <https://open-sn.github.io/opensn/>
 # SPDX-License-Identifier: MIT
 
-"""Build figures from the distributed geometry, cross sections, histories and tallies."""
+"""Build figures from the distributed geometry, histories and tallies."""
 import argparse
-import csv
 import gzip
 import json
 import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-import h5py
 import matplotlib as mpl
 import numpy as np
 
@@ -26,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 BG, FG, SOFT, RULE = "#0c1c2c", "#f0f5fa", "#b2c6d8", "#345069"
 BLUE, GOLD, MINT, RED, VIOLET = "#71b6ff", "#ffb251", "#50ddc3", "#ff7970", "#c2a8ff"
 NAMES = {"mid": "Midplane", "tip": "Rod tips", "assembly228": "H8 · 228",
-         "assembly213": "H8 · 213", "g8": "G8", "g8_p1": "G8 · P1"}
+         "assembly213": "H8 · 213", "g8": "G8"}
 mpl.rcParams.update({"axes.facecolor": BG, "figure.facecolor": BG, "axes.edgecolor": RULE,
                      "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT,
                      "font.size": 12, "text.color": FG, "axes.spines.top": False,
@@ -141,7 +139,7 @@ def polygons(filename):
 
 
 def geometry():
-    from geometry import PITCH, pin_edges
+    from geometry import pin_edges
 
     fig = plate("Quarter core and G8 assembly meshes", 7.7)
     ax = fig.add_axes([.076, .178, .403, .68])
@@ -157,9 +155,6 @@ def geometry():
     for v in pin_edges():
         zoom.axvline(v, lw=.65, color=FG, alpha=.85)
         zoom.axhline(v, lw=.65, color=FG, alpha=.85)
-    # Outline exactly the four sites in the refinement comparison.
-    zoom.add_patch(Rectangle((4.5 * PITCH, 2.5 * PITCH), 2 * PITCH, 2 * PITCH,
-                             fill=False, edgecolor=FG, linewidth=2.5, zorder=3))
     zoom.set(xlim=(0, 10.75182), ylim=(0, 10.75182), aspect="equal", xlabel="x  (cm)")
     zoom.set_title("G8  /  3D base mesh and CMFD overlay", size=14)
     labels = [(.06, "1.6% fuel", BLUE), (.219, "2.4% fuel", GOLD), (.373, "3.1% fuel", RED),
@@ -174,84 +169,150 @@ radii = {int(v.get("id")): float(v.get("coeffs").split()[-1])
          if v.get("type") == "z-cylinder"}
 
 
-def refinement():
-    from geometry import PITCH
-
-    fig = plate("G8 transverse mesh at 225 cm", 6.3)
-    for x, base, title in [(.044, "g8", "8 sectors"), (.363, "g8_16", "16 sectors"),
-                           (.682, "g8_fine", "16 sectors with fuel refinement")]:
-        ax = fig.add_axes([x, .217, .276, .566])
-        verts, ids = polygons(base + ".vtu")
-        with np.load(ASSETS / (base + "_map.npz")) as m:
-            blocks = m["block_ids"][np.searchsorted(m["axial_edges_cm"], 225.) - 1, ids]
-        colors = {11: GOLD, 15: MINT, 16: "#224660", 7: "#91a5b9", 2: "#c4d5e3"}
-        ax.add_collection(PolyCollection(verts, facecolors=[colors.get(b, BG) for b in blocks],
-                                         edgecolors=BG, linewidths=.48))
-        for i in [4.5, 5.5, 6.5]:
-            ax.axvline(i * PITCH, lw=.95, color=FG)
-            ax.axhline((i - 2) * PITCH, lw=.95, color=FG)
-        for i, j, radius in [(5, 3, .39218), (6, 3, .42672)]:
-            ax.add_patch(Circle((i * PITCH, j * PITCH), radius, fill=False,
-                                ec="white", lw=1.2, ls=(0, (2, 2))))
-        ax.set(xlim=(4.48 * PITCH, 6.52 * PITCH), ylim=(2.48 * PITCH, 4.52 * PITCH),
-               aspect="equal")
-        ax.set_title(title, size=13)
-        ax.axis("off")
-        fig.text(x, .16, f"{len(ids):,} polygons per quarter assembly", size=12, color=SOFT)
-    for x, name, c in [(.045, "Fuel", GOLD), (.16, "Glass", MINT), (.275, "Water", "#386283"),
-                       (.405, "Metal", "#91a5b9")]:
-        key(fig, x, .07, name, c)
-    fig.text(.535, .06, "Dashed lines trace the physical fuel and glass radii", size=12)
-    save(fig, "refinement")
-
-
-def read_result(folder, case):
-    return json.loads((ROOT / folder / case / "result.json").read_text())
-
-
 def comparison():
-    with (ROOT / "reference/keff.csv").open() as source:
-        refs = {row["case"]: (float(row["keff"]), 1e5 * float(row["std_dev"]))
-                for row in csv.DictReader(source)}
-    refs["g8_p1"] = refs["g8"]
-    fig = plate("Eigenvalue differences from continuous-energy OpenMC", 6.1)
-    ax = fig.add_axes([.17, .19, .765, .59])
-    ax.axvspan(-200, 200, color=MINT, alpha=.065)
-    ax.axvline(-200, color=SOFT, lw=1.5, ls=(0, (3, 3)))
-    ax.axvline(0, color=FG, lw=1)
-    points = []
-    for i, (name, label) in enumerate(NAMES.items()):
-        ref, sigma = refs[name]
-        paths = [("validation", MINT, "o", 0), ("validation24", GOLD, "s", -.24),
-                 ("sensitivity", RED, "D", .24)]
-        if name == "g8_p1":
-            paths[0] = ("sensitivity/70", MINT, "o", 0)
-            paths[1] = ("sensitivity/24", GOLD, "s", -.24)
-        for folder, c, marker, offset in paths:
-            if not (ROOT / folder / name / "result.json").exists():
-                continue
-            value = (read_result(folder, name)["keff"] - ref) * 1.e5
-            points.append(value)
-            ax.errorbar(value, i + offset, xerr=sigma, color=c, fmt=marker, lw=1.7,
-                        markersize=7, capsize=3)
-            if not offset:
-                ax.text(value + sigma + 12, i, f"{value:+.1f}".replace("-", "−"), color=c,
-                        va="center", size=12, weight="bold")
-        ax.axhline(i + .5, color=RULE, lw=.6)
-    ax.set_xlim(min(-220, min(points) - 40), max(4, max(points) + 95))
-    ax.set_ylim(len(NAMES) - .46, -.46)
-    ax.set_yticks(range(len(NAMES)), labels=list(NAMES.values()))
-    ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(nbins=10))
-    ax.set_xlabel("100,000 × (OpenSn k − OpenMC k)    [pcm]", labelpad=9)
-    ax.grid(axis="x", alpha=.45)
-    ax.tick_params(axis="y", length=0, pad=14)
-    ax.spines["left"].set_visible(False)
-    for x, lab, c, m in [(.048, "70 groups", MINT, "●"), (.199, "24 groups", GOLD, "■"),
-                         (.345, "70 nested", RED, "◆")]:
-        fig.text(x, .842, m, color=c)
-        fig.text(x + .022, .842, lab, size=12)
-    fig.text(.943, .842, "Whiskers show ±1 OpenMC standard error", ha="right", color=SOFT)
+    from compare import REFERENCES, check
+
+    fig = plate("OpenSn and continuous-energy OpenMC", 5.8)
+    ax = fig.add_axes([.153, .17, .784, .59])
+    ax.axvspan(-20, 20, color=MINT, alpha=.09)
+    ax.axvline(0, color=SOFT, lw=1)
+    ax.grid(axis="x", alpha=.6)
+    for i, case in enumerate(NAMES):
+        result = json.loads((ROOT / "validation" / case / "result.json").read_text())
+        delta, _ = check(result, case)
+        sigma = REFERENCES[case][1] * 1.e5
+        ax.errorbar(delta, i, xerr=sigma, fmt="o", ms=8, lw=2, capsize=5, color=BLUE)
+        ax.text(53, i, f"{delta:+.2f}", ha="right", va="center", weight="bold")
+    ax.set(xlim=(-50, 55), xticks=range(-50, 51, 10), ylim=(4.55, -.55),
+           yticks=np.arange(5), yticklabels=list(NAMES.values()),
+           xlabel="100,000 × (OpenSn k − OpenMC k)   [pcm]")
+    key(fig, .05, .823, "Signed difference and ±1 OpenMC standard error", BLUE)
+    key(fig, .568, .823, "Shaded region within ±20 pcm", MINT)
     save(fig, "comparison")
+
+
+def errors():
+    """Locate the large residuals without changing any power normalizations."""
+    from power import PITCH, core_indices, intervals, load, pin_factor
+
+    xy, w, s, m, _ = load("mid")
+    sn, mc = pin_factor(s, w), pin_factor(m, w)
+    delta = 100 * (sn / mc - 1)
+    i, j = core_indices(xy).T
+    grid = np.full((128, 128), np.nan)
+    grid[j, i] = delta
+    fig = plate("Midplane pins outside ±1%", 7.1)
+    ax = fig.add_axes([.059, .15, .40, .72])
+    colors = mpl.colors.ListedColormap(["#2486ec", "#72c9ff", "#34495c", "#ffba67", "#f35e44"])
+    norm = mpl.colors.BoundaryNorm([-np.inf, -1.5, -1, np.nextafter(1., 2.), 1.5, np.inf], 5)
+    ax.imshow(grid, origin="lower", cmap=colors, norm=norm, interpolation="nearest")
+    ticks = [4, *range(17, 128, 17)]
+    ax.set_xticks(ticks, list("HGFEDCBA"))
+    ax.set_yticks(ticks, list("87654321"))
+    for x, y in np.unique((core_indices(xy) + 8) // 17, axis=0):
+        ax.add_patch(Rectangle((17*x - 8.5, 17*y - 8.5), 17, 17, fill=False,
+                               edgecolor=SOFT, lw=.45, alpha=.52))
+    ax.text(.97, .93, f"{w[abs(delta) > 1].sum():,}", transform=ax.transAxes,
+            ha="right", size=22, weight="bold")
+    ax.text(.97, .87, "of 50,952 pins", transform=ax.transAxes, ha="right", color=SOFT)
+    chart = fig.add_axes([.551, .20, .415, .62])
+    chart.set(xlabel="OpenMC pin power / full-core mean", ylabel="Relative error  (%)")
+    chart.axhspan(-1, 1, color=RULE, alpha=.55)
+    chart.grid(alpha=.36)
+    mask = abs(delta) > 1
+    chart.scatter(mc[mask], delta[mask], s=11, alpha=.85, c=delta[mask], cmap=colors,
+                  norm=norm, edgecolors="none")
+    chart.set(xlim=(0, max(mc)*1.08), ylim=(-2.9, 2.9))
+    chart.text(.5, .50, "Within ±1%", color=SOFT, ha="center", transform=chart.transAxes)
+    for idx in [delta.argmin(), delta.argmax()]:
+        x, y = (core_indices(xy)[idx]+8)//17
+        name = "HGFEDCBA"[x] + str(8-y)
+        chart.annotate(f"{name}   {delta[idx]:+.2f}%", xy=(mc[idx], delta[idx]),
+                       xytext=(12, 9 if delta[idx] > 0 else -18), textcoords="offset points")
+    for x, label, color in zip([.06, .23, .42, .605, .815],
+                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%", "+1% to +1.5%", "Above +1.5%"],
+                               colors.colors):
+        key(fig, x, .055, label, color)
+    save(fig, "errors")
+
+    xy, w, sn, mc = load("assembly228")
+    z, s, m = intervals(sn, mc, w)
+    fig = plate("H8 pin errors along the fuel column", 10)
+    i, j = np.rint(xy.T / PITCH).astype(int)
+    for n, layer in enumerate([None, *reversed(range(len(z)-1))]):
+        if layer is None:
+            a, b = (pin_factor(p.sum(0), w) for _, p in (sn, mc))
+            title = "Integrated"
+        else:
+            a, b = s[layer], m[layer]
+            title = f"{z[layer]:.2f}–{z[layer+1]:.2f} cm"
+        d = 100 * (a/b - 1)
+        full = np.full((17, 17), np.nan)
+        for sx in [-1, 1]:
+            for sy in [-1, 1]:
+                full[8 + sy*j, 8 + sx*i] = d
+        panel = fig.add_axes([.051 + (n%5)*.19, .732 - (n//5)*.212, .123, .147])
+        panel.imshow(full, origin="lower", cmap=colors, norm=norm, interpolation="nearest")
+        panel.set_title(title, size=10.5, pad=6, loc="center")
+        panel.text(.5, -.14, f"{w[abs(d)>1].sum()} / 264    {d[abs(d).argmax()]:+.2f}%",
+                   transform=panel.transAxes, ha="center", size=10, color=SOFT)
+        panel.axis("off")
+    for x, label, color in zip([.06, .23, .42, .605, .815],
+                               ["Below −1.5%", "−1.5% to −1%", "Within ±1%", "+1% to +1.5%", "Above +1.5%"],
+                               colors.colors):
+        key(fig, x, .032, label, color)
+    save(fig, "intervals")
+
+
+def fuel_ends():
+    from ends import saved
+
+    w, data = saved()
+    z = data["edges"]
+    fig = plate("H8   /   Power differences at the fuel ends", 7.1)
+    key(fig, .049, .86, "Reflected pin", BLUE)
+    key(fig, .27, .86, "Axial mean", GOLD)
+    key(fig, .461, .86, "With diagonal symmetry in OpenMC", MINT)
+    fig.text(.048, .787, "Axial interval (cm)", weight="bold", size=12)
+    fig.text(.747, .787, "Power", weight="bold", size=12, ha="center")
+    fig.text(.847, .787, "Median SE", weight="bold", size=12, ha="center")
+    fig.text(.943, .787, "Over 3%", weight="bold", size=12, ha="center")
+    ax = fig.add_axes([.244, .202, .448, .554])
+    ax.axvspan(-3, 3, color=SOFT, alpha=.056)
+    ax.axvline(0, color=SOFT, lw=1)
+    for limit in [-3, 3]:
+        ax.axvline(limit, color=RED, lw=1.2, ls="--")
+    idx = [18, 2, 1, 0]
+    bound = max(4, np.ceil(abs(data["error"][idx]).max() + .25))
+    ax.set(xlim=(-bound, bound), ylim=(-.5, 3.5), yticks=[],
+           xlabel="100 × (OpenSn / OpenMC − 1)    [%]")
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x")
+    for row, i in enumerate(idx):
+        y = 3 - row
+        yc = .202 + .554 * (y + .5) / 4
+        for field, offset, color in [("error", .14, BLUE), ("diagonal", -.14, MINT)]:
+            values = data[field][i]
+            # Stack nearby points within the row. Preserve the exact horizontal coordinate.
+            slots = np.round(values * 12)
+            dy = np.zeros_like(values)
+            for j in np.unique(slots):
+                selected = slots == j
+                n = selected.sum()
+                dy[selected] = (np.arange(n) - (n - 1) / 2) * min(.045, .21 / n)
+            ax.scatter(values, y + offset + dy, s=14, c=color, alpha=.66, lw=0, zorder=3)
+        ax.scatter(data["profile"][i], y, marker="D", s=56, c=GOLD, ec=BG, zorder=4)
+        ax.axhline(y - .5, color=RULE, lw=.7)
+        text = f"{z[i]:.4f} – {z[i+1]:.4f}"
+        fig.text(.048, yc, text, size=12, va="center")
+        avg = np.average(data["mc"][i], weights=w)
+        se = np.median(data["se"][i])
+        n = w[abs(data["error"][i]) > 3].sum()
+        for x, value in [(.747, f"{avg:.3f}"), (.847, f"{se:.2f}%"), (.943, str(n))]:
+            fig.text(x, yc, value, ha="center", va="center", size=13)
+    fig.text(.048, .045, "Power is relative to the mean over all active fuel. Counts include"
+             " reflections. Each row shows 72 quarter-assembly sites.", color=SOFT, size=11)
+    save(fig, "fuel_ends")
 
 
 def convergence():
@@ -274,29 +335,6 @@ def convergence():
         ax.grid(which="major", alpha=.65)
         ax.yaxis.set_major_locator(mpl.ticker.LogLocator(base=10, numticks=7))
     save(fig, "convergence")
-
-
-def resonance():
-    fig = plate("Energy boundaries around the 6.67 eV resonance", 6)
-    ax = fig.add_axes([.10, .18, .535, .647])
-    ax.set(yscale="log", xlim=(5.7, 7.8), ylim=(.045, 235),
-           xlabel="Neutron energy  (eV)", ylabel="H8 fuel absorption  (cm⁻¹)")
-    ax.grid(alpha=.6)
-    ax.axvline(6.67, color=SOFT, lw=1, ls=":")
-    records = [("assembly361", "SHEM-361", SOFT), ("h8_70", "Nearest CASMO edges", MINT),
-               ("assembly", "24 groups", GOLD), ("h8_nested70", "70 nested", RED)]
-    for i, (library, label, c) in enumerate(records):
-        with h5py.File(ASSETS / (library + ".h5")) as f:
-            edges = f.attrs["group structure"]
-            a = f["mat10/566K/absorption"][:][::-1]
-        index = np.searchsorted(edges, 6.67) - 1
-        lo, hi = edges[index:index + 2]
-        ax.stairs(a, edges, baseline=None, color=c, lw=1.8 if i == 0 else 2.1)
-        y = .772 - .172 * i
-        fig.text(.678, y, label, weight="bold", size=13.5, color=c)
-        fig.text(.678, y - .062, f"{lo:.4f} – {hi:.4f} eV", color=SOFT)
-        fig.text(.678, y - .111, f"Σₐ = {a[index]:.4g} cm⁻¹")
-    save(fig, "resonance")
 
 
 heat = mpl.colors.LinearSegmentedColormap.from_list(
@@ -465,9 +503,9 @@ def elevations():
 
 
 if __name__ == "__main__":
-    plots = {"refinement": refinement, "g8": cover,
+    plots = {"g8": cover, "errors": errors,
              "geometry": geometry, "comparison": comparison,
-             "convergence": convergence, "resonance": resonance,
+             "convergence": convergence, "fuel_ends": fuel_ends,
              "elevations": elevations, "midplane": core_power, "axial": axial}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="*", help="Build any of " + ", ".join(plots)

@@ -9,7 +9,16 @@ import numpy as np
 ASSETS = Path(__file__).resolve().parent / "assets"
 PITCH = 1.25984
 WIDTH = 21.50364
-G8_CASES = ("g8", "g8_p1")
+G8_CASES = ("g8",)
+
+
+def assembly_library(case, material):
+    """Return the library used by each verified full-height solve."""
+    if case in G8_CASES:
+        return "g8_p2.h5"
+    if case in ("assembly228", "assembly213"):
+        return "absorber_70.h5" if material == 3 else "h8_p1.h5"
+    raise ValueError(f"Unknown assembly {case}")
 
 
 def pin_edges():
@@ -61,6 +70,17 @@ def assembly_layers(case, max_width=6.0):
         n = int(np.ceil((hi - lo) / max_width))
         z.extend(np.linspace(lo, hi, n + 1)[1:].tolist())
     return z, edges, blocks
+
+
+def transport_edges(case, edges):
+    """Subdivide the lower H8 spacer for transport, preserving tally and CMFD edges."""
+    if case in G8_CASES:
+        return edges
+    i = int(np.searchsorted(edges, 37.1621 - 1.e-8))
+    if not np.allclose(edges[i:i + 2], [37.1621, 39.958], rtol=0, atol=1.e-8):
+        raise ValueError("Expected consecutive H8 grid and dashpot interfaces")
+    inside = np.linspace(edges[i], edges[i + 1], 4)[1:-1].tolist()
+    return edges[:i + 1] + inside + edges[i + 1:]
 
 
 def fuel_offsets():

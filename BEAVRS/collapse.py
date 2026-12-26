@@ -1,27 +1,12 @@
 # SPDX-FileCopyrightText: 2026 The OpenSn Authors <https://open-sn.github.io/opensn/>
 # SPDX-License-Identifier: MIT
 
-"""Regenerate the transport libraries from SHEM-361 and OpenMC training spectra."""
+"""Condense fine-group material data on a shared 70-group energy grid."""
 from pathlib import Path
 
-import h5py
 import numpy as np
 
 ASSETS = Path(__file__).resolve().parent / "assets"
-# Group edges indexed from high to low energy. Keep extra resolution near the
-# U-238 resonance at 6.67 eV and near thermal energies.
-EDGES24 = [0, 12, 22, 30, 40, 52, 66, 85, 115, 150, 175, 205, 230, 241, 250,
-           263, 276, 292, 305, 319, 330, 339, 345, 351, 361]
-
-# Subdivide the 24 bands without moving any boundaries. Index 230
-# (8.13027 eV) starts the second groupset in both calculations.
-NESTED70 = [0, 3, 6, 9, 12, 15, 19, 22, 25, 27, 30, 33, 37, 40, 43, 46, 49, 52, 56, 59,
-            62, 66, 72, 79, 85, 95, 105, 115, 132, 150, 162, 175, 190, 205, 218, 230,
-            236, 241, 246, 250, 256, 263, 270, 276, 281, 287, 292, 296, 301, 305, 310,
-            314, 319, 323, 326, 330, 333, 336, 339, 341, 343, 345, 347, 349, 351, 353,
-            355, 357, 358, 359, 361]
-
-
 def collapse(source, target, flux, edges):
     groups = len(edges) - 1
     restriction = np.eye(groups)[np.repeat(np.arange(groups), np.diff(edges))]
@@ -73,28 +58,3 @@ def casmo_edges(source):
     if len(edges) != 71 or min(np.diff(edges)) <= 0:
         raise ValueError("Cannot resolve the CASMO-70 bands on the source grid")
     return edges
-
-
-def generate(prefix, grid):
-    fine, spectra = {"h8": ("assembly361.h5", "spectra.npz"),
-                     "g8": ("g8_361.h5", "g8_spectra.npz"),
-                     "outer": ("outer_361.h5", "outer_spectra.npz")}[prefix]
-    output = "assembly.h5" if (prefix, grid) == ("h8", "24") else f"{prefix}_{grid}.h5"
-    with (h5py.File(ASSETS / fine) as source,
-          np.load(ASSETS / spectra) as weights,
-          h5py.File(ASSETS / output, "w") as target):
-        other = {"24": EDGES24, "nested70": NESTED70}
-        edges = casmo_edges(source) if grid == "70" else other[grid]
-        n = len(edges) - 1
-        target.attrs.update(source.attrs)
-        target.attrs["energy_groups"] = n
-        target.attrs["group structure"] = source.attrs["group structure"][::-1][edges][::-1]
-        for name in source:
-            collapse(source[name], target.create_group(name), weights[name], edges)
-
-
-if __name__ == "__main__":
-    for assembly in ("h8", "g8"):
-        for bounds in ("70", "24", "nested70"):
-            generate(assembly, bounds)
-    generate("outer", "70")

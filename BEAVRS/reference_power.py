@@ -52,8 +52,9 @@ def assembly(folder, settings):
     inactive = int(settings.findtext("inactive"))
     active = np.array([b for b in batches if b > inactive])
     widths = np.diff(active, prepend=inactive)
-    if len(active) != 8 or np.any(widths != widths[0]) or widths[0] <= 0:
-        raise ValueError("Expected eight equal blocks of active batches")
+    if (len(active) not in (8, 16) or np.any(widths != 250)
+            or active[-1] != int(settings.findtext("batches"))):
+        raise ValueError("Expected 8 or 16 consecutive blocks of 250 active batches")
     blocks = []
     digits = len(settings.findtext("batches"))
     previous = 0.
@@ -84,5 +85,11 @@ if __name__ == "__main__":
         data = midplane(folder, int(settings.findtext("batches")))
     else:
         data = assembly(folder, settings)
+    fields = ("seed", "particles", "inactive", "batches")
+    run = tuple(int(settings.findtext(field)) for field in fields)
+    with openmc.StatePoint(folder / f"statepoint.{run[3]}.h5", autolink=False) as sp:
+        if (sp.seed, sp.n_particles, sp.n_inactive, sp.current_batch) != run:
+            raise ValueError("Statepoint does not match model.xml")
+    data["run"] = run
     with (folder / f"{args.case}_power.npz").open("xb") as output:
         np.savez_compressed(output, **data)

@@ -1,24 +1,26 @@
 {
+  "n_polar": 8,
+  "n_azimuthal": 64,
   "case": "mid",
   "groups": 70,
   "nested": false,
   "ranks": 4,
-  "keff": 1.0047275982284372,
+  "keff": 1.0060511277411155,
   "converged": true,
   "iterations": 79,
   "applied": 78,
   "sweeps": 474,
   "skipped": 0,
-  "source_change": 1.367627744245725e-08,
+  "source_change": 1.3844010994364169e-08,
   "cells": 1317516,
   "coarse_cells": 21122,
   "balance": {
-    "absorption_rate": 76046.30137919377,
-    "production_rate": 76151.50057338536,
-    "inflow_rate": 11685.340046661684,
-    "outflow_rate": 11790.539240450436,
-    "balance": 4.0285337377099495e-07
+    "absorption_rate": 75705.4491171848,
+    "production_rate": 75809.65593939195,
+    "inflow_rate": 11604.07093060623,
+    "outflow_rate": 11708.277752436781,
+    "balance": 3.766007239391911e-07
   },
-  "seconds": 2632.6055258009583,
+  "seconds": 2484.6147307179635,
   "xs_source": "1d"
 }
