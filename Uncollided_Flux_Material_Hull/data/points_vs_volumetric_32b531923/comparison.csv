@@ -1,0 +1,4 @@
+row,opensn_commit,source,mesh,processes,solver_seconds,machine,max_error_20_points,mean_error_20_points,error_at_center_5_5_5,relative_balance,flux,finished
+a,49d968252,"512 point sources, TH without correction",T2r,32,1064.483,"idle (campaign of the paper), not measured during the run",1.176434e-02,2.116239e-03,-5.871123e-02,+1.405876e-06,reference of row b,2026-12-07T01:56:44
+b,32b531923,"512 point sources, TH without correction",T2r,32,1052.759,32.11 processors in use during the run,1.176434e-02,2.116239e-03,-5.871123e-02,+1.405876e-06,"against a: rel L2 6.684e-16, max nodal 1.085e-11",2026-12-21T02:23:31
+c,32b531923,volumetric source,T2r,32,933.692,32.08 processors in use during the run,1.282738e-02,3.497345e-03,+5.189628e-03,+6.214399e-05,not comparable node by node with a point-source flux,2026-12-20T17:25:15

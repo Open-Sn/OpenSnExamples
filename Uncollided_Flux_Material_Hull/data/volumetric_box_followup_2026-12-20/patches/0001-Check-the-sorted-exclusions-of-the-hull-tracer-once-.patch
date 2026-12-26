@@ -1,0 +1,160 @@
+From b94b0784aeec0b1afe4ee8b461d623e3897c1650 Mon Sep 17 00:00:00 2001
+From: Jean Ragusa <jean.ragusa@tamu.edu>
+Date: Sun, 20 Dec 2026 16:30:11 -0600
+Subject: [PATCH 1/2] Check the sorted exclusions of the hull tracer once, not
+ in every trace
+
+BVHSegmentTracer::Trace checked in every call that the excluded triangles are sorted, a pass over the whole list. The rays of a volumetric source in a problem with reflecting boundaries exclude every triangle of the hull on those boundaries, so each ray paid for a pass over thousands of entries before it was traced. The uncollided problem now checks each list once, where it builds it, with HullSegmentTracer::CheckExcludedTriangles, which becomes public. TraceLengths and the brute-force tracer, which is meant for verification, still check the list in every call.
+---
+ framework/mesh/raytrace/bvh_segment_tracer.cc |  2 +-
+ .../mesh/raytrace/hull_segment_tracer.cc      |  1 +
+ framework/mesh/raytrace/hull_segment_tracer.h | 21 ++++++++++++-------
+ .../uncollided_problem/uncollided_problem.cc  |  6 ++++++
+ .../mesh/hull_segment_tracer_test.cc          | 10 +++++++--
+ 5 files changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/framework/mesh/raytrace/bvh_segment_tracer.cc b/framework/mesh/raytrace/bvh_segment_tracer.cc
+index 0ca578cc7..a700c107f 100644
+--- a/framework/mesh/raytrace/bvh_segment_tracer.cc
++++ b/framework/mesh/raytrace/bvh_segment_tracer.cc
+@@ -326,7 +326,7 @@ BVHSegmentTracer::Trace(const std::vector<HullSegment>& segments,
+                         HullCrossings& crossings,
+                         HullTraceCounters& counters) const
+ {
+-  CheckExcludedTriangles(excluded_triangles);
++  // The exclusions are not checked here: see HullSegmentTracer::Trace.
+   crossings.crossings.clear();
+   crossings.offsets.assign(1, 0);
+   std::uint64_t box_tests = 0;
+diff --git a/framework/mesh/raytrace/hull_segment_tracer.cc b/framework/mesh/raytrace/hull_segment_tracer.cc
+index 0a32545cf..8d911f504 100644
+--- a/framework/mesh/raytrace/hull_segment_tracer.cc
++++ b/framework/mesh/raytrace/hull_segment_tracer.cc
+@@ -276,6 +276,7 @@ HullSegmentTracer::TraceLengths(const std::vector<HullSegment>& segments,
+   const std::uint32_t num_materials = hull_->GetNumMaterials() + 1;
+   OpenSnInvalidArgumentIf(end_material >= num_materials,
+                           "The end material is not a material of the hull.");
++  CheckExcludedTriangles(excluded_triangles);
+ 
+   Trace(segments, excluded_triangles, scratch);
+   lengths.resize(segments.size() * num_materials);
+diff --git a/framework/mesh/raytrace/hull_segment_tracer.h b/framework/mesh/raytrace/hull_segment_tracer.h
+index 042314a82..9e05439a1 100644
+--- a/framework/mesh/raytrace/hull_segment_tracer.h
++++ b/framework/mesh/raytrace/hull_segment_tracer.h
+@@ -216,12 +216,17 @@ public:
+   /**
+    * Find every crossing of each segment with the hull.
+    *
++   * Trace is called for every path, so it does not check that excluded_triangles is sorted,
++   * which would cost a pass over the list for each path: the caller checks a list once, with
++   * CheckExcludedTriangles, where it builds it. With a list that is not sorted, triangles of
++   * the list can be crossed. BruteForceSegmentTracer, which is meant for verification, checks
++   * the list in every call.
++   *
+    * \param segments Segments to trace.
+    * \param excluded_triangles Sorted indices of triangles to ignore, such as those returned by
+    *        MaterialHull::FindEndPointExclusions.
+    * \param crossings Crossings of the segments, overwritten.
+    * \param counters Counts of the work done, added to.
+-   * \throw std::invalid_argument If excluded_triangles is not sorted.
+    */
+   virtual void Trace(const std::vector<HullSegment>& segments,
+                      const std::vector<std::uint32_t>& excluded_triangles,
+@@ -232,9 +237,8 @@ public:
+    * Find every crossing of each segment with the hull, without counting the work done.
+    *
+    * \param segments Segments to trace.
+-   * \param excluded_triangles Sorted indices of triangles to ignore.
++   * \param excluded_triangles Sorted indices of triangles to ignore; not checked, see above.
+    * \param crossings Crossings of the segments, overwritten.
+-   * \throw std::invalid_argument If excluded_triangles is not sorted.
+    */
+   void Trace(const std::vector<HullSegment>& segments,
+              const std::vector<std::uint32_t>& excluded_triangles,
+@@ -360,18 +364,19 @@ public:
+    */
+   static void SortCrossings(std::vector<HullCrossing>& crossings, std::size_t first);
+ 
+-  /// Start material of a segment whose crossings are not consistent.
+-  static constexpr std::uint32_t INVALID_MATERIAL = std::numeric_limits<std::uint32_t>::max();
+-
+-protected:
+   /**
+-   * Check that a list of excluded triangles is sorted.
++   * Check that a list of excluded triangles is sorted, as Trace requires. To be called once
++   * for a list, where it is built.
+    *
+    * \param excluded_triangles Indices of triangles to ignore.
+    * \throw std::invalid_argument If excluded_triangles is not sorted.
+    */
+   static void CheckExcludedTriangles(const std::vector<std::uint32_t>& excluded_triangles);
+ 
++  /// Start material of a segment whose crossings are not consistent.
++  static constexpr std::uint32_t INVALID_MATERIAL = std::numeric_limits<std::uint32_t>::max();
++
++protected:
+   /**
+    * Check that the box of CollectCandidates is a box.
+    *
+diff --git a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+index 919b70227..75a934bda 100644
+--- a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
++++ b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+@@ -2021,6 +2021,8 @@ UncollidedProblem::BuildMaterialHull()
+         IsReflectingBoundary(triangles[t].boundary_id))
+       reflecting_triangles.push_back(static_cast<std::uint32_t>(t));
+   hull_reflecting_triangles_ = reflecting_triangles;
++  // The tracer does not check the exclusions of every path: each list is checked once here.
++  HullSegmentTracer::CheckExcludedTriangles(hull_reflecting_triangles_);
+ 
+   // The unfolded hull: the hull mirrored across every combination of the reflecting planes,
+   // which are mutually orthogonal, without the triangles on the planes, whose two sides are then
+@@ -2068,9 +2070,13 @@ UncollidedProblem::BuildMaterialHull()
+     try
+     {
+       source_point.hull_excluded_triangles = hull_->FindEndPointExclusions(source_point.location);
++      HullSegmentTracer::CheckExcludedTriangles(source_point.hull_excluded_triangles);
+       if (unfolded_hull_)
++      {
+         source_point.unfolded_excluded_triangles =
+           unfolded_hull_->FindEndPointExclusions(source_point.location);
++        HullSegmentTracer::CheckExcludedTriangles(source_point.unfolded_excluded_triangles);
++      }
+     }
+     catch (const std::invalid_argument&)
+     {
+diff --git a/test/unit/framework/mesh/hull_segment_tracer_test.cc b/test/unit/framework/mesh/hull_segment_tracer_test.cc
+index e6a34a661..2fe240430 100644
+--- a/test/unit/framework/mesh/hull_segment_tracer_test.cc
++++ b/test/unit/framework/mesh/hull_segment_tracer_test.cc
+@@ -666,18 +666,24 @@ TEST(HullSegmentTracerTest, UnsortedExclusionsAreRejected)
+ {
+   const VoxelModel model(1, 1, 1, Vector3(0.0, 0.0, 0.0), Vector3(1.0, 1.0, 1.0));
+   const std::vector<HullSegment> segments = {{Vector3(0.3, 0.4, -1.0), Vector3(0.3, 0.4, 2.0)}};
++  // The caller of Trace checks a list once, where it builds it.
++  EXPECT_THROW(HullSegmentTracer::CheckExcludedTriangles({5, 2}), std::invalid_argument);
++  // Repeated indices are sorted.
++  EXPECT_NO_THROW(HullSegmentTracer::CheckExcludedTriangles({2, 2, 5}));
+   for (const auto* backend : BACKENDS)
+   {
+     const auto tracer = HullSegmentTracer::Create(backend, model.Hull(false));
+     HullCrossings crossings;
+-    EXPECT_THROW(tracer->Trace(segments, {5, 2}, crossings), std::invalid_argument);
+     std::vector<double> lengths;
+     std::vector<std::uint32_t> start_materials;
+     EXPECT_THROW(tracer->TraceLengths(segments, {5, 2}, 1, lengths, start_materials, crossings),
+                  std::invalid_argument);
+-    // Repeated indices are sorted.
+     EXPECT_NO_THROW(tracer->Trace(segments, {2, 2, 5}, crossings));
+   }
++  // The tracer meant for verification checks the list in every call of Trace.
++  const auto verifier = HullSegmentTracer::Create("brute_force", model.Hull(false));
++  HullCrossings crossings;
++  EXPECT_THROW(verifier->Trace(segments, {5, 2}, crossings), std::invalid_argument);
+ }
+ 
+ TEST(HullSegmentTracerTest, InvertedCandidateBoxIsRejected)
+-- 
+2.52.1
+

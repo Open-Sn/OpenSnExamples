@@ -1,0 +1,87 @@
+problem,mesh,paper_mesh,strategy,method,processes,solver_seconds,speedup_against_one_process,efficiency,protocols_and_sources
+dogleg,T1,T1,U,TH without correction,1,0.284710,1.000,1.000,shortest of three valid (follow-up)
+dogleg,T1,T1,U,TH without correction,16,0.047803,5.956,0.372,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T1,T1,U,TH without correction,32,0.039067,7.288,0.228,shortest of three valid (follow-up)
+dogleg,T1,T1,C,TH with correction,1,0.291220,1.000,1.000,shortest of three (campaign)
+dogleg,T1,T1,C,TH with correction,4,0.101723,2.863,0.716,shortest of three (campaign)
+dogleg,T1,T1,C,TH with correction,16,0.051067,5.703,0.356,shortest of three (campaign)
+dogleg,T1,T1,C,TH with correction,32,0.041946,6.943,0.217,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T1r,T1r,U,TH without correction,16,0.248414,,,shortest of three (campaign); no run on one process
+dogleg,T1r,T1r,C,TH with correction,16,0.278641,,,shortest of three (campaign); no run on one process
+dogleg,T1rr,T1rr,U,TH without correction,16,1.965049,,,shortest of three (campaign); no run on one process
+dogleg,T1rr,T1rr,C,TH with correction,16,2.155235,,,shortest of three (campaign); no run on one process
+dogleg,T2,T2,U,TH without correction,1,0.848557,1.000,1.000,shortest of three valid (follow-up)
+dogleg,T2,T2,U,TH without correction,16,0.106654,7.956,0.497,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T2,T2,U,TH without correction,32,0.069528,12.205,0.381,shortest of three valid (follow-up)
+dogleg,T2,T2,C,TH with correction,1,0.869942,1.000,1.000,shortest of three (campaign)
+dogleg,T2,T2,C,TH with correction,4,0.269413,3.229,0.807,shortest of three (campaign)
+dogleg,T2,T2,C,TH with correction,16,0.114781,7.579,0.474,shortest of three (campaign)
+dogleg,T2,T2,C,TH with correction,32,0.077519,11.222,0.351,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3,T2r,U,TH without correction,1,6.723595,1.000,1.000,shortest of three (campaign)
+dogleg,T3,T2r,U,TH without correction,2,3.790358,1.774,0.887,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3,T2r,U,TH without correction,4,2.015376,3.336,0.834,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3,T2r,U,TH without correction,8,1.243957,5.405,0.676,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3,T2r,U,TH without correction,16,0.714393,9.412,0.588,shortest of three (campaign)
+dogleg,T3,T2r,U,TH without correction,32,0.387109,17.369,0.543,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,1,6.974963,1.000,1.000,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,2,3.952818,1.765,0.882,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,4,2.097792,3.325,0.831,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,8,1.332879,5.233,0.654,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,16,0.792676,8.799,0.550,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,32,0.455009,15.329,0.479,shortest of three (campaign)
+dogleg,T3,T2r,C,TH with correction,64,0.468895,14.875,0.232,shortest of three (campaign)
+dogleg,T3r,T2rr,U,TH without correction,1,56.570291,1.000,1.000,shortest of three valid (follow-up)
+dogleg,T3r,T2rr,U,TH without correction,16,5.873551,9.631,0.602,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3r,T2rr,U,TH without correction,32,3.083524,18.346,0.573,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,T3r,T2rr,C,TH with correction,1,58.366056,1.000,1.000,shortest of three (campaign)
+dogleg,T3r,T2rr,C,TH with correction,4,18.131107,3.219,0.805,shortest of three (campaign)
+dogleg,T3r,T2rr,C,TH with correction,16,6.438875,9.065,0.567,shortest of three (campaign)
+dogleg,T3r,T2rr,C,TH with correction,32,3.653103,15.977,0.499,shortest of three (campaign)
+dogleg,T3r,T2rr,C,TH with correction,64,3.536551,16.504,0.258,shortest of three (campaign)
+dogleg,P,P,U,TH without correction,1,3.525290,1.000,1.000,shortest of three valid (follow-up)
+dogleg,P,P,U,TH without correction,16,0.420837,8.377,0.524,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,P,P,U,TH without correction,32,0.232672,15.151,0.473,shortest of three valid (follow-up)
+dogleg,P,P,C,TH with correction,1,3.546638,1.000,1.000,shortest of three (campaign)
+dogleg,P,P,C,TH with correction,4,1.031347,3.439,0.860,shortest of three (campaign)
+dogleg,P,P,C,TH with correction,16,0.435042,8.152,0.510,shortest of three (campaign)
+dogleg,P,P,C,TH with correction,32,0.246265,14.402,0.450,"shortest of three; shortest of three valid (campaign, follow-up)"
+dogleg,K1,K1,U,TH without correction,16,0.188837,,,shortest of three (campaign); no run on one process
+dogleg,K1,K1,C,TH with correction,16,0.210241,,,shortest of three (campaign); no run on one process
+dogleg,K2,K2,U,TH without correction,16,1.262556,,,shortest of three (campaign); no run on one process
+dogleg,K2,K2,C,TH with correction,16,1.440571,,,shortest of three (campaign); no run on one process
+chamber,h10,10 cm,U,TH without correction,1,22.601137,1.000,1.000,shortest of three valid (follow-up)
+chamber,h10,10 cm,U,TH without correction,16,2.281440,9.907,0.619,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h10,10 cm,U,TH without correction,32,1.210706,18.668,0.583,shortest of three valid (follow-up)
+chamber,h10,10 cm,C,TH with correction,1,23.570496,1.000,1.000,shortest of three valid (follow-up)
+chamber,h10,10 cm,C,TH with correction,16,2.592214,9.093,0.568,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h10,10 cm,C,TH with correction,32,1.471278,16.020,0.501,shortest of three valid (follow-up)
+chamber,h7,7 cm,U,TH without correction,1,62.862886,1.000,1.000,shortest of three (campaign)
+chamber,h7,7 cm,U,TH without correction,16,5.953092,10.560,0.660,shortest of three (campaign)
+chamber,h7,7 cm,U,TH without correction,32,3.271146,19.217,0.601,shortest of three (campaign)
+chamber,h7,7 cm,C,TH with correction,1,66.445891,1.000,1.000,shortest of three (campaign)
+chamber,h7,7 cm,C,TH with correction,4,18.740570,3.546,0.886,shortest of three (campaign)
+chamber,h7,7 cm,C,TH with correction,16,6.713254,9.898,0.619,shortest of three (campaign)
+chamber,h7,7 cm,C,TH with correction,32,3.987384,16.664,0.521,shortest of three (campaign)
+chamber,h7,7 cm,C,TH with correction,64,3.900875,17.034,0.266,shortest of three (campaign)
+chamber,h5,5 cm,U,TH without correction,1,177.956063,1.000,1.000,shortest of three valid (follow-up)
+chamber,h5,5 cm,U,TH without correction,16,16.567777,10.741,0.671,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h5,5 cm,U,TH without correction,32,9.275111,19.186,0.600,shortest of three valid (follow-up)
+chamber,h5,5 cm,C,TH with correction,1,187.134816,1.000,1.000,shortest of three valid (follow-up)
+chamber,h5,5 cm,C,TH with correction,16,19.201599,9.746,0.609,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h5,5 cm,C,TH with correction,32,11.386839,16.434,0.514,shortest of three valid (follow-up)
+chamber,h10p5,10/5 cm,U,TH without correction,16,3.899896,,,shortest of three (campaign); no run on one process
+chamber,h10p5,10/5 cm,C,TH with correction,16,4.377334,,,shortest of three (campaign); no run on one process
+chamber,h10p3,10/3 cm,U,TH without correction,16,9.636191,,,shortest of three (campaign); no run on one process
+chamber,h10p3,10/3 cm,C,TH with correction,16,10.627124,,,shortest of three (campaign); no run on one process
+chamber,h10p2,10/2 cm,U,TH without correction,1,263.631463,1.000,1.000,shortest of three valid (follow-up)
+chamber,h10p2,10/2 cm,U,TH without correction,16,30.319790,8.695,0.543,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h10p2,10/2 cm,U,TH without correction,32,16.306644,16.167,0.505,shortest of three valid (follow-up)
+chamber,h10p2,10/2 cm,C,TH with correction,1,274.627348,1.000,1.000,shortest of three valid (follow-up)
+chamber,h10p2,10/2 cm,C,TH with correction,16,32.955641,8.333,0.521,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h10p2,10/2 cm,C,TH with correction,32,18.448298,14.886,0.465,shortest of three valid (follow-up)
+chamber,h5p2,5/2 cm,U,TH without correction,1,406.309521,1.000,1.000,shortest of three valid (follow-up)
+chamber,h5p2,5/2 cm,U,TH without correction,16,46.462530,8.745,0.547,shortest of three valid (follow-up)
+chamber,h5p2,5/2 cm,U,TH without correction,32,26.523086,15.319,0.479,"shortest of three; shortest of three valid (campaign, follow-up)"
+chamber,h5p2,5/2 cm,C,TH with correction,1,438.558383,1.000,1.000,shortest of three (campaign)
+chamber,h5p2,5/2 cm,C,TH with correction,16,51.920714,8.447,0.528,shortest of three (campaign)
+chamber,h5p2,5/2 cm,C,TH with correction,32,29.524069,14.854,0.464,shortest of three (campaign)

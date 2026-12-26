@@ -1,0 +1,42 @@
+{
+ "opensn_commit": "51815830b9346cc45f374d86674431142ce8175e",
+ "opensn_branches_with_commit": [
+  "hull-paper-regression-tests",
+  "main-plus-1368"
+ ],
+ "opensn_tree_clean": true,
+ "executable": "~/scratch-ragusa/opensn-main/build-oneapi/python/opensn",
+ "executable_modified": "2026-12-24T09:21:48",
+ "host": "nuen-class03.engr.tamu.edu",
+ "conditions": "OpenSn main of 2026-12-22; Intel oneAPI 2026.2.0 icpx (module opensn/oneapi/2026.2.0), Release; two AMD EPYC 9115 (32 cores, 64 hardware threads), 250 GB, RHEL 9.8",
+ "timing_rule": "one or more runs of each timed case (solver_seconds_all); timing_rule_met is true for every timed case; solver_seconds is the shortest wall time of solver.Execute() on rank 0 among the quiet runs (solver_seconds_quiet), or among all runs when none was quiet; a run is quiet when other processes used less than one processor before it and on average during it (other_processors_during_all)",
+ "log_sha256": {
+  "blocks_b24_C_np1.log": "a54b67edbcd4f2b60e90afea5d7def02b4cdf4df60964c8881e8db6774f3961e",
+  "blocks_b24_C_np16.log": "f2fdfebd564879de526492451dac4eb6a4cae3fe2d71bb5481002b542466f5ea",
+  "blocks_b24_U_np16.log": "db37f962149c162d14bb4c932a9f4f279bce2fff734bff2450c45848b85b8037",
+  "blocks_b24_W_np1.log": "de95fcf5180d02d0165e6e24657cd55a4ef1812adc11e14e2bba6c1c98e572a9",
+  "blocks_b12_C_np1.log": "9e5c7c227a9318a601b765161e50b268a17ab4642ba80f912335a34e28640a76",
+  "blocks_b12_C_np16.log": "92979639664e8b8ea1f43ef110019a0d4f4cc96c813917b7e55f11832cb610f8",
+  "blocks_b12_U_np16.log": "8f31e945a89f0fa919506f13bd138e561c0fc5a0c86e6ba539efc63fded5b59e",
+  "blocks_b6_C_np1.log": "6d183cabaac6f60ab819283834980774169bef65e53a60a5edf4ce7ccb4a8ede",
+  "blocks_b6_C_np16.log": "b8f42683d9729ebc56e93ebcb33c092f220aa7f85f5a608e879e668bfc436a6d",
+  "blocks_b6_U_np16.log": "e5014fb61eb3a09c5a840593c622081a4b2123cf7bb6cf5724c48c078b16c8c7",
+  "blocks_b3_C_np1.log": "103a25ca1694c1641c832e0cf240f348d802ac8c89e0d9b701a38be1cc216afc",
+  "blocks_b3_C_np16.log": "f5d453fa4a42f3d93dfaedd29fe630713619fc7f91ea6139eb136aab6d495be0",
+  "blocks_b3_U_np16.log": "e0f199fe7589572fe86726819098523ce0dead612b69af530074d37465a268c8",
+  "blocks_b3_W_np1.log": "88832923971b8ea5221720cd5cb7553511ee987f97b2e321965feedcc4096c3a",
+  "blocks_b2_C_np1.log": "181f6a02eaf67268d3ff4b6c10090deab9c91e98018a09c3b4ee558a6a292313",
+  "blocks_b2_C_np16.log": "4d1154faac23fe89f9f1564baf2440f2f5a0709ad69e9d78e1c0139a5f0f955f",
+  "blocks_b2_U_np16.log": "32cc43d026860f389f813abaaccc4c5d3e0e8278223cc4b07180a17f9ce431bd",
+  "blocks_b1_C_np1.log": "d480aaab05dac41fe76380a63495d6b3cf50ace67cc86281a38e622e23321b79",
+  "blocks_b1_C_np16.log": "8dfebcffd16f24af960b4149a83558561ca1639e220d08813cb7ceed72812f4d",
+  "blocks_b1_U_np16.log": "bff5705df64c8b4d9a30679779af78fe8073226af1a230b9b0ea4228028ad0a1",
+  "blocks_b0_C_np1.log": "4ec381b29db05e8e1fbb2b80b68b04664fdefe6a2bf4a652d92e09187f985ae5",
+  "blocks_b0_C_np16.log": "6a893150cb2e4152116613796df25440dabbdae1b94ff96bd57dcd15aabe4e5f",
+  "blocks_b0_U_np16.log": "d3750738ccab8ba1842552e35c255e2c1269d7cfa32a92d5f4529d962e9a887f",
+  "blocks_b0_W_np1.log": "ccb2995383a4320cae3c6843638e052b77535b11edd96394d8b7d8403ba14744",
+  "blocks_b3_A_np1.log": "505a092bffa6acf5c6c92b6bb2559e0361315c92bf3499707420e3aa0be4d9b0",
+  "blocks_b3_B_np1.log": "3edd499b87d8ab0fac3fb6b0098b8aae7f7ff181c753fe457edc6adc2468c6d5"
+ },
+ "problem": "cube of side 24 cm, 82,944 tetrahedra, two materials (0.05 and 0.2 /cm) alternating as a checkerboard of cubes of side b cm, or at random per tetrahedron (b = 0); unit point source at a corner (inputs/material_blocks.py)"
+}

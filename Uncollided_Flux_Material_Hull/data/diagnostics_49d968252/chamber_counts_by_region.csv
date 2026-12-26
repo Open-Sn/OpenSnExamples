@@ -1,0 +1,82 @@
+grouping,group,mesh,cells,paths,paths_per_cell,rectangle_tests_per_path,triangle_tests_per_path,crossings_per_path,search_ns_per_path,share_of_rectangle_tests
+"cell size (cm), edge of the regular tetrahedron of the same volume",0-1,h10,0,0,,,,,,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",0-1,h5,0,0,,,,,,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",0-1,h10p2,0,0,,,,,,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",1-2,h10,0,0,,,,,,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",1-2,h5,1219,230544,189.1,1.20,0.000,0.000,93,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",1-2,h10p2,35686,5987112,167.8,209.94,1.789,0.993,432,0.0151
+"cell size (cm), edge of the regular tetrahedron of the same volume",2-3,h10,370,81110,219.2,1.34,0.000,0.000,97,0.0001
+"cell size (cm), edge of the regular tetrahedron of the same volume",2-3,h5,862,142764,165.6,1.85,0.000,0.000,81,0.0000
+"cell size (cm), edge of the regular tetrahedron of the same volume",2-3,h10p2,1416362,237835106,167.9,239.09,2.489,1.743,538,0.6820
+"cell size (cm), edge of the regular tetrahedron of the same volume",3-5,h10,1256,216618,172.5,1.17,0.000,0.000,81,0.0002
+"cell size (cm), edge of the regular tetrahedron of the same volume",3-5,h5,51027,8523666,167.0,66.94,1.355,1.308,236,0.0366
+"cell size (cm), edge of the regular tetrahedron of the same volume",3-5,h10p2,801415,134622348,168.0,157.09,1.979,1.849,382,0.2537
+"cell size (cm), edge of the regular tetrahedron of the same volume",5-7,h10,832,137832,165.7,12.96,0.174,0.158,101,0.0016
+"cell size (cm), edge of the regular tetrahedron of the same volume",5-7,h5,1329579,223191198,167.9,31.39,1.727,1.708,215,0.4489
+"cell size (cm), edge of the regular tetrahedron of the same volume",5-7,h10p2,190294,31952166,167.9,65.85,1.972,1.951,279,0.0252
+"cell size (cm), edge of the regular tetrahedron of the same volume",7-10,h10,18669,3114054,166.8,34.43,1.237,1.173,195,0.0951
+"cell size (cm), edge of the regular tetrahedron of the same volume",7-10,h5,821357,137890866,167.9,32.73,1.931,1.916,235,0.2892
+"cell size (cm), edge of the regular tetrahedron of the same volume",7-10,h10p2,116147,19488234,167.8,42.67,2.042,2.025,257,0.0100
+"cell size (cm), edge of the regular tetrahedron of the same volume",10-15,h10,216535,36339126,167.8,16.02,1.730,1.713,198,0.5165
+"cell size (cm), edge of the regular tetrahedron of the same volume",10-15,h5,382816,64205124,167.7,40.47,2.258,2.240,283,0.1665
+"cell size (cm), edge of the regular tetrahedron of the same volume",10-15,h10p2,232227,38990178,167.9,19.04,1.920,1.907,217,0.0089
+"cell size (cm), edge of the regular tetrahedron of the same volume",15-100,h10,136866,22936914,167.6,18.99,2.118,2.105,239,0.3865
+"cell size (cm), edge of the regular tetrahedron of the same volume",15-100,h5,148798,24990162,167.9,36.77,2.412,2.390,306,0.0589
+"cell size (cm), edge of the regular tetrahedron of the same volume",15-100,h10p2,134952,22636818,167.7,18.79,2.187,2.178,246,0.0051
+distance of the centroid from the source (cm),0-50,h10,2868,504278,175.8,1.35,0.000,0.000,82,0.0006
+distance of the centroid from the source (cm),0-50,h5,4303,742086,172.5,1.81,0.000,0.000,85,0.0001
+distance of the centroid from the source (cm),0-50,h10p2,2914,512408,175.8,1.37,0.000,0.000,83,0.0000
+distance of the centroid from the source (cm),50-100,h10,1335,220824,165.4,2.79,0.000,0.000,78,0.0005
+distance of the centroid from the source (cm),50-100,h5,1397,231474,165.7,3.52,0.000,0.000,83,0.0001
+distance of the centroid from the source (cm),50-100,h10p2,1406,233058,165.8,2.58,0.000,0.000,80,0.0000
+distance of the centroid from the source (cm),100-200,h10,1354,224358,165.7,3.57,0.000,0.000,83,0.0007
+distance of the centroid from the source (cm),100-200,h5,2246,374808,166.9,4.26,0.000,0.000,85,0.0001
+distance of the centroid from the source (cm),100-200,h10p2,1392,230580,165.6,3.49,0.000,0.000,85,0.0000
+distance of the centroid from the source (cm),200-300,h10,1468,245724,167.4,3.99,0.000,0.000,90,0.0009
+distance of the centroid from the source (cm),200-300,h5,9745,1636170,167.9,5.55,0.000,0.000,81,0.0006
+distance of the centroid from the source (cm),200-300,h10p2,1425,238428,167.3,4.38,0.000,0.000,92,0.0000
+distance of the centroid from the source (cm),300-400,h10,7576,1275810,168.4,5.08,0.000,0.000,80,0.0057
+distance of the centroid from the source (cm),300-400,h5,58090,9769578,168.2,6.27,0.000,0.000,78,0.0039
+distance of the centroid from the source (cm),300-400,h10p2,7544,1269480,168.3,5.06,0.000,0.000,83,0.0001
+distance of the centroid from the source (cm),400-500,h10,78117,13164066,168.5,5.61,0.012,0.006,79,0.0655
+distance of the centroid from the source (cm),400-500,h5,594093,99968724,168.3,8.26,0.006,0.003,81,0.0529
+distance of the centroid from the source (cm),400-500,h10p2,292695,49271976,168.3,9.35,0.013,0.003,85,0.0055
+distance of the centroid from the source (cm),500-600,h10,200678,33632310,167.6,20.07,2.233,2.210,235,0.5990
+distance of the centroid from the source (cm),500-600,h5,1431261,240141510,167.8,38.34,2.304,2.281,260,0.5899
+distance of the centroid from the source (cm),500-600,h10p2,894614,150115134,167.8,118.11,1.990,1.699,362,0.2127
+distance of the centroid from the source (cm),600-2000,h10,81132,13558284,167.1,27.19,2.955,2.936,308,0.3271
+distance of the centroid from the source (cm),600-2000,h5,634523,106309974,167.5,51.73,2.958,2.934,344,0.3524
+distance of the centroid from the source (cm),600-2000,h10p2,1725093,289640898,167.9,225.00,2.752,2.209,522,0.7817
+sigma_t (1/cm),0 (chamber and ports),h10,97870,16502774,168.6,6.19,0.017,0.006,82,0.0907
+sigma_t (1/cm),0 (chamber and ports),h5,698125,117501912,168.3,9.12,0.008,0.003,83,0.0687
+sigma_t (1/cm),0 (chamber and ports),h10p2,453142,76499984,168.8,32.25,0.061,0.006,116,0.0296
+sigma_t (1/cm),1e-4 (air),h10,169887,28398510,167.2,26.10,2.938,2.918,293,0.6576
+sigma_t (1/cm),1e-4 (air),h5,1310172,219548016,167.6,49.61,2.952,2.928,326,0.6978
+sigma_t (1/cm),1e-4 (air),h10p2,2158696,362356062,167.9,211.95,2.734,2.225,510,0.9212
+sigma_t (1/cm),0.10 (wall),h10,28350,4761342,167.9,10.54,1.043,1.019,157,0.0445
+sigma_t (1/cm),0.10 (wall),h5,164238,27577800,167.9,20.23,1.032,1.012,168,0.0358
+sigma_t (1/cm),0.10 (wall),h10p2,72899,12180720,167.1,31.59,1.077,1.011,190,0.0046
+sigma_t (1/cm),0.12 (shield),h10,78421,13163028,167.9,17.74,2.025,2.005,221,0.2072
+sigma_t (1/cm),0.12 (shield),h5,563123,94546596,167.9,32.64,2.020,2.000,236,0.1977
+sigma_t (1/cm),0.12 (shield),h10p2,242346,40475196,167.0,91.85,2.167,1.880,346,0.0446
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,< 499 (crosses the wall and the shield),h10,161664,27027990,167.2,25.54,3.013,2.998,296,0.6124
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,< 499 (crosses the wall and the shield),h5,1255990,210487902,167.6,48.82,3.022,2.999,328,0.6584
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,< 499 (crosses the wall and the shield),h10p2,977232,163984284,167.8,162.11,3.125,2.998,453,0.3189
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,499-500,h10,27,4464,165.3,47.05,2.759,2.555,354,0.0002
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,499-500,h5,199,33162,166.6,82.59,2.806,2.621,445,0.0002
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,499-500,h10p2,11885,1996536,168.0,296.45,3.723,2.925,685,0.0071
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,500-510 (leaves in the wall),h10,323,53760,166.4,38.82,2.750,2.481,348,0.0019
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,500-510 (leaves in the wall),h5,2328,390438,167.7,76.57,2.742,2.539,437,0.0019
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,500-510 (leaves in the wall),h10p2,117587,19752204,168.0,306.34,3.829,2.752,745,0.0726
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,510-530,h10,849,141606,166.8,40.19,2.714,2.343,336,0.0050
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,510-530,h5,3924,652716,166.3,80.24,2.459,2.246,440,0.0034
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,510-530,h10p2,222637,37387338,167.9,315.66,3.777,2.160,796,0.1416
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,530-550 (leaves in the shield),h10,372,61110,164.3,45.33,2.299,2.043,337,0.0025
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,530-550 (leaves in the shield),h5,4126,677454,164.2,80.65,2.103,1.856,400,0.0035
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,530-550 (leaves in the shield),h10p2,204585,34302744,167.7,305.72,3.492,1.841,724,0.1258
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,550-551,h10,5,822,164.4,21.28,1.831,1.811,282,0.0000
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,550-551,h5,138,23022,166.8,93.15,1.818,1.628,401,0.0001
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,550-551,h10p2,9337,1561542,167.2,293.40,2.613,1.487,611,0.0055
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,> 551 (in the beam),h10,6647,1108758,166.8,36.26,1.186,1.106,220,0.0357
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,> 551 (in the beam),h5,43467,7283322,167.6,64.89,1.075,1.043,240,0.0303
+beyond the shield (r > 550 cm): radius (cm) where the path to the source leaves the nearest port,> 551 (in the beam),h10p2,615433,103371414,168.0,201.49,1.259,1.045,377,0.2498

@@ -26,6 +26,10 @@ A short description of each example is given below:
 - [ICF Fusion Engineering](./ICF_Fusion_Engineering/README.md):
     3D 64-group uncollided-flux calculation of a DT point source in an indirect-drive
     ICF hohlraum compared with continuous-energy OpenMC
+- [Uncollided Flux by Material-Hull Ray Tracing](./Uncollided_Flux_Material_Hull/README.md):
+    Uncollided flux of point and volumetric sources by three methods (dog-leg duct, target
+    chamber, Kobayashi problem 3) compared with analytic and benchmark values; the full set
+    of cases, scripts and reduced data of a manuscript
 - [Coiled Wire Electron-Photon](./Coiled_Wire_Electron_Photon/README.md):
     3D coupled photon-electron CSDA transport in an insulated copper coil, with
     energy and charge deposition and an OpenMC photon comparison

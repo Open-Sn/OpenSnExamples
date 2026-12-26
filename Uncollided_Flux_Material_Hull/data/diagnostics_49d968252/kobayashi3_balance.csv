@@ -1,0 +1,5 @@
+variant,production,physical_removal,physical_vacuum_outflow,image_removal,image_vacuum_outflow,physical_leakage_through_reflecting_planes_derived,brought_back_by_the_images,leakage_minus_brought_back
+TH,1.000000000e+03,5.417319901e+02,2.459013060e-01,4.571915382e+02,8.305390374e-01,4.580221086e+02,4.580220772e+02,3.139165358e-05
+SH,1.000000000e+03,5.416785064e+02,2.435776543e-01,4.571915382e+02,8.305390374e-01,4.580779160e+02,4.580220772e+02,5.583873391e-02
+SW,1.000000000e+03,5.416785064e+02,2.435776543e-01,4.571915382e+02,8.305390374e-01,4.580779160e+02,4.580220772e+02,5.583873391e-02
+"SW, largest cell balance residual of the physical sources (relative to the inflow), bulk cells / near-source cells",,3.624e-13,4.298e-16,,,,,

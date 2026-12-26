@@ -1,0 +1,526 @@
+diff --git a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+index d8bca82e6..664c5a72e 100644
+--- a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
++++ b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+@@ -19,6 +19,8 @@
+ #include "framework/parameters/input_parameters.h"
+ #include "framework/runtime.h"
+ #include "caliper/cali.h"
++#include <fstream>
++#include <cstdlib>
+ #include <boost/graph/topological_sort.hpp>
+ #include <cctype>
+ #include <chrono>
+@@ -41,6 +43,45 @@
+ 
+ namespace opensn
+ {
++
++// STUDY (not upstream, 2026-12-20): the switch of the angular quadrature of the volumetric
++// sources. Everything is off unless an environment variable asks for it:
++//   OPENSN_VOL_ALPHA=<a>      full sphere of directions within a radii of the centre of the
++//                             bounding sphere, cone beyond (production: 1.25)
++//   OPENSN_VOL_BOX=1          also leave out the directions whose ray misses the bounding box of
++//                             the emitting cells and their images; 2: and stop the ray where it
++//                             leaves that box
++//   OPENSN_VOL_STATS=1        count points, directions and rays by distance to the centre
++//   OPENSN_VOL_QP_FILE=<name> write the scalar flux at the volume quadrature points within 2.5
++//                             radii, one file <name>.<rank> per rank
++namespace
++{
++double
++VolStudyNumber(const char* name, const double fallback)
++{
++  const char* text = std::getenv(name);
++  return text != nullptr ? std::atof(text) : fallback;
++}
++const double vol_study_alpha = VolStudyNumber("OPENSN_VOL_ALPHA", 1.25);
++const int vol_study_box = static_cast<int>(VolStudyNumber("OPENSN_VOL_BOX", 0.0));
++const bool vol_study_stats = VolStudyNumber("OPENSN_VOL_STATS", 0.0) != 0.0;
++const char* const vol_study_qp_file = std::getenv("OPENSN_VOL_QP_FILE");
++std::array<double, 3> vol_study_box_lower = {0.0, 0.0, 0.0};
++std::array<double, 3> vol_study_box_upper = {0.0, 0.0, 0.0};
++// Regions: 0: rho <= R, 1: <= 1.05 R, 2: <= 1.10 R, 3: <= 1.25 R, 4: beyond, 5: face points.
++constexpr size_t vol_study_regions = 6;
++struct VolStudyCounts
++{
++  std::uint64_t points = 0, generated = 0, missed_sphere = 0, missed_box = 0, hit_box = 0,
++                traced = 0, nonzero = 0, segments = 0, box_tests = 0, triangle_tests = 0,
++                nanoseconds = 0;
++};
++thread_local std::uint64_t vol_study_generated = 0, vol_study_missed_sphere = 0,
++                           vol_study_missed_box = 0, vol_study_hit_box = 0;
++std::array<VolStudyCounts, vol_study_regions> vol_study_counts;
++std::vector<double> vol_study_qp_records;
++std::mutex vol_study_mutex;
++} // namespace
+ namespace
+ {
+ 
+@@ -1222,6 +1263,7 @@ UncollidedProblem::Execute(const std::string& file_name,
+   physical_removal_ = 0.0;
+   reflected_removal_ = 0.0;
+   out_flow_ = 0.0;
++  image_out_flow_ = 0.0;
+ 
+   rays_left_mesh_ = 0;
+   max_direction_grid_bytes_ = 0;
+@@ -1521,6 +1563,33 @@ UncollidedProblem::Execute(const std::string& file_name,
+   file_handle.reset();
+   timings_.output = phase_timer.GetTime() / 1000.0;
+ 
++  // DIAGNOSTIC (not upstream): the ray-tracing and correction time and the cells of every rank.
++  {
++    const double local[3] = {timings_.ray_tracing,
++                             timings_.conservation,
++                             static_cast<double>(grid_->GetLocalCellCount())};
++    const int num_ranks = opensn::mpi_comm.size();
++    std::vector<double> all(3 * static_cast<size_t>(num_ranks), 0.0);
++    opensn::mpi_comm.all_gather(local, 3, all.data(), 3);
++    for (int k = 0; k < 3; ++k)
++    {
++      double lo = all[k], hi = all[k], sum = 0.0;
++      for (int r = 0; r < num_ranks; ++r)
++      {
++        lo = std::min(lo, all[3 * r + k]);
++        hi = std::max(hi, all[3 * r + k]);
++        sum += all[3 * r + k];
++      }
++      const char* name = k == 0 ? "ray tracing (s)" : (k == 1 ? "correction (s)" : "cells");
++      log.Log() << std::setprecision(6) << std::fixed << "DIAG ranks " << name << " min " << lo
++                << " mean " << sum / num_ranks << " max " << hi;
++    }
++    for (int r = 0; r < num_ranks; ++r)
++      log.Log() << std::setprecision(6) << std::fixed << "DIAG rank " << r << " cells "
++                << static_cast<long>(all[3 * r + 2]) << " ray tracing " << all[3 * r]
++                << " correction " << all[3 * r + 1];
++  }
++
+   // Wall time of rank 0 in each phase. The phases are collective, so the other ranks spend
+   // about the same time in them, part of it waiting.
+   log.Log() << std::fixed << std::setprecision(3) << "Uncollided generation time by phase (s):\n"
+@@ -2419,7 +2488,9 @@ UncollidedProblem::ProjectReflectedImageSources(const unsigned int progress_inte
+   }
+ 
+   reflected_removal_ += std::accumulate(thread_removals.begin(), thread_removals.end(), 0.0);
+-  out_flow_ += std::accumulate(thread_outflows.begin(), thread_outflows.end(), 0.0);
++  const double image_outflow = std::accumulate(thread_outflows.begin(), thread_outflows.end(), 0.0);
++  out_flow_ += image_outflow;
++  image_out_flow_ += image_outflow;
+ }
+ 
+ void
+@@ -2497,6 +2568,14 @@ UncollidedProblem::BuildVolumetricSources()
+     }
+   const Vector3 box_lower(image_lower[0], image_lower[1], image_lower[2]);
+   const Vector3 box_upper(image_upper[0], image_upper[1], image_upper[2]);
++  vol_study_box_lower = image_lower;
++  vol_study_box_upper = image_upper;
++  if (vol_study_alpha != 1.25 or vol_study_box != 0 or vol_study_stats or vol_study_qp_file)
++    log.Log() << "STUDY volumetric sources: alpha = " << vol_study_alpha << ", box test = "
++              << vol_study_box << ", statistics = " << vol_study_stats << ", point file = "
++              << (vol_study_qp_file ? vol_study_qp_file : "none") << ", box of the images ["
++              << image_lower[0] << ", " << image_upper[0] << "] x [" << image_lower[1] << ", "
++              << image_upper[1] << "] x [" << image_lower[2] << ", " << image_upper[2] << "]";
+   volumetric_source_center_ = 0.5 * (box_lower + box_upper);
+   // A little larger, so that a ray that grazes the box still reaches its far side.
+   volumetric_source_radius_ = 0.5 * (box_upper - box_lower).Norm() * (1.0 + 1.0e-9);
+@@ -2537,7 +2616,7 @@ UncollidedProblem::VolumetricDirections(const Vector3& point,
+   const double distance = to_center.Norm();
+   const double radius = volumetric_source_radius_;
+   // Within this multiple of the radius the cone of the bounding sphere is too wide to pay.
+-  constexpr double near_factor = 1.25;
++  const double near_factor = vol_study_alpha;
+   const bool near = distance <= near_factor * radius;
+ 
+   // Axis and frame of the polar angle: the z axis near the sources, the direction to the centre
+@@ -2571,11 +2650,52 @@ UncollidedProblem::VolumetricDirections(const Vector3& point,
+       // Distance to the far side of the bounding sphere along the ray, if the ray meets it.
+       const double along = toward.Dot(to_center);
+       const double discriminant = radius * radius - (distance * distance - along * along);
++      if (vol_study_stats)
++        ++vol_study_generated;
+       if (discriminant <= 0.0)
++      {
++        if (vol_study_stats)
++          ++vol_study_missed_sphere;
+         continue;
+-      const double length = along + std::sqrt(discriminant);
++      }
++      double length = along + std::sqrt(discriminant);
+       if (length <= 0.0)
++      {
++        if (vol_study_stats)
++          ++vol_study_missed_sphere;
+         continue;
++      }
++      if (vol_study_box != 0 or vol_study_stats)
++      {
++        // The ray point + t toward, 0 <= t <= length, against the box of the emitting cells and
++        // their images, made larger by 1e-9 of the radius so that a grazing ray is kept.
++        const double margin = 1.0e-9 * radius;
++        const std::array<double, 3> origin = {point.x, point.y, point.z};
++        const std::array<double, 3> way = {toward.x, toward.y, toward.z};
++        double enter = 0.0, leave = length;
++        bool hit = true;
++        for (size_t d = 0; d < 3 and hit; ++d)
++        {
++          const double lower = vol_study_box_lower[d] - margin;
++          const double upper = vol_study_box_upper[d] + margin;
++          if (way[d] == 0.0)
++            hit = origin[d] >= lower and origin[d] <= upper;
++          else
++          {
++            const double t0 = (lower - origin[d]) / way[d];
++            const double t1 = (upper - origin[d]) / way[d];
++            enter = std::max(enter, std::min(t0, t1));
++            leave = std::min(leave, std::max(t0, t1));
++            hit = enter <= leave;
++          }
++        }
++        if (vol_study_stats)
++          ++(hit ? vol_study_hit_box : vol_study_missed_box);
++        if (vol_study_box != 0 and not hit)
++          continue;
++        if (vol_study_box == 2)
++          length = std::min(length, leave);
++      }
+       directions.push_back(-1.0 * toward);
+       weights.push_back(polar_weights[i] * half_width * azimuthal_weight);
+       lengths.push_back(length);
+@@ -2757,6 +2877,8 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+       std::vector<double> lengths;
+       std::vector<double> psi(num_groups_, 0.0);
+       std::vector<std::uint32_t> excluded;
++      std::array<VolStudyCounts, vol_study_regions> study_local;
++      std::vector<double> study_records;
+       for (size_t cell_index = next_cell.fetch_add(1); cell_index < num_cells;
+            cell_index = next_cell.fetch_add(1))
+       {
+@@ -2779,6 +2901,25 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+         for (const auto& qp : fe_vol_data.GetQuadraturePointIndices())
+         {
+           const auto& qp_xyz = fe_vol_data.QPointXYZ(qp);
++          const bool study_point = vol_study_stats or vol_study_qp_file != nullptr;
++          size_t study_region = 0;
++          double study_ratio = 0.0, study_flux = 0.0;
++          std::uint64_t study_nonzero = 0;
++          HullTraceCounters study_before;
++          std::chrono::steady_clock::time_point study_start;
++          if (study_point)
++          {
++            study_ratio = (volumetric_source_center_ - qp_xyz).Norm() / volumetric_source_radius_;
++            study_region = study_ratio <= 1.0    ? 0
++                           : study_ratio <= 1.05 ? 1
++                           : study_ratio <= 1.10 ? 2
++                           : study_ratio <= 1.25 ? 3
++                                                 : 4;
++            vol_study_generated = vol_study_missed_sphere = 0;
++            vol_study_missed_box = vol_study_hit_box = 0;
++            study_before = ThreadHullStatistics().counters;
++            study_start = std::chrono::steady_clock::now();
++          }
+           VolumetricDirections(qp_xyz, directions, weights, lengths);
+           for (size_t d = 0; d < directions.size(); ++d)
+           {
+@@ -2789,6 +2930,12 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+                                material,
+                                hull_reflecting_triangles_,
+                                psi);
++            if (study_point)
++            {
++              study_flux += weights[d] * psi[0];
++              if (psi[0] != 0.0)
++                ++study_nonzero;
++            }
+             const Vector3& omega = directions[d];
+             const double theta = std::acos(std::clamp(omega.z, -1.0, 1.0));
+             const double varphi = std::atan2(omega.y, omega.x);
+@@ -2812,6 +2959,32 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+               }
+             }
+           }
++          if (study_point)
++          {
++            const auto study_end = std::chrono::steady_clock::now();
++            const HullTraceCounters& after = ThreadHullStatistics().counters;
++            auto& counts = study_local[study_region];
++            ++counts.points;
++            counts.generated += vol_study_generated;
++            counts.missed_sphere += vol_study_missed_sphere;
++            counts.missed_box += vol_study_missed_box;
++            counts.hit_box += vol_study_hit_box;
++            counts.traced += directions.size();
++            counts.nonzero += study_nonzero;
++            counts.segments += after.segments - study_before.segments;
++            counts.box_tests += after.box_tests - study_before.box_tests;
++            counts.triangle_tests += after.triangle_tests - study_before.triangle_tests;
++            counts.nanoseconds += static_cast<std::uint64_t>(
++              std::chrono::duration_cast<std::chrono::nanoseconds>(study_end - study_start)
++                .count());
++            if (vol_study_qp_file != nullptr and study_ratio <= 2.5)
++              study_records.insert(study_records.end(),
++                                   {qp_xyz.x, qp_xyz.y, qp_xyz.z, study_flux,
++                                    static_cast<double>(directions.size()),
++                                    static_cast<double>(study_nonzero),
++                                    static_cast<double>(cell.global_id),
++                                    fe_vol_data.JxW(qp)});
++          }
+         }
+ 
+         double volume = 0.0;
+@@ -2857,6 +3030,16 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+                            hull_reflecting_triangles_.begin(),
+                            hull_reflecting_triangles_.end(),
+                            std::back_inserter(excluded));
++            HullTraceCounters study_before;
++            std::chrono::steady_clock::time_point study_start;
++            if (vol_study_stats)
++            {
++              vol_study_generated = vol_study_missed_sphere = 0;
++              vol_study_missed_box = vol_study_hit_box = 0;
++              study_before = ThreadHullStatistics().counters;
++              study_start = std::chrono::steady_clock::now();
++            }
++            std::uint64_t study_traced = 0, study_nonzero = 0;
+             VolumetricDirections(qp_xyz, directions, weights, lengths);
+             for (size_t d = 0; d < directions.size(); ++d)
+             {
+@@ -2865,9 +3048,31 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+                 continue;
+               TraceVolumetricRay(
+                 cell, qp_xyz, -1.0 * directions[d], lengths[d], material, excluded, psi);
++              ++study_traced;
++              if (psi[0] != 0.0)
++                ++study_nonzero;
+               for (size_t g = 0; g < num_groups_; ++g)
+                 cell_outflow[cell_index] += weights[d] * cosine * psi[g] * fe_srf_data.JxW(qp);
+             }
++            if (vol_study_stats)
++            {
++              const auto study_end = std::chrono::steady_clock::now();
++              const HullTraceCounters& after = ThreadHullStatistics().counters;
++              auto& counts = study_local[5];
++              ++counts.points;
++              counts.generated += vol_study_generated;
++              counts.missed_sphere += vol_study_missed_sphere;
++              counts.missed_box += vol_study_missed_box;
++              counts.hit_box += vol_study_hit_box;
++              counts.traced += study_traced;
++              counts.nonzero += study_nonzero;
++              counts.segments += after.segments - study_before.segments;
++              counts.box_tests += after.box_tests - study_before.box_tests;
++              counts.triangle_tests += after.triangle_tests - study_before.triangle_tests;
++              counts.nanoseconds += static_cast<std::uint64_t>(
++                std::chrono::duration_cast<std::chrono::nanoseconds>(study_end - study_start)
++                  .count());
++            }
+           }
+         }
+ 
+@@ -2897,6 +3102,28 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+             }
+         }
+       }
++      if (vol_study_stats or vol_study_qp_file != nullptr)
++      {
++        std::scoped_lock lock(vol_study_mutex);
++        for (size_t r = 0; r < vol_study_regions; ++r)
++        {
++          auto& total = vol_study_counts[r];
++          const auto& mine = study_local[r];
++          total.points += mine.points;
++          total.generated += mine.generated;
++          total.missed_sphere += mine.missed_sphere;
++          total.missed_box += mine.missed_box;
++          total.hit_box += mine.hit_box;
++          total.traced += mine.traced;
++          total.nonzero += mine.nonzero;
++          total.segments += mine.segments;
++          total.box_tests += mine.box_tests;
++          total.triangle_tests += mine.triangle_tests;
++          total.nanoseconds += mine.nanoseconds;
++        }
++        vol_study_qp_records.insert(
++          vol_study_qp_records.end(), study_records.begin(), study_records.end());
++      }
+       FlushHullThreadStatistics();
+     }
+     catch (...)
+@@ -2909,6 +3136,7 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+     }
+   };
+ 
++  const auto study_function_start = std::chrono::steady_clock::now();
+   WorkerThreads workers(num_threads > 0 ? num_threads - 1 : 0);
+   for (size_t thread_id = 1; thread_id < num_threads; ++thread_id)
+     workers.Launch(ProjectCells, thread_id);
+@@ -2917,6 +3145,37 @@ UncollidedProblem::ProjectVolumetricSources(const unsigned int progress_interval
+   if (worker_exception)
+     std::rethrow_exception(worker_exception);
+ 
++  // STUDY: the time of this rank in the projection, always; the counts when asked for. One line
++  // per rank and region, written by the rank itself.
++  {
++    const double local_seconds =
++      std::chrono::duration<double>(std::chrono::steady_clock::now() - study_function_start)
++        .count();
++    log.LogAll() << std::fixed << std::setprecision(6) << "STUDY vol rank "
++                 << opensn::mpi_comm.rank() << " cells " << num_cells << " local seconds "
++                 << local_seconds;
++    if (vol_study_stats)
++      for (size_t r = 0; r < vol_study_regions; ++r)
++      {
++        const auto& c = vol_study_counts[r];
++        log.LogAll() << "STUDY vol rank " << opensn::mpi_comm.rank() << " region " << r
++                     << " points " << c.points << " generated " << c.generated
++                     << " missed_sphere " << c.missed_sphere << " missed_box " << c.missed_box
++                     << " hit_box " << c.hit_box << " traced " << c.traced << " nonzero "
++                     << c.nonzero << " segments " << c.segments << " box_tests " << c.box_tests
++                     << " triangle_tests " << c.triangle_tests << " nanoseconds "
++                     << c.nanoseconds;
++      }
++    if (vol_study_qp_file != nullptr)
++    {
++      std::ofstream file(std::string(vol_study_qp_file) + "." +
++                           std::to_string(opensn::mpi_comm.rank()),
++                         std::ios::binary);
++      file.write(reinterpret_cast<const char*>(vol_study_qp_records.data()),
++                 static_cast<std::streamsize>(vol_study_qp_records.size() * sizeof(double)));
++    }
++  }
++
+   const double production = std::accumulate(cell_production.begin(), cell_production.end(), 0.0);
+   production_ += production;
+   source_strength_ += production;
+@@ -3376,6 +3635,81 @@ UncollidedProblem::CorrectRayTracedCells(const SourcePoint& source_point,
+           if (face_orientations[k] == FOINCOMING and face_neighbor_cells[k] != no_cell)
+             ++pending_inflows[n];
+ 
++      // DIAGNOSTIC (not upstream, 2026-12-19): the balance of each ray-traced cell before any
++      // correction, R = source + leakage in - leakage out - sigma_t * integral of the projected
++      // flux, with the uncorrected leakage of the upwind cell through each incoming face. At
++      // this point no leakage has been scaled yet.
++      for (size_t g = 0; g < num_owned_groups; ++g)
++      {
++        double max_abs = 0.0, max_rel = 0.0, sum = 0.0, sum_abs = 0.0, entering_total = 0.0;
++        std::uint64_t max_abs_cell = 0, max_rel_cell = 0;
++        size_t above_1_percent = 0, above_10_percent = 0;
++        // DIAGNOSTIC (2026-12-20): with OPENSN_DIAG_RESIDUAL_FILE set, the terms of every cell
++        // are written as records of one uint64 (global id) and five doubles (source emitted
++        // into the cell, incoming leakage, outgoing leakage, collision rate, residual).
++        std::ofstream residual_file;
++        if (const char* residual_name = std::getenv("OPENSN_DIAG_RESIDUAL_FILE"))
++          residual_file.open(std::string(residual_name) + (g == 0 ? "" : "." + std::to_string(g)),
++                             std::ios::binary);
++        for (size_t n = 0; n < total_cells; ++n)
++        {
++          const size_t cell_num_faces = face_begin[n + 1] - face_begin[n];
++          const double* const values = cell_values[n];
++          const double* const per_group = values + cell_num_faces * num_owned_groups;
++          double entering = per_group[2 * num_owned_groups + g];
++          double leaving = 0.0;
++          for (size_t f = 0; f < cell_num_faces; ++f)
++          {
++            const size_t k = face_begin[n] + f;
++            if (face_orientations[k] == FOOUTGOING)
++              leaving += values[f * num_owned_groups + g];
++            else if (face_orientations[k] == FOINCOMING and face_neighbor_cells[k] != no_cell)
++              entering +=
++                cell_values[face_neighbor_cells[k]][face_neighbor_faces[k] * num_owned_groups + g];
++          }
++          const double removal = per_group[num_owned_groups + g] * per_group[g];
++          const double residual = entering - leaving - removal;
++          if (residual_file.is_open())
++          {
++            const std::uint64_t id = global_ids[n];
++            const double cell_source = per_group[2 * num_owned_groups + g];
++            const double record[5] = {cell_source, entering - cell_source, leaving, removal,
++                                      residual};
++            residual_file.write(reinterpret_cast<const char*>(&id), sizeof(id));
++            residual_file.write(reinterpret_cast<const char*>(record), sizeof(record));
++          }
++          sum += residual;
++          sum_abs += std::abs(residual);
++          entering_total += per_group[2 * num_owned_groups + g];
++          if (std::abs(residual) > max_abs)
++          {
++            max_abs = std::abs(residual);
++            max_abs_cell = global_ids[n];
++          }
++          const double relative = entering > 0.0 ? std::abs(residual) / entering : 0.0;
++          if (relative > max_rel)
++          {
++            max_rel = relative;
++            max_rel_cell = global_ids[n];
++          }
++          if (relative > 0.01)
++            ++above_1_percent;
++          if (relative > 0.1)
++            ++above_10_percent;
++        }
++        log.Log() << std::setprecision(9) << std::scientific << "DIAG uncorrected cell balance, group "
++                  << first_group + g << ", " << total_cells << " cells, source strength "
++                  << source_point.strength[first_group + g] << "\n"
++                  << "DIAG  source emitted into the cells = " << entering_total << "\n"
++                  << "DIAG  largest |R| = " << max_abs << " (cell " << max_abs_cell << ")\n"
++                  << "DIAG  largest |R| over what enters the cell = " << max_rel << " (cell "
++                  << max_rel_cell << ")\n"
++                  << "DIAG  cells with |R| over what enters above 1% = " << above_1_percent
++                  << ", above 10% = " << above_10_percent << "\n"
++                  << "DIAG  sum of R = " << sum << "\n"
++                  << "DIAG  sum of |R| = " << sum_abs << "\n";
++      }
++
+       // Correct the cells from the source outward: a cell is ready once the cells upwind of it
+       // are corrected. Among the ready cells the lowest global id goes first, so that the order,
+       // and with it the round-off of the totals, does not depend on the partitioning.
+@@ -5344,7 +5678,12 @@ UncollidedProblem::FinalizeBalance(hid_t file)
+   // Every rank holds its share of the removal and of the outflow.
+   if (opensn::mpi_comm.size() > 1)
+     for (double* rate :
+-         {&production_, &source_strength_, &physical_removal_, &reflected_removal_, &out_flow_})
++         {&production_,
++          &source_strength_,
++          &physical_removal_,
++          &reflected_removal_,
++          &out_flow_,
++          &image_out_flow_})
+       opensn::mpi_comm.all_reduce(*rate, mpi::op::sum<double>());
+ 
+   // Without the correction, the removal of the projected flux can exceed the source.
+@@ -5390,6 +5729,21 @@ UncollidedProblem::FinalizeBalance(hid_t file)
+             << " Out-flow rate               = " << out_flow_ << "\n"
+             << " Balance (Production - Loss) = " << balance << "\n"
+             << " Conservation error          = " << conservation_error << "\n\n";
++  // DIAGNOSTIC (not upstream): the balance split between the physical sources and the images.
++  {
++    const double physical_outflow = out_flow_ - image_out_flow_;
++    const double through_planes = production_ - physical_removal_ - physical_outflow;
++    const double brought_back = reflected_removal_ + image_out_flow_;
++    log.Log() << std::setprecision(9) << std::scientific
++              << "DIAG physical removal = " << physical_removal_ << "\n"
++              << "DIAG physical vacuum outflow = " << physical_outflow << "\n"
++              << "DIAG image removal = " << reflected_removal_ << "\n"
++              << "DIAG image vacuum outflow = " << image_out_flow_ << "\n"
++              << "DIAG physical leakage through reflecting planes (derived) = " << through_planes
++              << "\n"
++              << "DIAG brought back by the images = " << brought_back << "\n"
++              << "DIAG leakage minus brought back = " << through_planes - brought_back << "\n";
++  }
+ 
+   // Write balance parameters to h5. The rates are the totals of all ranks on every rank.
+   WriteFileAttribute<double>(
+diff --git a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
+index 2e870f29c..28f18b621 100644
+--- a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
++++ b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
+@@ -809,6 +809,8 @@ protected:
+   double physical_removal_ = 0.;
+   double reflected_removal_ = 0.;
+   double out_flow_ = 0.;
++  /// DIAGNOSTIC: vacuum outflow of the image sources, part of out_flow_.
++  double image_out_flow_ = 0.;
+ 
+ public:
+   static InputParameters GetInputParameters();

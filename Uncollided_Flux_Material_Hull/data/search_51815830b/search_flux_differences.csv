@@ -1,0 +1,3 @@
+problem,case,other_case,largest_difference_relative_to_largest_flux
+k3_C,search_k3_C_segment_np32_nt1,search_k3_C_sd128_np32_nt1,2.053e-16
+k3_B,search_k3_B_segment_np1_nt32,search_k3_B_sd128_np1_nt32,2.053e-16

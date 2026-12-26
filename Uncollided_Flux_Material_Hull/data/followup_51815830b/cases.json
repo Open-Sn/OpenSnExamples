@@ -1,0 +1,3544 @@
+[
+ {
+  "name": "dogleg_P_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 3.530007,
+  "solver_seconds_quiet": [
+   3.591884,
+   3.530007
+  ],
+  "solver_seconds_all": [
+   3.591884,
+   3.530007
+  ],
+  "load_before_all": [
+   29.54,
+   16.88
+  ],
+  "other_processors_during_all": [
+   0.040839936454811744,
+   0.05604901087357065
+  ],
+  "started": "2026-12-24T19:24:04",
+  "flux_sha256": "ff43d3247cef662af42bac70d0c0c9997d64d92659f38c04a68ea6193cae5304",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.04,
+   "Ray tracing": 3.434,
+   "Conservation correction": 0.006,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.004,
+   "Output": 0.013
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8926,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 3.470656e-06,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.96678,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.530007,
+  "problem": "dogleg",
+  "mesh": "P",
+  "num_cells": 9024,
+  "num_nodes": 164352,
+  "cell_type": "polyhedra",
+  "negative_nodes_outside_source_region": 0,
+  "file_balance": {},
+  "relative_l2": {
+   "outside_source_region": 0.012402003683128415,
+   "duct": 0.005790711234308784,
+   "shield": 0.016041728002970265
+  },
+  "cells_by_region": {
+   "source_region": 35,
+   "duct": 453,
+   "shield": 8536
+  },
+  "cell_error_quantiles": {
+   "q05": 0.002305908040713786,
+   "q25": 0.004317267966481261,
+   "q50": 0.005581873078184474,
+   "q75": 0.011164693235549365,
+   "q95": 0.03997559404494169,
+   "q99": 0.06724720739257747
+  },
+  "cell_error_max": 0.10987635575053133,
+  "squared_error_share": {
+   "worst_1_percent": 0.8334921169176696,
+   "worst_5_percent": 0.9930526796693442,
+   "worst_10_percent": 0.9995638190226799
+  },
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.19551968126792443,
+   "max_outside_source_region_at_s": 150.0
+  }
+ },
+ {
+  "name": "dogleg_T1_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 0.279693,
+  "solver_seconds_quiet": [
+   0.279693,
+   0.282515
+  ],
+  "solver_seconds_all": [
+   0.279693,
+   0.282515
+  ],
+  "load_before_all": [
+   10.54,
+   9.08
+  ],
+  "other_processors_during_all": [
+   0.11560515987591677,
+   0.914577236078661
+  ],
+  "started": "2026-12-24T19:24:36",
+  "flux_sha256": "965ec6fb004053ffcf8bcf2a2696b1b09f774d1276647593674890aa5eaace97",
+  "phase_times": {
+   "Material hull": 0.001,
+   "Cell ordering": 0.005,
+   "Ray tracing": 0.266,
+   "Conservation correction": 0.001,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.002
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8972,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.119147e-06,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.001,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.153629,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.279693,
+  "problem": "dogleg",
+  "mesh": "T1",
+  "num_cells": 4826,
+  "num_nodes": 19304,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 552,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 4826.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039660269726,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89715312005923,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.03959852903442071,
+   "duct": 0.0175732740982457,
+   "shield": 0.05149619205538636
+  },
+  "cells_by_region": {
+   "source_region": 86,
+   "duct": 813,
+   "shield": 3927
+  },
+  "cell_error_quantiles": {
+   "q05": 0.004037968585589496,
+   "q25": 0.01790936353516518,
+   "q50": 0.03229719120368014,
+   "q75": 0.05920363191817618,
+   "q95": 0.1569198867957344,
+   "q99": 0.22452514930694867
+  },
+  "cell_error_max": 0.3376312065383194,
+  "squared_error_share": {
+   "worst_1_percent": 0.5767154747476579,
+   "worst_5_percent": 0.9389498450026946,
+   "worst_10_percent": 0.9947412661983869
+  },
+  "mean_edge": 8.022465508468505,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.25355292753034975,
+   "max_outside_source_region_at_s": 142.5
+  }
+ },
+ {
+  "name": "dogleg_T2_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 0.809625,
+  "solver_seconds_quiet": [
+   0.809625,
+   0.817024
+  ],
+  "solver_seconds_all": [
+   0.809625,
+   0.817024
+  ],
+  "load_before_all": [
+   8.35,
+   7.14
+  ],
+  "other_processors_during_all": [
+   0.03486010340542563,
+   0.03622608855287745
+  ],
+  "started": "2026-12-24T19:24:50",
+  "flux_sha256": "d572875fb9d7a91d5fa47863eaad10eb17e2c8639d7a173e457c4b92d410f9a0",
+  "phase_times": {
+   "Material hull": 0.004,
+   "Cell ordering": 0.015,
+   "Ray tracing": 0.767,
+   "Conservation correction": 0.004,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.002,
+   "Output": 0.005
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8957,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 3.186164e-07,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.004,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 0.261534,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.809625,
+  "problem": "dogleg",
+  "mesh": "T2",
+  "num_cells": 13909,
+  "num_nodes": 55636,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 596,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 13909.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039602679396,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89572111569095,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.030675114216237313,
+   "duct": 0.00612841831007701,
+   "shield": 0.041455350872841495
+  },
+  "cells_by_region": {
+   "source_region": 154,
+   "duct": 3457,
+   "shield": 10298
+  },
+  "cell_error_quantiles": {
+   "q05": 0.0010272972750270176,
+   "q25": 0.006613619791304688,
+   "q50": 0.015609613593183984,
+   "q75": 0.03135586535192343,
+   "q95": 0.09138194587399008,
+   "q99": 0.14954955950830917
+  },
+  "cell_error_max": 0.23750215598623534,
+  "squared_error_share": {
+   "worst_1_percent": 0.7848240835661091,
+   "worst_5_percent": 0.9816148380041844,
+   "worst_10_percent": 0.9984758023287992
+  },
+  "mean_edge": 5.351981256487728,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.16612544303046756,
+   "max_outside_source_region_at_s": 105.0
+  }
+ },
+ {
+  "name": "dogleg_T3r_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 55.588418,
+  "solver_seconds_quiet": [
+   55.730556,
+   55.588418
+  ],
+  "solver_seconds_all": [
+   55.730556,
+   55.588418
+  ],
+  "load_before_all": [
+   6.11,
+   1.86
+  ],
+  "other_processors_during_all": [
+   0.05031515442654737,
+   0.24668461661783705
+  ],
+  "started": "2026-12-24T19:26:57",
+  "flux_sha256": "3be26a59dcfef72cc60c3b6cde5f61c1fdb9dbdd0df99562cb3fb2f2746e8491",
+  "phase_times": {
+   "Material hull": 0.251,
+   "Cell ordering": 1.547,
+   "Ray tracing": 52.163,
+   "Conservation correction": 0.258,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.396,
+   "Output": 0.07
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -4.945867e-08,
+  "hull_triangles": 71376,
+  "hull_build_seconds": 0.251,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 10.5661,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 55.588418,
+  "problem": "dogleg",
+  "mesh": "T3r",
+  "num_cells": 890176,
+  "num_nodes": 3560704,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 6,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 890176.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039617425505,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.8960877161233,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.0031351939697119116,
+   "duct": 0.0004752172344695797,
+   "shield": 0.004253894411836831
+  },
+  "cells_by_region": {
+   "source_region": 9856,
+   "duct": 221248,
+   "shield": 659072
+  },
+  "cell_error_quantiles": {
+   "q05": 6.298949317034973e-05,
+   "q25": 0.0003785023455275953,
+   "q50": 0.0009225764319222059,
+   "q75": 0.0019745864598781967,
+   "q95": 0.008967622157298058,
+   "q99": 0.022677380447146477
+  },
+  "cell_error_max": 0.09406521824290014,
+  "squared_error_share": {
+   "worst_1_percent": 0.874182846859496,
+   "worst_5_percent": 0.9919205607561007,
+   "worst_10_percent": 0.9993658478859381
+  },
+  "mean_edge": 1.337995314121932,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null
+ },
+ {
+  "name": "dogleg_T3_U_np2_nt1",
+  "set": "followup",
+  "ranks": 2,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 3.731273,
+  "solver_seconds_quiet": [
+   3.731273,
+   3.763239
+  ],
+  "solver_seconds_all": [
+   3.731273,
+   3.763239
+  ],
+  "load_before_all": [
+   1.1,
+   1.14
+  ],
+  "other_processors_during_all": [
+   0.07637993904594548,
+   0.5809871168017071
+  ],
+  "started": "2026-12-24T19:28:42",
+  "flux_sha256": "fe0d6c3a76b2a611fa5a35f617b6aab4d31bbbbf5b7d1ddc615fe713ddbcf89b",
+  "phase_times": {
+   "Material hull": 0.019,
+   "Cell ordering": 0.144,
+   "Ray tracing": 2.88,
+   "Conservation correction": 0.02,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.03,
+   "Output": 0.002
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8962,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.246865e-07,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.019,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.59239,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 3.731273,
+  "problem": "dogleg",
+  "mesh": "T3",
+  "num_cells": 111272,
+  "num_nodes": 445088,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 172,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 111272.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039607895441,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89616389694314,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.010445595524506022,
+   "duct": 0.0017531743461323807,
+   "shield": 0.01415557141394944
+  },
+  "cells_by_region": {
+   "source_region": 1232,
+   "duct": 27656,
+   "shield": 82384
+  },
+  "cell_error_quantiles": {
+   "q05": 0.000257245721101057,
+   "q25": 0.0015850323021751511,
+   "q50": 0.0038661456018641805,
+   "q75": 0.008306455721245467,
+   "q95": 0.031791929595213084,
+   "q99": 0.064333921728756
+  },
+  "cell_error_max": 0.18216050865464664,
+  "squared_error_share": {
+   "worst_1_percent": 0.8340111312221554,
+   "worst_5_percent": 0.988530502816024,
+   "worst_10_percent": 0.9990610224098125
+  },
+  "mean_edge": 2.675990628243864,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null
+ },
+ {
+  "name": "dogleg_T3_U_np8_nt1",
+  "set": "followup",
+  "ranks": 8,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 1.215319,
+  "solver_seconds_quiet": [
+   1.219576,
+   1.215319
+  ],
+  "solver_seconds_all": [
+   1.219576,
+   1.215319
+  ],
+  "load_before_all": [
+   1.11,
+   1.01
+  ],
+  "other_processors_during_all": [
+   0.0827460854187884,
+   0.1321607521263823
+  ],
+  "started": "2026-12-24T19:29:17",
+  "flux_sha256": "fe0d6c3a76b2a611fa5a35f617b6aab4d31bbbbf5b7d1ddc615fe713ddbcf89b",
+  "phase_times": {
+   "Material hull": 0.011,
+   "Cell ordering": 0.039,
+   "Ray tracing": 0.886,
+   "Conservation correction": 0.005,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.003,
+   "Output": 0.002
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8962,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.246865e-07,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.011,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 2.47795,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.215319,
+  "problem": "dogleg",
+  "mesh": "T3",
+  "num_cells": 111272,
+  "num_nodes": 445088,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 172,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 111272.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039607895441,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89616389694314,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.010445595524506022,
+   "duct": 0.0017531743461323807,
+   "shield": 0.01415557141394944
+  },
+  "cells_by_region": {
+   "source_region": 1232,
+   "duct": 27656,
+   "shield": 82384
+  },
+  "cell_error_quantiles": {
+   "q05": 0.000257245721101057,
+   "q25": 0.0015850323021751511,
+   "q50": 0.0038661456018641805,
+   "q75": 0.008306455721245467,
+   "q95": 0.031791929595213084,
+   "q99": 0.064333921728756
+  },
+  "cell_error_max": 0.18216050865464664,
+  "squared_error_share": {
+   "worst_1_percent": 0.8340111312221554,
+   "worst_5_percent": 0.988530502816024,
+   "worst_10_percent": 0.9990610224098125
+  },
+  "mean_edge": 2.675990628243864,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null
+ },
+ {
+  "name": "dogleg_T3_U_np4_nt1",
+  "set": "followup",
+  "ranks": 4,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 1.981411,
+  "solver_seconds_quiet": [
+   2.010797,
+   1.981411
+  ],
+  "solver_seconds_all": [
+   2.010797,
+   1.981411
+  ],
+  "load_before_all": [
+   1.45,
+   1.69
+  ],
+  "other_processors_during_all": [
+   0.13801650532311283,
+   0.24955741945990492
+  ],
+  "started": "2026-12-24T19:29:43",
+  "flux_sha256": "fe0d6c3a76b2a611fa5a35f617b6aab4d31bbbbf5b7d1ddc615fe713ddbcf89b",
+  "phase_times": {
+   "Material hull": 0.014,
+   "Cell ordering": 0.073,
+   "Ray tracing": 1.651,
+   "Conservation correction": 0.01,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.015,
+   "Output": 0.002
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8962,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.246865e-07,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.013,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.91626,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.981411,
+  "problem": "dogleg",
+  "mesh": "T3",
+  "num_cells": 111272,
+  "num_nodes": 445088,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 172,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 111272.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039607895441,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89616389694314,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.010445595524506022,
+   "duct": 0.0017531743461323807,
+   "shield": 0.01415557141394944
+  },
+  "cells_by_region": {
+   "source_region": 1232,
+   "duct": 27656,
+   "shield": 82384
+  },
+  "cell_error_quantiles": {
+   "q05": 0.000257245721101057,
+   "q25": 0.0015850323021751511,
+   "q50": 0.0038661456018641805,
+   "q75": 0.008306455721245467,
+   "q95": 0.031791929595213084,
+   "q99": 0.064333921728756
+  },
+  "cell_error_max": 0.18216050865464664,
+  "squared_error_share": {
+   "worst_1_percent": 0.8340111312221554,
+   "worst_5_percent": 0.988530502816024,
+   "worst_10_percent": 0.9990610224098125
+  },
+  "mean_edge": 2.675990628243864,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null
+ },
+ {
+  "name": "dogleg_T1_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 0.040117,
+  "solver_seconds_quiet": [
+   0.040117,
+   0.041629
+  ],
+  "solver_seconds_all": [
+   0.040117,
+   0.041629
+  ],
+  "load_before_all": [
+   2.03,
+   1.87
+  ],
+  "other_processors_during_all": [
+   0.2982115590118725,
+   0.39728601815423953
+  ],
+  "started": "2026-12-24T19:30:00",
+  "flux_sha256": "965ec6fb004053ffcf8bcf2a2696b1b09f774d1276647593674890aa5eaace97",
+  "phase_times": {
+   "Material hull": 0.002,
+   "Cell ordering": 0.0,
+   "Ray tracing": 0.022,
+   "Conservation correction": 0.0,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8972,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.119147e-06,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.002,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.4942,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.040117,
+  "problem": "dogleg",
+  "mesh": "T1",
+  "num_cells": 4826,
+  "num_nodes": 19304,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 552,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 4826.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039660269726,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89715312005923,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.03959852903442071,
+   "duct": 0.0175732740982457,
+   "shield": 0.05149619205538636
+  },
+  "cells_by_region": {
+   "source_region": 86,
+   "duct": 813,
+   "shield": 3927
+  },
+  "cell_error_quantiles": {
+   "q05": 0.004037968585589496,
+   "q25": 0.01790936353516518,
+   "q50": 0.03229719120368014,
+   "q75": 0.05920363191817618,
+   "q95": 0.1569198867957344,
+   "q99": 0.22452514930694867
+  },
+  "cell_error_max": 0.3376312065383194,
+  "squared_error_share": {
+   "worst_1_percent": 0.5767154747476579,
+   "worst_5_percent": 0.9389498450026946,
+   "worst_10_percent": 0.9947412661983869
+  },
+  "mean_edge": 8.022465508468505,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.25355292753034975,
+   "max_outside_source_region_at_s": 142.5
+  }
+ },
+ {
+  "name": "dogleg_T1_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.043258,
+  "solver_seconds_quiet": [
+   0.044814,
+   0.043258
+  ],
+  "solver_seconds_all": [
+   0.044814,
+   0.043258
+  ],
+  "load_before_all": [
+   1.72,
+   1.58
+  ],
+  "other_processors_during_all": [
+   0.30454610573877827,
+   0.3102642946550857
+  ],
+  "started": "2026-12-24T19:30:16",
+  "flux_sha256": "2ec3f85285c192e7c4de27524695b98345a0c188691d089811d46188b1326c01",
+  "phase_times": {
+   "Material hull": 0.002,
+   "Cell ordering": 0.0,
+   "Ray tracing": 0.022,
+   "Conservation correction": 0.003,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9671572,
+  "alpha_max": 1.028264,
+  "max_cell_residual_logged": 3.825918e-16,
+  "removal_rate": 124.8961,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.1039,
+  "conservation_error": 0.0,
+  "hull_triangles": 1960,
+  "hull_build_seconds": 0.002,
+  "traced_cells": 4826,
+  "cells_corrected_above_1_percent": 63,
+  "exact_neighbor_cells": 21,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.49052,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.043258,
+  "problem": "dogleg",
+  "mesh": "T1",
+  "num_cells": 4826,
+  "num_nodes": 19304,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 552,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 4826.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1038890273607,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89611097263933,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.039599776251683254,
+   "duct": 0.017573757166999902,
+   "shield": 0.05149783469418
+  },
+  "cells_by_region": {
+   "source_region": 86,
+   "duct": 813,
+   "shield": 3927
+  },
+  "cell_error_quantiles": {
+   "q05": 0.004049046781615631,
+   "q25": 0.018018323915066033,
+   "q50": 0.03232020592631682,
+   "q75": 0.0592038838356945,
+   "q95": 0.15692016529322744,
+   "q99": 0.22436441085943767
+  },
+  "cell_error_max": 0.33798130071594185,
+  "squared_error_share": {
+   "worst_1_percent": 0.5767227976607037,
+   "worst_5_percent": 0.9389297415620154,
+   "worst_10_percent": 0.9947378430166975
+  },
+  "mean_edge": 8.022465508468505,
+  "alpha_count_above_1_percent": 63,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": 3.8259183133670127e-16,
+  "max_swept_residual": null,
+  "relative_l2_before_correction": {
+   "outside_source_region": 0.03959852903442071,
+   "duct": 0.0175732740982457,
+   "shield": 0.05149619205538636
+  },
+  "alpha_median_deviation_10_to_40_cm": 0.00011280269660352005,
+  "alpha_median_deviation_beyond_80_cm": 0.0013592268252418105,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.2565317069343711,
+   "max_outside_source_region_at_s": 142.5
+  }
+ },
+ {
+  "name": "dogleg_T2_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 0.071922,
+  "solver_seconds_quiet": [
+   0.071922,
+   0.074769
+  ],
+  "solver_seconds_all": [
+   0.071922,
+   0.074769
+  ],
+  "load_before_all": [
+   1.45,
+   1.34
+  ],
+  "other_processors_during_all": [
+   0.6925769535305842,
+   0.36619851195095443
+  ],
+  "started": "2026-12-24T19:30:21",
+  "flux_sha256": "d572875fb9d7a91d5fa47863eaad10eb17e2c8639d7a173e457c4b92d410f9a0",
+  "phase_times": {
+   "Material hull": 0.003,
+   "Cell ordering": 0.001,
+   "Ray tracing": 0.055,
+   "Conservation correction": 0.0,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8957,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 3.186164e-07,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.003,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.78415,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.071922,
+  "problem": "dogleg",
+  "mesh": "T2",
+  "num_cells": 13909,
+  "num_nodes": 55636,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 596,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 13909.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.1039602679396,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89572111569095,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.030675114216237313,
+   "duct": 0.00612841831007701,
+   "shield": 0.041455350872841495
+  },
+  "cells_by_region": {
+   "source_region": 154,
+   "duct": 3457,
+   "shield": 10298
+  },
+  "cell_error_quantiles": {
+   "q05": 0.0010272972750270176,
+   "q25": 0.006613619791304688,
+   "q50": 0.015609613593183984,
+   "q75": 0.03135586535192343,
+   "q95": 0.09138194587399008,
+   "q99": 0.14954955950830917
+  },
+  "cell_error_max": 0.23750215598623534,
+  "squared_error_share": {
+   "worst_1_percent": 0.7848240835661091,
+   "worst_5_percent": 0.9816148380041844,
+   "worst_10_percent": 0.9984758023287992
+  },
+  "mean_edge": 5.351981256487728,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.16612544303046756,
+   "max_outside_source_region_at_s": 105.0
+  }
+ },
+ {
+  "name": "dogleg_T2_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.081372,
+  "solver_seconds_quiet": [
+   0.081372,
+   0.082304
+  ],
+  "solver_seconds_all": [
+   0.081372,
+   0.082304
+  ],
+  "load_before_all": [
+   1.23,
+   1.11
+  ],
+  "other_processors_during_all": [
+   0.2720072975183937,
+   0.238067652446328
+  ],
+  "started": "2026-12-24T19:30:33",
+  "flux_sha256": "087ccd4f5ac204436738868b94ca011414ca0afebad0eaae6dad5fb2d8a339d5",
+  "phase_times": {
+   "Material hull": 0.003,
+   "Cell ordering": 0.001,
+   "Ray tracing": 0.056,
+   "Conservation correction": 0.009,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9723792,
+  "alpha_max": 1.019488,
+  "max_cell_residual_logged": 4.129666e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 0.0,
+  "hull_triangles": 4461,
+  "hull_build_seconds": 0.003,
+  "traced_cells": 13909,
+  "cells_corrected_above_1_percent": 47,
+  "exact_neighbor_cells": 16,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 3.79051,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.081372,
+  "problem": "dogleg",
+  "mesh": "T2",
+  "num_cells": 13909,
+  "num_nodes": 55636,
+  "cell_type": "tetrahedra",
+  "negative_nodes_outside_source_region": 596,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 13909.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 875.104026603415,
+   "production": 1000.0,
+   "reflecting boundary count": 0.0,
+   "removal": 124.89597339658498,
+   "source strength": 1000.0
+  },
+  "relative_l2": {
+   "outside_source_region": 0.030676000516070376,
+   "duct": 0.006128562339638437,
+   "shield": 0.04145655285140101
+  },
+  "cells_by_region": {
+   "source_region": 154,
+   "duct": 3457,
+   "shield": 10298
+  },
+  "cell_error_quantiles": {
+   "q05": 0.0011138984849825787,
+   "q25": 0.006658683089179242,
+   "q50": 0.01565302959892787,
+   "q75": 0.03138471108713002,
+   "q95": 0.09135635691655151,
+   "q99": 0.15015425267589055
+  },
+  "cell_error_max": 0.237500424007734,
+  "squared_error_share": {
+   "worst_1_percent": 0.7848005186980941,
+   "worst_5_percent": 0.9816092593140089,
+   "worst_10_percent": 0.9984746690568772
+  },
+  "mean_edge": 5.351981256487728,
+  "alpha_count_above_1_percent": 47,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": 4.1296663968066526e-16,
+  "max_swept_residual": null,
+  "relative_l2_before_correction": {
+   "outside_source_region": 0.030675114216237313,
+   "duct": 0.00612841831007701,
+   "shield": 0.041455350872841495
+  },
+  "alpha_median_deviation_10_to_40_cm": 3.1336630806899635e-05,
+  "alpha_median_deviation_beyond_80_cm": 0.0005817619816689268,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.1648042080743317,
+   "max_outside_source_region_at_s": 105.0
+  }
+ },
+ {
+  "name": "dogleg_P_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 0.243754,
+  "solver_seconds_quiet": [
+   0.248632,
+   0.243754
+  ],
+  "solver_seconds_all": [
+   0.248632,
+   0.243754
+  ],
+  "load_before_all": [
+   1.02,
+   0.94
+  ],
+  "other_processors_during_all": [
+   0.3292553882381735,
+   0.31235675870692636
+  ],
+  "started": "2026-12-24T19:30:52",
+  "flux_sha256": "ff43d3247cef662af42bac70d0c0c9997d64d92659f38c04a68ea6193cae5304",
+  "phase_times": {
+   "Material hull": 0.012,
+   "Cell ordering": 0.003,
+   "Ray tracing": 0.165,
+   "Conservation correction": 0.0,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.005
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 124.8926,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": 3.470656e-06,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.012,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 7.3337,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.243754,
+  "problem": "dogleg",
+  "mesh": "P",
+  "num_cells": 9024,
+  "num_nodes": 164352,
+  "cell_type": "polyhedra",
+  "negative_nodes_outside_source_region": 0,
+  "file_balance": {},
+  "relative_l2": {
+   "outside_source_region": 0.012402003683128415,
+   "duct": 0.005790711234308784,
+   "shield": 0.016041728002970265
+  },
+  "cells_by_region": {
+   "source_region": 35,
+   "duct": 453,
+   "shield": 8536
+  },
+  "cell_error_quantiles": {
+   "q05": 0.002305908040713786,
+   "q25": 0.004317267966481261,
+   "q50": 0.005581873078184474,
+   "q75": 0.011164693235549365,
+   "q95": 0.03997559404494169,
+   "q99": 0.06724720739257747
+  },
+  "cell_error_max": 0.10987635575053133,
+  "squared_error_share": {
+   "worst_1_percent": 0.8334921169176696,
+   "worst_5_percent": 0.9930526796693442,
+   "worst_10_percent": 0.9995638190226799
+  },
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.19551968126792443,
+   "max_outside_source_region_at_s": 150.0
+  }
+ },
+ {
+  "name": "dogleg_P_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 0.252326,
+  "solver_seconds_quiet": [
+   0.252326,
+   0.264236
+  ],
+  "solver_seconds_all": [
+   0.252326,
+   0.264236
+  ],
+  "load_before_all": [
+   3.23,
+   2.97
+  ],
+  "other_processors_during_all": [
+   0.32472964776486024,
+   0.34401661971492825
+  ],
+  "started": "2026-12-24T19:30:59",
+  "flux_sha256": "ac239a2417d8ca80722ec5f2fced3778dbd0ed6252de59a1345ef5e85c9914e4",
+  "phase_times": {
+   "Material hull": 0.01,
+   "Cell ordering": 0.002,
+   "Ray tracing": 0.16,
+   "Conservation correction": 0.013,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.0,
+   "Output": 0.003
+  },
+  "alpha_min": 0.9973089,
+  "alpha_max": 1.001974,
+  "max_cell_residual_logged": 5.578274e-16,
+  "removal_rate": 124.896,
+  "production_rate": 1000.0,
+  "outflow_rate": 875.104,
+  "conservation_error": -1.136868e-16,
+  "hull_triangles": 21276,
+  "hull_build_seconds": 0.01,
+  "traced_cells": 9024,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 4,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 7.33623,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 0.252326,
+  "problem": "dogleg",
+  "mesh": "P",
+  "num_cells": 9024,
+  "num_nodes": 164352,
+  "cell_type": "polyhedra",
+  "negative_nodes_outside_source_region": 0,
+  "file_balance": {},
+  "relative_l2": {
+   "outside_source_region": 0.012401728470256468,
+   "duct": 0.005790901754410756,
+   "shield": 0.016041272895430704
+  },
+  "cells_by_region": {
+   "source_region": 35,
+   "duct": 453,
+   "shield": 8536
+  },
+  "cell_error_quantiles": {
+   "q05": 0.002307327931847948,
+   "q25": 0.004317513154134957,
+   "q50": 0.005583481660153368,
+   "q75": 0.01116562611534308,
+   "q95": 0.03997527820023507,
+   "q99": 0.0672443952421439
+  },
+  "cell_error_max": 0.10982992529508429,
+  "squared_error_share": {
+   "worst_1_percent": 0.8334853205165169,
+   "worst_5_percent": 0.9930513571166103,
+   "worst_10_percent": 0.9995636212493124
+  },
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": 5.578274004375112e-16,
+  "max_swept_residual": null,
+  "lineout": {
+   "max_relative_error_outside_source_region": 0.19629188128418965,
+   "max_outside_source_region_at_s": 150.0
+  }
+ },
+ {
+  "name": "chamber_h5p2_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 399.604549,
+  "solver_seconds_quiet": [
+   399.604549,
+   401.723396
+  ],
+  "solver_seconds_all": [
+   399.604549,
+   401.723396
+  ],
+  "load_before_all": [
+   4.87,
+   1.33
+  ],
+  "other_processors_during_all": [
+   0.12047832754176013,
+   0.04064008142395388
+  ],
+  "started": "2026-12-24T19:31:14",
+  "flux_sha256": "15d6409bb47344a18202c150cb9a7b3a0128d805e7e280b7f4bc329245494a52",
+  "phase_times": {
+   "Material hull": 2.676,
+   "Cell ordering": 14.272,
+   "Ray tracing": 369.674,
+   "Conservation correction": 1.672,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 2.877,
+   "Output": 0.307
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208608,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791392,
+  "conservation_error": -2.493939e-08,
+  "hull_triangles": 279621,
+  "hull_build_seconds": 2.676,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 59.5104,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 399.604549,
+  "problem": "chamber",
+  "mesh": "h5p2",
+  "cells": 5054120,
+  "cells_cut_by_a_beam_edge": 1090587,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 5054120.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.879139214878215,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086081006117569,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 987065,
+    "relative_l2": 0.003557511420051959,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 1.7620086280106876e-05,
+    "cell_error_q95": 0.00012524602665814463,
+    "cell_error_max": 0.008429731274787062,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 198404,
+    "relative_l2": 0.010006836457028882,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0062225415193649936,
+    "cell_error_q95": 0.025585510870597857,
+    "cell_error_max": 0.2339218708120718,
+    "negative_nodes": 1048
+   },
+   "shield": {
+    "cells": 695932,
+    "relative_l2": 0.058561577036187334,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.010658725795000518,
+    "cell_error_q95": 0.29612971381188374,
+    "cell_error_max": 0.8008292956170107,
+    "negative_nodes": 79866
+   },
+   "air": {
+    "cells": 3168090,
+    "relative_l2": 0.038426465811868024,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013740519503725973,
+    "cell_error_q95": 0.3066192382674833,
+    "cell_error_max": 0.7974989679076361,
+    "negative_nodes": 748273
+   },
+   "all": {
+    "cells": 5049491,
+    "relative_l2": 0.003864152974124668,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013720660453650166,
+    "cell_error_q95": 0.271795747295527,
+    "cell_error_max": 0.8008292956170107,
+    "negative_nodes": 829187
+   },
+   "all_not_cut": {
+    "cells": 3958904,
+    "relative_l2": 0.003566679225194655,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 9.70751259038237e-05,
+    "cell_error_q95": 0.012770101355726452,
+    "cell_error_max": 0.04368172017746124,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 182496,
+    "relative_l2": 0.007933261213332297,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.006189592233350018,
+    "cell_error_q95": 0.0082752795090579,
+    "cell_error_max": 0.027920920426425844,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 623663,
+    "relative_l2": 0.013040795787599558,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.009975841216079268,
+    "cell_error_q95": 0.01987789000959996,
+    "cell_error_max": 0.04368172017746124,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 2249181,
+    "relative_l2": 1.581259589348285e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 9.53790806323218e-05,
+    "cell_error_q95": 0.0002444434841769858,
+    "cell_error_max": 0.0007937483792605747,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h5p2_U_np16_nt1",
+  "set": "followup",
+  "ranks": 16,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 45.69084,
+  "solver_seconds_quiet": [
+   45.69084,
+   46.089701
+  ],
+  "solver_seconds_all": [
+   45.69084,
+   46.089701
+  ],
+  "load_before_all": [
+   0.94,
+   14.28
+  ],
+  "other_processors_during_all": [
+   0.09501470035571363,
+   0.08922946301309743
+  ],
+  "started": "2026-12-24T19:55:02",
+  "flux_sha256": "15d6409bb47344a18202c150cb9a7b3a0128d805e7e280b7f4bc329245494a52",
+  "phase_times": {
+   "Material hull": 0.369,
+   "Cell ordering": 1.643,
+   "Ray tracing": 26.33,
+   "Conservation correction": 0.132,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.208,
+   "Output": 0.034
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208608,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791392,
+  "conservation_error": -2.493941e-08,
+  "hull_triangles": 279621,
+  "hull_build_seconds": 0.369,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 69.0055,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 45.69084,
+  "problem": "chamber",
+  "mesh": "h5p2",
+  "cells": 5054120,
+  "cells_cut_by_a_beam_edge": 1090587,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 5054120.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.879139214878215,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086081006117569,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 987065,
+    "relative_l2": 0.003557511420051959,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 1.7620086280106876e-05,
+    "cell_error_q95": 0.00012524602665814463,
+    "cell_error_max": 0.008429731274787062,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 198404,
+    "relative_l2": 0.010006836457028882,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0062225415193649936,
+    "cell_error_q95": 0.025585510870597857,
+    "cell_error_max": 0.2339218708120718,
+    "negative_nodes": 1048
+   },
+   "shield": {
+    "cells": 695932,
+    "relative_l2": 0.058561577036187334,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.010658725795000518,
+    "cell_error_q95": 0.29612971381188374,
+    "cell_error_max": 0.8008292956170107,
+    "negative_nodes": 79866
+   },
+   "air": {
+    "cells": 3168090,
+    "relative_l2": 0.038426465811868024,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013740519503725973,
+    "cell_error_q95": 0.3066192382674833,
+    "cell_error_max": 0.7974989679076361,
+    "negative_nodes": 748273
+   },
+   "all": {
+    "cells": 5049491,
+    "relative_l2": 0.003864152974124668,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013720660453650166,
+    "cell_error_q95": 0.271795747295527,
+    "cell_error_max": 0.8008292956170107,
+    "negative_nodes": 829187
+   },
+   "all_not_cut": {
+    "cells": 3958904,
+    "relative_l2": 0.003566679225194655,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 9.70751259038237e-05,
+    "cell_error_q95": 0.012770101355726452,
+    "cell_error_max": 0.04368172017746124,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 182496,
+    "relative_l2": 0.007933261213332297,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.006189592233350018,
+    "cell_error_q95": 0.0082752795090579,
+    "cell_error_max": 0.027920920426425844,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 623663,
+    "relative_l2": 0.013040795787599558,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.009975841216079268,
+    "cell_error_q95": 0.01987789000959996,
+    "cell_error_max": 0.04368172017746124,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 2249181,
+    "relative_l2": 1.581259589348285e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 9.53790806323218e-05,
+    "cell_error_q95": 0.0002444434841769858,
+    "cell_error_max": 0.0007937483792605747,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 22.40901,
+  "solver_seconds_quiet": [
+   22.449389,
+   22.40901
+  ],
+  "solver_seconds_all": [
+   22.449389,
+   22.40901
+  ],
+  "load_before_all": [
+   14.66,
+   6.9
+  ],
+  "other_processors_during_all": [
+   0.05043491852660358,
+   0.03408330593234779
+  ],
+  "started": "2026-12-24T20:02:21",
+  "flux_sha256": "027ec986ce10f1ac1203f6a7b4f3749694d2c89b2bf3be12637cecdc9cd2c818",
+  "phase_times": {
+   "Material hull": 0.144,
+   "Cell ordering": 0.878,
+   "Ray tracing": 20.648,
+   "Conservation correction": 0.123,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.191,
+   "Output": 0.024
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1209311,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790696,
+  "conservation_error": -6.925628e-07,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.144,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 4.50159,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 22.40901,
+  "problem": "chamber",
+  "mesh": "h10",
+  "cells": 374528,
+  "cells_cut_by_a_beam_edge": 15813,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 374528.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8790696042319249,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12093108833086133,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 94640,
+    "relative_l2": 0.004026159944050583,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00010261011408917529,
+    "cell_error_q95": 0.001393274162938646,
+    "cell_error_max": 0.03256943727947304,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 28350,
+    "relative_l2": 0.028269738871514464,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.026023193991390164,
+    "cell_error_q95": 0.027945738447529764,
+    "cell_error_max": 0.3451676894094365,
+    "negative_nodes": 0
+   },
+   "shield": {
+    "cells": 78421,
+    "relative_l2": 0.17721170726770852,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.04062621928758084,
+    "cell_error_q95": 0.09322685928409993,
+    "cell_error_max": 0.9586770118604304,
+    "negative_nodes": 10209
+   },
+   "air": {
+    "cells": 169887,
+    "relative_l2": 0.21815356792749607,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0005784809870872288,
+    "cell_error_q95": 0.001567748176162133,
+    "cell_error_max": 1.1451783655245489,
+    "negative_nodes": 8969
+   },
+   "all": {
+    "cells": 371298,
+    "relative_l2": 0.008743590555231264,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0006364575234437604,
+    "cell_error_q95": 0.06817548521489067,
+    "cell_error_max": 1.1451783655245489,
+    "negative_nodes": 19178
+   },
+   "all_not_cut": {
+    "cells": 355485,
+    "relative_l2": 0.004137047535916029,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0006159529087008398,
+    "cell_error_q95": 0.05511869268512107,
+    "cell_error_max": 0.9303653723585938,
+    "negative_nodes": 8228
+   },
+   "wall_not_cut": {
+    "cells": 27255,
+    "relative_l2": 0.0240386954553435,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.026023065030116206,
+    "cell_error_q95": 0.027939799777891596,
+    "cell_error_max": 0.028152098094555374,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 75240,
+    "relative_l2": 0.046974129061318766,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.039827513446885815,
+    "cell_error_q95": 0.08098370811867142,
+    "cell_error_max": 0.16502750433411917,
+    "negative_nodes": 8227
+   },
+   "air_not_cut": {
+    "cells": 162113,
+    "relative_l2": 0.0006768494165872861,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0005637624054036276,
+    "cell_error_q95": 0.0011229219918198934,
+    "cell_error_max": 0.9303653723585938,
+    "negative_nodes": 1
+   }
+  }
+ },
+ {
+  "name": "chamber_h10_C_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 23.365201,
+  "solver_seconds_quiet": [
+   23.365201,
+   23.522092
+  ],
+  "solver_seconds_all": [
+   23.365201,
+   23.522092
+  ],
+  "load_before_all": [
+   3.48,
+   1.99
+  ],
+  "other_processors_during_all": [
+   0.0407880523979617,
+   0.037752119628929146
+  ],
+  "started": "2026-12-24T20:03:09",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.147,
+   "Cell ordering": 0.867,
+   "Ray tracing": 20.513,
+   "Conservation correction": 1.3,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.184,
+   "Output": 0.024
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": 2.220446e-15,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.147,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 4.56673,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 23.365201,
+  "problem": "chamber",
+  "mesh": "h10",
+  "cells": 374528,
+  "cells_cut_by_a_beam_edge": 15813,
+  "traced_cells_in_diagnostics": 374528,
+  "alpha_count_above_1_percent": 15253,
+  "alpha_count_above_1_percent_cut": 8523,
+  "alpha_count_above_10_percent": 2690,
+  "max_traced_residual": 5.336625734763517e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 374528.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8790648503758447,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12093514962415304,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 94640,
+    "relative_l2": 0.0040263596583011325,
+    "relative_l2_before_correction": 0.004026159944050583,
+    "cell_error_median": 0.00010690327040888191,
+    "cell_error_q95": 0.001716050045822431,
+    "cell_error_max": 0.03604357447371865,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 28350,
+    "relative_l2": 0.028279166820324362,
+    "relative_l2_before_correction": 0.028269738871514464,
+    "cell_error_median": 0.026022867337302785,
+    "cell_error_q95": 0.027946311438648775,
+    "cell_error_max": 0.34677093414134263,
+    "negative_nodes": 0
+   },
+   "shield": {
+    "cells": 78421,
+    "relative_l2": 0.17711962170209997,
+    "relative_l2_before_correction": 0.17721170726770852,
+    "cell_error_median": 0.04067897197083453,
+    "cell_error_q95": 0.093352751691537,
+    "cell_error_max": 0.9574240838899198,
+    "negative_nodes": 10209
+   },
+   "air": {
+    "cells": 169887,
+    "relative_l2": 0.2210041698202888,
+    "relative_l2_before_correction": 0.21815356792749607,
+    "cell_error_median": 0.0006333071028880308,
+    "cell_error_q95": 0.05100453060237072,
+    "cell_error_max": 1.5734442398713027,
+    "negative_nodes": 8969
+   },
+   "all": {
+    "cells": 371298,
+    "relative_l2": 0.00882530199175735,
+    "relative_l2_before_correction": 0.008743590555231264,
+    "cell_error_median": 0.0007087672873574192,
+    "cell_error_q95": 0.07049547729336676,
+    "cell_error_max": 1.5734442398713027,
+    "negative_nodes": 19178
+   },
+   "all_not_cut": {
+    "cells": 355485,
+    "relative_l2": 0.004139471387893545,
+    "relative_l2_before_correction": 0.004137047535916029,
+    "cell_error_median": 0.0006763767323966851,
+    "cell_error_q95": 0.05686878459039115,
+    "cell_error_max": 0.9572286568750045,
+    "negative_nodes": 8228
+   },
+   "wall_not_cut": {
+    "cells": 27255,
+    "relative_l2": 0.02403870221515028,
+    "relative_l2_before_correction": 0.0240386954553435,
+    "cell_error_median": 0.026022789126571553,
+    "cell_error_q95": 0.027940132816178822,
+    "cell_error_max": 0.028151621642876247,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 75240,
+    "relative_l2": 0.04697407949269818,
+    "relative_l2_before_correction": 0.046974129061318766,
+    "cell_error_median": 0.0398927964675408,
+    "cell_error_q95": 0.0810576896473293,
+    "cell_error_max": 0.165025074404981,
+    "negative_nodes": 8227
+   },
+   "air_not_cut": {
+    "cells": 162113,
+    "relative_l2": 0.00624384112523746,
+    "relative_l2_before_correction": 0.0006768494165872862,
+    "cell_error_median": 0.0006149490030006639,
+    "cell_error_q95": 0.006810038967579444,
+    "cell_error_max": 0.9572286568750045,
+    "negative_nodes": 1
+   }
+  }
+ },
+ {
+  "name": "chamber_h5_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 174.973609,
+  "solver_seconds_quiet": [
+   182.859962,
+   174.973609
+  ],
+  "solver_seconds_all": [
+   182.859962,
+   174.973609
+  ],
+  "load_before_all": [
+   1.42,
+   1.0
+  ],
+  "other_processors_during_all": [
+   0.03621781492311578,
+   0.03974801932640232
+  ],
+  "started": "2026-12-24T20:10:43",
+  "flux_sha256": "32c3f681af7357ffb824aca31afafe96afd3cb3f6e4f645eedeb11953d50744a",
+  "phase_times": {
+   "Material hull": 1.409,
+   "Cell ordering": 7.658,
+   "Ray tracing": 159.421,
+   "Conservation correction": 0.892,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 1.389,
+   "Output": 0.196
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208737,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791283,
+  "conservation_error": -1.989903e-06,
+  "hull_triangles": 193879,
+  "hull_build_seconds": 1.409,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 32.2731,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 174.973609,
+  "problem": "chamber",
+  "mesh": "h5",
+  "cells": 2735658,
+  "cells_cut_by_a_beam_edge": 58748,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2735658.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791283394912475,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12087365041170084,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 693476,
+    "relative_l2": 0.003538922619234597,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 2.5214832472432588e-05,
+    "cell_error_q95": 0.00016862691416228762,
+    "cell_error_max": 0.009545444542284166,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 164238,
+    "relative_l2": 0.012131850003572864,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.006270222915208818,
+    "cell_error_q95": 0.015203110481254105,
+    "cell_error_max": 0.28004521619216655,
+    "negative_nodes": 5
+   },
+   "shield": {
+    "cells": 563123,
+    "relative_l2": 0.1087828629487277,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0109680367720044,
+    "cell_error_q95": 0.021844212328169008,
+    "cell_error_max": 0.9412801849362771,
+    "negative_nodes": 9289
+   },
+   "air": {
+    "cells": 1310172,
+    "relative_l2": 0.13816481964171026,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0001366420224750816,
+    "cell_error_q95": 0.0002955704140355201,
+    "cell_error_max": 0.9943838552651068,
+    "negative_nodes": 38510
+   },
+   "all": {
+    "cells": 2731009,
+    "relative_l2": 0.006024505602008601,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00014386937334761368,
+    "cell_error_q95": 0.016274779942165515,
+    "cell_error_max": 0.9943838552651068,
+    "negative_nodes": 47804
+   },
+   "all_not_cut": {
+    "cells": 2672261,
+    "relative_l2": 0.003549135222154641,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0001419650913753219,
+    "cell_error_q95": 0.014918040874840678,
+    "cell_error_max": 0.04640338463587656,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 161529,
+    "relative_l2": 0.008056661607240922,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00626357453061058,
+    "cell_error_q95": 0.015142187781270746,
+    "cell_error_max": 0.027922051983043594,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 552108,
+    "relative_l2": 0.013356758221640968,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.01084488101672761,
+    "cell_error_q95": 0.02041133614335188,
+    "cell_error_max": 0.04640338463587656,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 1277878,
+    "relative_l2": 3.9514193030371806e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013482284684491273,
+    "cell_error_q95": 0.0002665968929936573,
+    "cell_error_max": 0.014359319424141774,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h5_C_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 185.453041,
+  "solver_seconds_quiet": [
+   185.453041,
+   185.524809
+  ],
+  "solver_seconds_all": [
+   185.453041,
+   185.524809
+  ],
+  "load_before_all": [
+   0.92,
+   0.92
+  ],
+  "other_processors_during_all": [
+   0.04613918094414802,
+   0.03947537258335023
+  ],
+  "started": "2026-12-24T20:16:29",
+  "flux_sha256": "b70b2ca30bbf8666d6ade68f479f6ad44d2a3fdb2529b95e7a8231798a2801ab",
+  "phase_times": {
+   "Material hull": 1.433,
+   "Cell ordering": 7.673,
+   "Ray tracing": 160.923,
+   "Conservation correction": 11.056,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 1.402,
+   "Output": 0.141
+  },
+  "alpha_min": 0.3761829,
+  "alpha_max": 2.340136,
+  "max_cell_residual_logged": 5.039047e-16,
+  "removal_rate": 0.1208772,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791228,
+  "conservation_error": -1.820766e-14,
+  "hull_triangles": 193879,
+  "hull_build_seconds": 1.433,
+  "traced_cells": 2735658,
+  "cells_corrected_above_1_percent": 44334,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 32.6757,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 185.453041,
+  "problem": "chamber",
+  "mesh": "h5",
+  "cells": 2735658,
+  "cells_cut_by_a_beam_edge": 58748,
+  "traced_cells_in_diagnostics": 2735658,
+  "alpha_count_above_1_percent": 44334,
+  "alpha_count_above_1_percent_cut": 28114,
+  "alpha_count_above_10_percent": 3689,
+  "max_traced_residual": 5.039046602548427e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2735658.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.879122790976666,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12087720902335222,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 693476,
+    "relative_l2": 0.0035389237981894145,
+    "relative_l2_before_correction": 0.003538922619234597,
+    "cell_error_median": 2.535337052079624e-05,
+    "cell_error_q95": 0.0001686646959684456,
+    "cell_error_max": 0.009545445127050129,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 164238,
+    "relative_l2": 0.012118968383932486,
+    "relative_l2_before_correction": 0.012131850003572864,
+    "cell_error_median": 0.006270395464290809,
+    "cell_error_q95": 0.01520351196513207,
+    "cell_error_max": 0.2781513580527135,
+    "negative_nodes": 5
+   },
+   "shield": {
+    "cells": 563123,
+    "relative_l2": 0.10878548462794943,
+    "relative_l2_before_correction": 0.1087828629487277,
+    "cell_error_median": 0.010988491130183948,
+    "cell_error_q95": 0.02194501907067382,
+    "cell_error_max": 0.9412301646763732,
+    "negative_nodes": 9289
+   },
+   "air": {
+    "cells": 1310172,
+    "relative_l2": 0.13944590627481965,
+    "relative_l2_before_correction": 0.13816481964171026,
+    "cell_error_median": 0.00014701637058173154,
+    "cell_error_q95": 0.0036470409593360943,
+    "cell_error_max": 1.2296153616225722,
+    "negative_nodes": 38510
+   },
+   "all": {
+    "cells": 2731009,
+    "relative_l2": 0.006058277616316572,
+    "relative_l2_before_correction": 0.006024505602008601,
+    "cell_error_median": 0.00015496960374014485,
+    "cell_error_q95": 0.016730612151026707,
+    "cell_error_max": 1.2296153616225722,
+    "negative_nodes": 47804
+   },
+   "all_not_cut": {
+    "cells": 2672261,
+    "relative_l2": 0.003550343076056174,
+    "relative_l2_before_correction": 0.003549135222154641,
+    "cell_error_median": 0.00015262860603048394,
+    "cell_error_q95": 0.015220050754610085,
+    "cell_error_max": 0.6186031203083187,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 161529,
+    "relative_l2": 0.008056710344275079,
+    "relative_l2_before_correction": 0.008056661607240922,
+    "cell_error_median": 0.00626364479691094,
+    "cell_error_q95": 0.015142062298061823,
+    "cell_error_max": 0.027922182397552914,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 552108,
+    "relative_l2": 0.013357683916255013,
+    "relative_l2_before_correction": 0.013356758221640968,
+    "cell_error_median": 0.010865431970664923,
+    "cell_error_q95": 0.020488204840337493,
+    "cell_error_max": 0.11396826882973062,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 1277878,
+    "relative_l2": 0.003300206052048853,
+    "relative_l2_before_correction": 3.9514193030371806e-05,
+    "cell_error_median": 0.0001447865202111028,
+    "cell_error_q95": 0.0011122434661879831,
+    "cell_error_max": 0.6186031203083187,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10p2_U_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 262.267509,
+  "solver_seconds_quiet": [
+   263.026385,
+   262.267509
+  ],
+  "solver_seconds_all": [
+   263.026385,
+   262.267509
+  ],
+  "load_before_all": [
+   0.92,
+   0.93
+  ],
+  "other_processors_during_all": [
+   0.03587665866465993,
+   0.03586980816939583
+  ],
+  "started": "2026-12-24T20:35:41",
+  "flux_sha256": "ca38a8bc98da70005f08b663701a48c07c3e1733205b32983b77d35a3b559ee5",
+  "phase_times": {
+   "Material hull": 1.404,
+   "Cell ordering": 7.893,
+   "Ray tracing": 245.998,
+   "Conservation correction": 0.952,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 1.559,
+   "Output": 0.14
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208608,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791391,
+  "conservation_error": 3.36004e-08,
+  "hull_triangles": 156517,
+  "hull_build_seconds": 1.404,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 34.5193,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 262.267509,
+  "problem": "chamber",
+  "mesh": "h10p2",
+  "cells": 2927083,
+  "cells_cut_by_a_beam_edge": 1088418,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2927083.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791391278955474,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086083850405044,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 449866,
+    "relative_l2": 0.003862985043341485,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.275094583931333e-06,
+    "cell_error_q95": 0.00018041376868746569,
+    "cell_error_max": 0.01056664907416184,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 72899,
+    "relative_l2": 0.023989642039983196,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.02038141206706545,
+    "cell_error_q95": 0.14044780460507097,
+    "cell_error_max": 0.24160144991485846,
+    "negative_nodes": 1067
+   },
+   "shield": {
+    "cells": 242346,
+    "relative_l2": 0.07193186716820564,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.03173232823144869,
+    "cell_error_q95": 0.47678041723915077,
+    "cell_error_max": 0.8393430337292828,
+    "negative_nodes": 87756
+   },
+   "air": {
+    "cells": 2158696,
+    "relative_l2": 0.03849783542049479,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0003281776116331467,
+    "cell_error_q95": 0.3467563980451445,
+    "cell_error_max": 0.820409099048198,
+    "negative_nodes": 749203
+   },
+   "all": {
+    "cells": 2923807,
+    "relative_l2": 0.004241463066686573,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00022042029982776202,
+    "cell_error_q95": 0.3383862610703163,
+    "cell_error_max": 0.8393430337292828,
+    "negative_nodes": 838026
+   },
+   "all_not_cut": {
+    "cells": 1835389,
+    "relative_l2": 0.0039719833527704015,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.204076889588878e-05,
+    "cell_error_q95": 0.020566284685930615,
+    "cell_error_max": 0.15858944012443443,
+    "negative_nodes": 7788
+   },
+   "wall_not_cut": {
+    "cells": 56961,
+    "relative_l2": 0.023274434027175765,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.015135483355411027,
+    "cell_error_q95": 0.027925286901149912,
+    "cell_error_max": 0.028145409285119244,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 169987,
+    "relative_l2": 0.04516882902004715,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.010780264024959036,
+    "cell_error_q95": 0.06725919051444602,
+    "cell_error_max": 0.15858944012443443,
+    "negative_nodes": 7788
+   },
+   "air_not_cut": {
+    "cells": 1241875,
+    "relative_l2": 2.1207294792659398e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.027918572084176e-05,
+    "cell_error_q95": 0.0006981211399156826,
+    "cell_error_max": 0.002705099306234053,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10p2_C_np1_nt1",
+  "set": "followup",
+  "ranks": 1,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 269.642309,
+  "solver_seconds_quiet": [
+   269.642309,
+   272.123442
+  ],
+  "solver_seconds_all": [
+   269.642309,
+   272.123442
+  ],
+  "load_before_all": [
+   0.92,
+   0.92
+  ],
+  "other_processors_during_all": [
+   0.04082893037474154,
+   0.03819038189240034
+  ],
+  "started": "2026-12-24T20:42:59",
+  "flux_sha256": "ee7ba04202392dbcbad025485e9a6cdf22e0737c8e8374f0df4424379853e94f",
+  "phase_times": {
+   "Material hull": 1.413,
+   "Cell ordering": 7.918,
+   "Ray tracing": 244.005,
+   "Conservation correction": 11.562,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 1.517,
+   "Output": 0.154
+  },
+  "alpha_min": 0.8342598,
+  "alpha_max": 1.193924,
+  "max_cell_residual_logged": 4.983559e-16,
+  "removal_rate": 0.120861,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879139,
+  "conservation_error": 4.218847e-15,
+  "hull_triangles": 156517,
+  "hull_build_seconds": 1.413,
+  "traced_cells": 2927083,
+  "cells_corrected_above_1_percent": 161077,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 34.9655,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 269.642309,
+  "problem": "chamber",
+  "mesh": "h10p2",
+  "cells": 2927083,
+  "cells_cut_by_a_beam_edge": 1088418,
+  "traced_cells_in_diagnostics": 2927083,
+  "alpha_count_above_1_percent": 161077,
+  "alpha_count_above_1_percent_cut": 160321,
+  "alpha_count_above_10_percent": 111,
+  "max_traced_residual": 4.983558533517336e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2927083.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791389898602636,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086101013973218,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 449866,
+    "relative_l2": 0.0038629858562281225,
+    "relative_l2_before_correction": 0.003862985043341485,
+    "cell_error_median": 4.692491390992032e-06,
+    "cell_error_q95": 0.00018041703764614186,
+    "cell_error_max": 0.010566649128125117,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 72899,
+    "relative_l2": 0.023989947626022304,
+    "relative_l2_before_correction": 0.023989642039983196,
+    "cell_error_median": 0.02038201883880937,
+    "cell_error_q95": 0.14041712006130905,
+    "cell_error_max": 0.24158773023583466,
+    "negative_nodes": 1067
+   },
+   "shield": {
+    "cells": 242346,
+    "relative_l2": 0.07193781667148173,
+    "relative_l2_before_correction": 0.07193186716820564,
+    "cell_error_median": 0.031734433674635895,
+    "cell_error_q95": 0.4767825180100066,
+    "cell_error_max": 0.839047502116561,
+    "negative_nodes": 87756
+   },
+   "air": {
+    "cells": 2158696,
+    "relative_l2": 0.038588454848536756,
+    "relative_l2_before_correction": 0.03849783542049479,
+    "cell_error_median": 0.0011754766908050108,
+    "cell_error_q95": 0.34696076735266174,
+    "cell_error_max": 0.8219050502240015,
+    "negative_nodes": 749203
+   },
+   "all": {
+    "cells": 2923807,
+    "relative_l2": 0.004242428694883012,
+    "relative_l2_before_correction": 0.004241463066686573,
+    "cell_error_median": 0.0009451128390245755,
+    "cell_error_q95": 0.3385409468175513,
+    "cell_error_max": 0.839047502116561,
+    "negative_nodes": 838026
+   },
+   "all_not_cut": {
+    "cells": 1835389,
+    "relative_l2": 0.003972011775327057,
+    "relative_l2_before_correction": 0.0039719833527704015,
+    "cell_error_median": 0.0003312839191332685,
+    "cell_error_q95": 0.02056810217079896,
+    "cell_error_max": 0.15858707633210686,
+    "negative_nodes": 7788
+   },
+   "wall_not_cut": {
+    "cells": 56961,
+    "relative_l2": 0.023274466792259828,
+    "relative_l2_before_correction": 0.023274434027175765,
+    "cell_error_median": 0.015135310249197977,
+    "cell_error_q95": 0.027925313182496744,
+    "cell_error_max": 0.028145962153786678,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 169987,
+    "relative_l2": 0.04516879162297181,
+    "relative_l2_before_correction": 0.04516882902004715,
+    "cell_error_median": 0.010793130334933784,
+    "cell_error_q95": 0.06725957088256415,
+    "cell_error_max": 0.15858707633210686,
+    "negative_nodes": 7788
+   },
+   "air_not_cut": {
+    "cells": 1241875,
+    "relative_l2": 0.00045657772412319956,
+    "relative_l2_before_correction": 2.1207294792659398e-05,
+    "cell_error_median": 0.0003820910089131203,
+    "cell_error_q95": 0.0022555791161049843,
+    "cell_error_max": 0.05085885869026889,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 1.180299,
+  "solver_seconds_quiet": [
+   1.185128,
+   1.180299
+  ],
+  "solver_seconds_all": [
+   1.185128,
+   1.180299
+  ],
+  "load_before_all": [
+   0.97,
+   5.28
+  ],
+  "other_processors_during_all": [
+   0.3000239299440738,
+   0.2723386879343901
+  ],
+  "started": "2026-12-24T20:58:10",
+  "flux_sha256": "027ec986ce10f1ac1203f6a7b4f3749694d2c89b2bf3be12637cecdc9cd2c818",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.035,
+   "Ray tracing": 0.74,
+   "Conservation correction": 0.004,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.006,
+   "Output": 0.008
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1209311,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790696,
+  "conservation_error": -6.925628e-07,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.032,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 11.7509,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.180299,
+  "problem": "chamber",
+  "mesh": "h10",
+  "cells": 374528,
+  "cells_cut_by_a_beam_edge": 15813,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 374528.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8790696042319249,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12093108833086133,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 94640,
+    "relative_l2": 0.004026159944050583,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00010261011408917529,
+    "cell_error_q95": 0.001393274162938646,
+    "cell_error_max": 0.03256943727947304,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 28350,
+    "relative_l2": 0.028269738871514464,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.026023193991390164,
+    "cell_error_q95": 0.027945738447529764,
+    "cell_error_max": 0.3451676894094365,
+    "negative_nodes": 0
+   },
+   "shield": {
+    "cells": 78421,
+    "relative_l2": 0.17721170726770852,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.04062621928758084,
+    "cell_error_q95": 0.09322685928409993,
+    "cell_error_max": 0.9586770118604304,
+    "negative_nodes": 10209
+   },
+   "air": {
+    "cells": 169887,
+    "relative_l2": 0.21815356792749607,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0005784809870872288,
+    "cell_error_q95": 0.001567748176162133,
+    "cell_error_max": 1.1451783655245489,
+    "negative_nodes": 8969
+   },
+   "all": {
+    "cells": 371298,
+    "relative_l2": 0.008743590555231264,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0006364575234437604,
+    "cell_error_q95": 0.06817548521489067,
+    "cell_error_max": 1.1451783655245489,
+    "negative_nodes": 19178
+   },
+   "all_not_cut": {
+    "cells": 355485,
+    "relative_l2": 0.004137047535916029,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0006159529087008398,
+    "cell_error_q95": 0.05511869268512107,
+    "cell_error_max": 0.9303653723585938,
+    "negative_nodes": 8228
+   },
+   "wall_not_cut": {
+    "cells": 27255,
+    "relative_l2": 0.0240386954553435,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.026023065030116206,
+    "cell_error_q95": 0.027939799777891596,
+    "cell_error_max": 0.028152098094555374,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 75240,
+    "relative_l2": 0.046974129061318766,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.039827513446885815,
+    "cell_error_q95": 0.08098370811867142,
+    "cell_error_max": 0.16502750433411917,
+    "negative_nodes": 8227
+   },
+   "air_not_cut": {
+    "cells": 162113,
+    "relative_l2": 0.0006768494165872861,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0005637624054036276,
+    "cell_error_q95": 0.0011229219918198934,
+    "cell_error_max": 0.9303653723585938,
+    "negative_nodes": 1
+   }
+  }
+ },
+ {
+  "name": "chamber_h10_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 1.445438,
+  "solver_seconds_quiet": [
+   1.448514,
+   1.445438
+  ],
+  "solver_seconds_all": [
+   1.448514,
+   1.445438
+  ],
+  "load_before_all": [
+   8.64,
+   11.25
+  ],
+  "other_processors_during_all": [
+   0.27637604114456144,
+   0.28996763547779597
+  ],
+  "started": "2026-12-24T20:58:42",
+  "flux_sha256": "ffbf6272e2b09d60211e2165091fd18d6325afaa88819299cbb628f55db80a65",
+  "phase_times": {
+   "Material hull": 0.032,
+   "Cell ordering": 0.033,
+   "Ray tracing": 0.743,
+   "Conservation correction": 0.254,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.003,
+   "Output": 0.009
+  },
+  "alpha_min": 0.3703249,
+  "alpha_max": 4.011567,
+  "max_cell_residual_logged": 5.336626e-16,
+  "removal_rate": 0.1209351,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8790649,
+  "conservation_error": 0.0,
+  "hull_triangles": 50588,
+  "hull_build_seconds": 0.031,
+  "traced_cells": 374528,
+  "cells_corrected_above_1_percent": 15253,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 11.759,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 1.445438,
+  "problem": "chamber",
+  "mesh": "h10",
+  "cells": 374528,
+  "cells_cut_by_a_beam_edge": 15813,
+  "traced_cells_in_diagnostics": 374528,
+  "alpha_count_above_1_percent": 15253,
+  "alpha_count_above_1_percent_cut": 8523,
+  "alpha_count_above_10_percent": 2690,
+  "max_traced_residual": 5.336625734763517e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 374528.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8790648503758447,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12093514962415304,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 94640,
+    "relative_l2": 0.0040263596583011325,
+    "relative_l2_before_correction": 0.004026159944050583,
+    "cell_error_median": 0.00010690327040888191,
+    "cell_error_q95": 0.001716050045822431,
+    "cell_error_max": 0.03604357447371865,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 28350,
+    "relative_l2": 0.028279166820324362,
+    "relative_l2_before_correction": 0.028269738871514464,
+    "cell_error_median": 0.026022867337302785,
+    "cell_error_q95": 0.027946311438648775,
+    "cell_error_max": 0.34677093414134263,
+    "negative_nodes": 0
+   },
+   "shield": {
+    "cells": 78421,
+    "relative_l2": 0.17711962170209997,
+    "relative_l2_before_correction": 0.17721170726770852,
+    "cell_error_median": 0.04067897197083453,
+    "cell_error_q95": 0.093352751691537,
+    "cell_error_max": 0.9574240838899198,
+    "negative_nodes": 10209
+   },
+   "air": {
+    "cells": 169887,
+    "relative_l2": 0.2210041698202888,
+    "relative_l2_before_correction": 0.21815356792749607,
+    "cell_error_median": 0.0006333071028880308,
+    "cell_error_q95": 0.05100453060237072,
+    "cell_error_max": 1.5734442398713027,
+    "negative_nodes": 8969
+   },
+   "all": {
+    "cells": 371298,
+    "relative_l2": 0.00882530199175735,
+    "relative_l2_before_correction": 0.008743590555231264,
+    "cell_error_median": 0.0007087672873574192,
+    "cell_error_q95": 0.07049547729336676,
+    "cell_error_max": 1.5734442398713027,
+    "negative_nodes": 19178
+   },
+   "all_not_cut": {
+    "cells": 355485,
+    "relative_l2": 0.004139471387893545,
+    "relative_l2_before_correction": 0.004137047535916029,
+    "cell_error_median": 0.0006763767323966851,
+    "cell_error_q95": 0.05686878459039115,
+    "cell_error_max": 0.9572286568750045,
+    "negative_nodes": 8228
+   },
+   "wall_not_cut": {
+    "cells": 27255,
+    "relative_l2": 0.02403870221515028,
+    "relative_l2_before_correction": 0.0240386954553435,
+    "cell_error_median": 0.026022789126571553,
+    "cell_error_q95": 0.027940132816178822,
+    "cell_error_max": 0.028151621642876247,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 75240,
+    "relative_l2": 0.04697407949269818,
+    "relative_l2_before_correction": 0.046974129061318766,
+    "cell_error_median": 0.0398927964675408,
+    "cell_error_q95": 0.0810576896473293,
+    "cell_error_max": 0.165025074404981,
+    "negative_nodes": 8227
+   },
+   "air_not_cut": {
+    "cells": 162113,
+    "relative_l2": 0.00624384112523746,
+    "relative_l2_before_correction": 0.0006768494165872862,
+    "cell_error_median": 0.0006149490030006639,
+    "cell_error_q95": 0.006810038967579444,
+    "cell_error_max": 0.9572286568750045,
+    "negative_nodes": 1
+   }
+  }
+ },
+ {
+  "name": "chamber_h5_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 9.235146,
+  "solver_seconds_quiet": [
+   9.235146,
+   9.374786
+  ],
+  "solver_seconds_all": [
+   9.235146,
+   9.374786
+  ],
+  "load_before_all": [
+   13.28,
+   25.41
+  ],
+  "other_processors_during_all": [
+   0.2222058473286853,
+   0.23326206171703293
+  ],
+  "started": "2026-12-24T20:58:58",
+  "flux_sha256": "32c3f681af7357ffb824aca31afafe96afd3cb3f6e4f645eedeb11953d50744a",
+  "phase_times": {
+   "Material hull": 0.162,
+   "Cell ordering": 0.39,
+   "Ray tracing": 6.866,
+   "Conservation correction": 0.038,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.053,
+   "Output": 0.025
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208737,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791283,
+  "conservation_error": -1.989903e-06,
+  "hull_triangles": 193879,
+  "hull_build_seconds": 0.162,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 66.7737,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 9.235146,
+  "problem": "chamber",
+  "mesh": "h5",
+  "cells": 2735658,
+  "cells_cut_by_a_beam_edge": 58748,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2735658.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791283394912475,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12087365041170084,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 693476,
+    "relative_l2": 0.003538922619234597,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 2.5214832472432588e-05,
+    "cell_error_q95": 0.00016862691416228762,
+    "cell_error_max": 0.009545444542284166,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 164238,
+    "relative_l2": 0.012131850003572864,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.006270222915208818,
+    "cell_error_q95": 0.015203110481254105,
+    "cell_error_max": 0.28004521619216655,
+    "negative_nodes": 5
+   },
+   "shield": {
+    "cells": 563123,
+    "relative_l2": 0.1087828629487277,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0109680367720044,
+    "cell_error_q95": 0.021844212328169008,
+    "cell_error_max": 0.9412801849362771,
+    "negative_nodes": 9289
+   },
+   "air": {
+    "cells": 1310172,
+    "relative_l2": 0.13816481964171026,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0001366420224750816,
+    "cell_error_q95": 0.0002955704140355201,
+    "cell_error_max": 0.9943838552651068,
+    "negative_nodes": 38510
+   },
+   "all": {
+    "cells": 2731009,
+    "relative_l2": 0.006024505602008601,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00014386937334761368,
+    "cell_error_q95": 0.016274779942165515,
+    "cell_error_max": 0.9943838552651068,
+    "negative_nodes": 47804
+   },
+   "all_not_cut": {
+    "cells": 2672261,
+    "relative_l2": 0.003549135222154641,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0001419650913753219,
+    "cell_error_q95": 0.014918040874840678,
+    "cell_error_max": 0.04640338463587656,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 161529,
+    "relative_l2": 0.008056661607240922,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00626357453061058,
+    "cell_error_q95": 0.015142187781270746,
+    "cell_error_max": 0.027922051983043594,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 552108,
+    "relative_l2": 0.013356758221640968,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.01084488101672761,
+    "cell_error_q95": 0.02041133614335188,
+    "cell_error_max": 0.04640338463587656,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 1277878,
+    "relative_l2": 3.9514193030371806e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00013482284684491273,
+    "cell_error_q95": 0.0002665968929936573,
+    "cell_error_max": 0.014359319424141774,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h5_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 11.298357,
+  "solver_seconds_quiet": [
+   11.324907,
+   11.298357
+  ],
+  "solver_seconds_all": [
+   11.324907,
+   11.298357
+  ],
+  "load_before_all": [
+   27.99,
+   28.54
+  ],
+  "other_processors_during_all": [
+   0.23000935860984972,
+   0.2217437773905187
+  ],
+  "started": "2026-12-24T21:03:24",
+  "flux_sha256": "b70b2ca30bbf8666d6ade68f479f6ad44d2a3fdb2529b95e7a8231798a2801ab",
+  "phase_times": {
+   "Material hull": 0.158,
+   "Cell ordering": 0.396,
+   "Ray tracing": 6.852,
+   "Conservation correction": 2.087,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.072,
+   "Output": 0.038
+  },
+  "alpha_min": 0.3761829,
+  "alpha_max": 2.340136,
+  "max_cell_residual_logged": 5.039047e-16,
+  "removal_rate": 0.1208772,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791228,
+  "conservation_error": -6.661338e-16,
+  "hull_triangles": 193879,
+  "hull_build_seconds": 0.158,
+  "traced_cells": 2735658,
+  "cells_corrected_above_1_percent": 44334,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 54,
+  "peak_memory_gb": 66.7765,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 11.298357,
+  "problem": "chamber",
+  "mesh": "h5",
+  "cells": 2735658,
+  "cells_cut_by_a_beam_edge": 58748,
+  "traced_cells_in_diagnostics": 2735658,
+  "alpha_count_above_1_percent": 44334,
+  "alpha_count_above_1_percent_cut": 28114,
+  "alpha_count_above_10_percent": 3689,
+  "max_traced_residual": 5.039046602548427e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2735658.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.879122790976666,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12087720902335222,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 693476,
+    "relative_l2": 0.0035389237981894145,
+    "relative_l2_before_correction": 0.003538922619234597,
+    "cell_error_median": 2.535337052079624e-05,
+    "cell_error_q95": 0.0001686646959684456,
+    "cell_error_max": 0.009545445127050129,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 164238,
+    "relative_l2": 0.012118968383932486,
+    "relative_l2_before_correction": 0.012131850003572864,
+    "cell_error_median": 0.006270395464290809,
+    "cell_error_q95": 0.01520351196513207,
+    "cell_error_max": 0.2781513580527135,
+    "negative_nodes": 5
+   },
+   "shield": {
+    "cells": 563123,
+    "relative_l2": 0.10878548462794943,
+    "relative_l2_before_correction": 0.1087828629487277,
+    "cell_error_median": 0.010988491130183948,
+    "cell_error_q95": 0.02194501907067382,
+    "cell_error_max": 0.9412301646763732,
+    "negative_nodes": 9289
+   },
+   "air": {
+    "cells": 1310172,
+    "relative_l2": 0.13944590627481965,
+    "relative_l2_before_correction": 0.13816481964171026,
+    "cell_error_median": 0.00014701637058173154,
+    "cell_error_q95": 0.0036470409593360943,
+    "cell_error_max": 1.2296153616225722,
+    "negative_nodes": 38510
+   },
+   "all": {
+    "cells": 2731009,
+    "relative_l2": 0.006058277616316572,
+    "relative_l2_before_correction": 0.006024505602008601,
+    "cell_error_median": 0.00015496960374014485,
+    "cell_error_q95": 0.016730612151026707,
+    "cell_error_max": 1.2296153616225722,
+    "negative_nodes": 47804
+   },
+   "all_not_cut": {
+    "cells": 2672261,
+    "relative_l2": 0.003550343076056174,
+    "relative_l2_before_correction": 0.003549135222154641,
+    "cell_error_median": 0.00015262860603048394,
+    "cell_error_q95": 0.015220050754610085,
+    "cell_error_max": 0.6186031203083187,
+    "negative_nodes": 0
+   },
+   "wall_not_cut": {
+    "cells": 161529,
+    "relative_l2": 0.008056710344275079,
+    "relative_l2_before_correction": 0.008056661607240922,
+    "cell_error_median": 0.00626364479691094,
+    "cell_error_q95": 0.015142062298061823,
+    "cell_error_max": 0.027922182397552914,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 552108,
+    "relative_l2": 0.013357683916255013,
+    "relative_l2_before_correction": 0.013356758221640968,
+    "cell_error_median": 0.010865431970664923,
+    "cell_error_q95": 0.020488204840337493,
+    "cell_error_max": 0.11396826882973062,
+    "negative_nodes": 0
+   },
+   "air_not_cut": {
+    "cells": 1277878,
+    "relative_l2": 0.003300206052048853,
+    "relative_l2_before_correction": 3.9514193030371806e-05,
+    "cell_error_median": 0.0001447865202111028,
+    "cell_error_q95": 0.0011122434661879831,
+    "cell_error_max": 0.6186031203083187,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10p2_U_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "U",
+  "timing_rule_met": true,
+  "solver_seconds": 16.104178,
+  "solver_seconds_quiet": [
+   16.104178,
+   16.27942
+  ],
+  "solver_seconds_all": [
+   16.104178,
+   16.27942
+  ],
+  "load_before_all": [
+   26.5,
+   28.41
+  ],
+  "other_processors_during_all": [
+   0.22038757963838398,
+   0.22178833619674757
+  ],
+  "started": "2026-12-24T21:04:54",
+  "flux_sha256": "ca38a8bc98da70005f08b663701a48c07c3e1733205b32983b77d35a3b559ee5",
+  "phase_times": {
+   "Material hull": 0.144,
+   "Cell ordering": 0.36,
+   "Ray tracing": 5.658,
+   "Conservation correction": 0.037,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.084,
+   "Output": 0.025
+  },
+  "alpha_min": null,
+  "alpha_max": null,
+  "max_cell_residual_logged": null,
+  "removal_rate": 0.1208608,
+  "production_rate": 1.0,
+  "outflow_rate": 0.8791391,
+  "conservation_error": 3.360041e-08,
+  "hull_triangles": 156517,
+  "hull_build_seconds": 0.144,
+  "traced_cells": null,
+  "cells_corrected_above_1_percent": null,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": null,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 70.9529,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 16.104178,
+  "problem": "chamber",
+  "mesh": "h10p2",
+  "cells": 2927083,
+  "cells_cut_by_a_beam_edge": 1088418,
+  "traced_cells_in_diagnostics": 0,
+  "alpha_count_above_1_percent": 0,
+  "alpha_count_above_1_percent_cut": 0,
+  "alpha_count_above_10_percent": 0,
+  "max_traced_residual": null,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2927083.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791391278955474,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086083850405044,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 449866,
+    "relative_l2": 0.003862985043341485,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.275094583931333e-06,
+    "cell_error_q95": 0.00018041376868746569,
+    "cell_error_max": 0.01056664907416184,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 72899,
+    "relative_l2": 0.023989642039983196,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.02038141206706545,
+    "cell_error_q95": 0.14044780460507097,
+    "cell_error_max": 0.24160144991485846,
+    "negative_nodes": 1067
+   },
+   "shield": {
+    "cells": 242346,
+    "relative_l2": 0.07193186716820564,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.03173232823144869,
+    "cell_error_q95": 0.47678041723915077,
+    "cell_error_max": 0.8393430337292828,
+    "negative_nodes": 87756
+   },
+   "air": {
+    "cells": 2158696,
+    "relative_l2": 0.03849783542049479,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.0003281776116331467,
+    "cell_error_q95": 0.3467563980451445,
+    "cell_error_max": 0.820409099048198,
+    "negative_nodes": 749203
+   },
+   "all": {
+    "cells": 2923807,
+    "relative_l2": 0.004241463066686573,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.00022042029982776202,
+    "cell_error_q95": 0.3383862610703163,
+    "cell_error_max": 0.8393430337292828,
+    "negative_nodes": 838026
+   },
+   "all_not_cut": {
+    "cells": 1835389,
+    "relative_l2": 0.0039719833527704015,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.204076889588878e-05,
+    "cell_error_q95": 0.020566284685930615,
+    "cell_error_max": 0.15858944012443443,
+    "negative_nodes": 7788
+   },
+   "wall_not_cut": {
+    "cells": 56961,
+    "relative_l2": 0.023274434027175765,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.015135483355411027,
+    "cell_error_q95": 0.027925286901149912,
+    "cell_error_max": 0.028145409285119244,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 169987,
+    "relative_l2": 0.04516882902004715,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 0.010780264024959036,
+    "cell_error_q95": 0.06725919051444602,
+    "cell_error_max": 0.15858944012443443,
+    "negative_nodes": 7788
+   },
+   "air_not_cut": {
+    "cells": 1241875,
+    "relative_l2": 2.1207294792659398e-05,
+    "relative_l2_before_correction": null,
+    "cell_error_median": 4.027918572084176e-05,
+    "cell_error_q95": 0.0006981211399156826,
+    "cell_error_max": 0.002705099306234053,
+    "negative_nodes": 0
+   }
+  }
+ },
+ {
+  "name": "chamber_h10p2_C_np32_nt1",
+  "set": "followup",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 18.211175,
+  "solver_seconds_quiet": [
+   18.211175,
+   18.411727
+  ],
+  "solver_seconds_all": [
+   18.211175,
+   18.411727
+  ],
+  "load_before_all": [
+   28.72,
+   26.54
+  ],
+  "other_processors_during_all": [
+   0.21609994110433906,
+   0.2360106358057456
+  ],
+  "started": "2026-12-24T21:08:06",
+  "flux_sha256": "ee7ba04202392dbcbad025485e9a6cdf22e0737c8e8374f0df4424379853e94f",
+  "phase_times": {
+   "Material hull": 0.144,
+   "Cell ordering": 0.359,
+   "Ray tracing": 5.567,
+   "Conservation correction": 2.188,
+   "Bulk sweep": 0.0,
+   "Image sources": 0.0,
+   "Balance and moments": 0.075,
+   "Output": 0.037
+  },
+  "alpha_min": 0.8342598,
+  "alpha_max": 1.193924,
+  "max_cell_residual_logged": 4.983559e-16,
+  "removal_rate": 0.120861,
+  "production_rate": 1.0,
+  "outflow_rate": 0.879139,
+  "conservation_error": 4.440892e-16,
+  "hull_triangles": 156517,
+  "hull_build_seconds": 0.144,
+  "traced_cells": 2927083,
+  "cells_corrected_above_1_percent": 161077,
+  "exact_neighbor_cells": 19,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 36,
+  "peak_memory_gb": 70.9454,
+  "opensn_version": "1.0.1+g51815830b",
+  "solver_execute_seconds": 18.211175,
+  "problem": "chamber",
+  "mesh": "h10p2",
+  "cells": 2927083,
+  "cells_cut_by_a_beam_edge": 1088418,
+  "traced_cells_in_diagnostics": 2927083,
+  "alpha_count_above_1_percent": 161077,
+  "alpha_count_above_1_percent_cut": 160321,
+  "alpha_count_above_10_percent": 111,
+  "max_traced_residual": 4.983558533517336e-16,
+  "file_balance": {
+   "adjoint": 0.0,
+   "global cell count": 2927083.0,
+   "max moment order": 0.0,
+   "num groups": 1.0,
+   "out-flow": 0.8791389898602636,
+   "production": 1.0,
+   "reflecting boundary count": 0.0,
+   "removal": 0.12086101013973218,
+   "source strength": 1.0
+  },
+  "regions": {
+   "chamber": {
+    "cells": 449866,
+    "relative_l2": 0.0038629858562281225,
+    "relative_l2_before_correction": 0.003862985043341485,
+    "cell_error_median": 4.692491390992032e-06,
+    "cell_error_q95": 0.00018041703764614186,
+    "cell_error_max": 0.010566649128125117,
+    "negative_nodes": 0
+   },
+   "wall": {
+    "cells": 72899,
+    "relative_l2": 0.023989947626022304,
+    "relative_l2_before_correction": 0.023989642039983196,
+    "cell_error_median": 0.02038201883880937,
+    "cell_error_q95": 0.14041712006130905,
+    "cell_error_max": 0.24158773023583466,
+    "negative_nodes": 1067
+   },
+   "shield": {
+    "cells": 242346,
+    "relative_l2": 0.07193781667148173,
+    "relative_l2_before_correction": 0.07193186716820564,
+    "cell_error_median": 0.031734433674635895,
+    "cell_error_q95": 0.4767825180100066,
+    "cell_error_max": 0.839047502116561,
+    "negative_nodes": 87756
+   },
+   "air": {
+    "cells": 2158696,
+    "relative_l2": 0.038588454848536756,
+    "relative_l2_before_correction": 0.03849783542049479,
+    "cell_error_median": 0.0011754766908050108,
+    "cell_error_q95": 0.34696076735266174,
+    "cell_error_max": 0.8219050502240015,
+    "negative_nodes": 749203
+   },
+   "all": {
+    "cells": 2923807,
+    "relative_l2": 0.004242428694883012,
+    "relative_l2_before_correction": 0.004241463066686573,
+    "cell_error_median": 0.0009451128390245755,
+    "cell_error_q95": 0.3385409468175513,
+    "cell_error_max": 0.839047502116561,
+    "negative_nodes": 838026
+   },
+   "all_not_cut": {
+    "cells": 1835389,
+    "relative_l2": 0.003972011775327057,
+    "relative_l2_before_correction": 0.0039719833527704015,
+    "cell_error_median": 0.0003312839191332685,
+    "cell_error_q95": 0.02056810217079896,
+    "cell_error_max": 0.15858707633210686,
+    "negative_nodes": 7788
+   },
+   "wall_not_cut": {
+    "cells": 56961,
+    "relative_l2": 0.023274466792259828,
+    "relative_l2_before_correction": 0.023274434027175765,
+    "cell_error_median": 0.015135310249197977,
+    "cell_error_q95": 0.027925313182496744,
+    "cell_error_max": 0.028145962153786678,
+    "negative_nodes": 0
+   },
+   "shield_not_cut": {
+    "cells": 169987,
+    "relative_l2": 0.04516879162297181,
+    "relative_l2_before_correction": 0.04516882902004715,
+    "cell_error_median": 0.010793130334933784,
+    "cell_error_q95": 0.06725957088256415,
+    "cell_error_max": 0.15858707633210686,
+    "negative_nodes": 7788
+   },
+   "air_not_cut": {
+    "cells": 1241875,
+    "relative_l2": 0.00045657772412319956,
+    "relative_l2_before_correction": 2.1207294792659398e-05,
+    "cell_error_median": 0.0003820910089131203,
+    "cell_error_q95": 0.0022555791161049843,
+    "cell_error_max": 0.05085885869026889,
+    "negative_nodes": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,4 @@
+mesh,cells,search,bins_per_side,paths,paths_per_cell,rectangle_tests_per_path,triangle_tests_per_path,crossings_per_path,search_ns_per_path,search_seconds_summed_over_processes,solver_seconds
+h10,374528,source_directions,128,62825654,167.75,17.94,1.836,1.818,212,13.34,2.781
+h5,2735658,source_directions,128,459174324,167.85,33.99,1.891,1.873,236,108.21,20.294
+h10p2,2927083,source_directions,128,491511962,167.92,169.62,2.231,1.821,427,210.00,34.187

@@ -1,0 +1,4 @@
+problem,config,ranks,threads,Paths,Segments,Box tests,Triangle tests,Crossings,Candidate sets,Candidate box tests,Candidate triangles,cell invariants,Search time (s),Collection time (s),Ray tracing with statistics (s),identical to segment,largest difference from segment
+corner_xfine,segment,4,1,18705710,18705710,2348479994,390448039,41238617,0,0,0,d3731e0611fac71a97d7667bfd31ef8b52996dc0570d5a8860d148db3bd539ea,20.953,0.0,6.683,True,0
+corner_xfine,source_directions_128,4,1,18705710,18705710,309242815,42315035,41238617,4,0,784344,d3731e0611fac71a97d7667bfd31ef8b52996dc0570d5a8860d148db3bd539ea,4.327,0.098,2.392,True,0
+corner_xfine,source_directions_256,4,1,18705710,18705710,193955866,42315035,41238617,4,0,2002716,d3731e0611fac71a97d7667bfd31ef8b52996dc0570d5a8860d148db3bd539ea,4.057,0.182,2.111,True,0

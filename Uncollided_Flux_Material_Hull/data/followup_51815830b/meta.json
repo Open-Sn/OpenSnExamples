@@ -1,0 +1,43 @@
+{
+ "opensn_commit": "51815830b9346cc45f374d86674431142ce8175e",
+ "opensn_branches_with_commit": [
+  "hull-paper-regression-tests",
+  "main-plus-1368"
+ ],
+ "opensn_tree_clean": true,
+ "executable": "~/scratch-ragusa/opensn-main/build-oneapi/python/opensn",
+ "executable_modified": "2026-12-24T09:21:48",
+ "host": "nuen-class03.engr.tamu.edu",
+ "conditions": "OpenSn main of 2026-12-22; Intel oneAPI 2026.2.0 icpx (module opensn/oneapi/2026.2.0), Release; two AMD EPYC 9115 (32 cores, 64 hardware threads), 250 GB, RHEL 9.8",
+ "timing_rule": "one or more runs of each timed case (solver_seconds_all); timing_rule_met is true for every timed case; solver_seconds is the shortest wall time of solver.Execute() on rank 0 among the quiet runs (solver_seconds_quiet), or among all runs when none was quiet; a run is quiet when other processes used less than one processor before it and on average during it (other_processors_during_all)",
+ "log_sha256": {
+  "dogleg_P_U_np1_nt1.log": "54d21f0dfb34bb528385a362e95e41780da05f036536e143b897b24698c528d6",
+  "dogleg_T1_U_np1_nt1.log": "139c1b4b51e955f3248976409048079ec50fa93cba23b9d7413e4e6eb1b2fe7e",
+  "dogleg_T2_U_np1_nt1.log": "6336b82e068612bd100907ac447cde24cfcec9843ae794bac0593602356bef1e",
+  "dogleg_T3r_U_np1_nt1.log": "fea8421c0a668119d62b5c4633bfb1d30407c7f2a8b356903b80fe1145a5d5de",
+  "dogleg_T3_U_np2_nt1.log": "24207a604db1e125c1ee7ba88ab1b3d63b884fdc6173d99909cc0cbc948f169b",
+  "dogleg_T3_U_np8_nt1.log": "8ac05293a06234506e8dbf60a0b2f25a1d4c7742ecdb271de9a65d7fc6794db6",
+  "dogleg_T3_U_np4_nt1.log": "95191c6fc2071cde665cde8a397ea05f0e46691e708ae7d6d7fa2873dfa98943",
+  "dogleg_T1_U_np32_nt1.log": "aecf1fa0842a4f299203cccef09bd272e98c88664ce2caa851a1face49fb59ba",
+  "dogleg_T1_C_np32_nt1.log": "b299b371733c2b350ef0cb8f463f2c5ec753fcf415ecff4658a94dbbe403cd6d",
+  "dogleg_T2_U_np32_nt1.log": "01f1b2388843d741fe7d4aca3d547cdff5f182df376bdc23b07555332b53c0d9",
+  "dogleg_T2_C_np32_nt1.log": "ba0af3e0b4179037d2040a3d460951b7476c7af324fb02bb83c9034e7261c059",
+  "dogleg_P_U_np32_nt1.log": "a892a43fe7269e43b118f4067700dbdb1fc60a94e7fb2533bf91acfba682f9d6",
+  "dogleg_P_C_np32_nt1.log": "c59fd2d4153630ee34151b028b0b6d5ec7b40ed58404b556cd9b50dde064813f",
+  "chamber_h5p2_U_np1_nt1.log": "8a99a9facbbbc11c5e72fb6c62be96a0bcea6857d1df29e166e2b980aaca4ec8",
+  "chamber_h5p2_U_np16_nt1.log": "0e449a0d476b6d39c21c10c0adf35ef6505a87fdda9f57717b4b572613ab3cb4",
+  "chamber_h10_U_np1_nt1.log": "75a9144619666f64e3a98b1df7503ce1de050ee9952f90c69762b76899ab3a77",
+  "chamber_h10_C_np1_nt1.log": "9485544be6137faae341bdd19e12c3229c6887e9d2a68e7fbdb65adbccf3cf82",
+  "chamber_h5_U_np1_nt1.log": "76b16d404f5dc43bb0a53996c11304b757f00cb245113c371a605dde4d4ac9f4",
+  "chamber_h5_C_np1_nt1.log": "9fa838d2f1612a7792d64646cbcbd1726e988c0f8b21c0ba1e48943ff6b29e50",
+  "chamber_h10p2_U_np1_nt1.log": "9a37bfd43f6e968cbf7e5069d9e36a2e68b7f04346521940e8d337b6d8b1c7f5",
+  "chamber_h10p2_C_np1_nt1.log": "31464e122a1c1249ec89d747e943e76d8dcc0f053e85d074969586e3e0de771a",
+  "chamber_h10_U_np32_nt1.log": "2b6c33c10bea3aa23aa957f5a24e0670a196a5c2cd42907160473506d13226ed",
+  "chamber_h10_C_np32_nt1.log": "c021686adf02b5bef63bb6618b18bae96fbd32da8ce12a5edda0b1f6702d1730",
+  "chamber_h5_U_np32_nt1.log": "75dd9d1bb74091ead85bbc0b7adeaf018aff060f12ac08ab5292a999176f4a36",
+  "chamber_h5_C_np32_nt1.log": "8e961f1cd473ccb4d747a7c073499264f9ff29d8284564e788fe0227755c71db",
+  "chamber_h10p2_U_np32_nt1.log": "9061f31a8aa12003a9a08e835bd1f3805431aba3f7a340f64cf41cbf00136444",
+  "chamber_h10p2_C_np32_nt1.log": "d3e38bef241091690b766b5872725bae33f03373beb709fa3e9f4ab297f37e07"
+ },
+ "problem": "dog-leg and target chamber: TH with and without the conservation correction on 1 and 32 processes, and TW on one process"
+}

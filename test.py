@@ -112,6 +112,41 @@ TEST_CASES = [
         None,
     ),
     (
+        # Trace-Hull on Kobayashi problem 3 with eight point sources and image sources for the
+        # three reflecting planes, the case kobayashi3_uncollided_C of the example. The
+        # uncollided flux at six points of the benchmark, printed in scaled units, because the
+        # tolerance is also absolute.
+        os.path.join("Uncollided_Flux_Material_Hull", "regression_kobayashi3_th.py"),
+        {
+            "flux-3A-5-x1:": 3.12799716,
+            "flux-3A-35-x1e2:": 25.1594094,
+            "flux-3A-55-x1e3:": 99.0627829,
+            "flux-3B-35-x1e4:": 14.2547752,
+            "flux-3A-95-x1e5:": 94.6122557,
+            "flux-3C-35-x1e6:": 34.7414741,
+        },
+        32,
+        1.0e-6,
+        None,
+    ),
+    (
+        # Trace-Hull on the cube made of cubes of 3 cm of two materials. The input writes its
+        # mesh, and checks that the uncollided flux at six points is within 5% of the exact flux.
+        os.path.join("Uncollided_Flux_Material_Hull", "regression_blocks_th.py"),
+        {
+            "error-ok:": "yes",
+            "flux-a-x1e2:": 1.42248319,
+            "flux-b-x1e3:": 0.366798096,
+            "flux-c-x1e4:": 0.295233741,
+            "flux-d-x1e5:": 0.633531036,
+            "flux-e-x1e5:": 0.542395336,
+            "flux-f-x1e6:": 0.545750702,
+        },
+        16,
+        1.0e-6,
+        None,
+    ),
+    (
         os.path.join("Six_1g_spherical_benchmarks", "Problem_1.py"),
         {"end-radius:": 1.00, "avg-value:": 8.212354},
         12,

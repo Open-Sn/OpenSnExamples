@@ -1,0 +1,197 @@
+diff --git a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+index d8bca82e6..e89d4b0cb 100644
+--- a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
++++ b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.cc
+@@ -19,6 +19,8 @@
+ #include "framework/parameters/input_parameters.h"
+ #include "framework/runtime.h"
+ #include "caliper/cali.h"
++#include <fstream>
++#include <cstdlib>
+ #include <boost/graph/topological_sort.hpp>
+ #include <cctype>
+ #include <chrono>
+@@ -1222,6 +1224,7 @@ UncollidedProblem::Execute(const std::string& file_name,
+   physical_removal_ = 0.0;
+   reflected_removal_ = 0.0;
+   out_flow_ = 0.0;
++  image_out_flow_ = 0.0;
+ 
+   rays_left_mesh_ = 0;
+   max_direction_grid_bytes_ = 0;
+@@ -1521,6 +1524,33 @@ UncollidedProblem::Execute(const std::string& file_name,
+   file_handle.reset();
+   timings_.output = phase_timer.GetTime() / 1000.0;
+ 
++  // DIAGNOSTIC (not upstream): the ray-tracing and correction time and the cells of every rank.
++  {
++    const double local[3] = {timings_.ray_tracing,
++                             timings_.conservation,
++                             static_cast<double>(grid_->GetLocalCellCount())};
++    const int num_ranks = opensn::mpi_comm.size();
++    std::vector<double> all(3 * static_cast<size_t>(num_ranks), 0.0);
++    opensn::mpi_comm.all_gather(local, 3, all.data(), 3);
++    for (int k = 0; k < 3; ++k)
++    {
++      double lo = all[k], hi = all[k], sum = 0.0;
++      for (int r = 0; r < num_ranks; ++r)
++      {
++        lo = std::min(lo, all[3 * r + k]);
++        hi = std::max(hi, all[3 * r + k]);
++        sum += all[3 * r + k];
++      }
++      const char* name = k == 0 ? "ray tracing (s)" : (k == 1 ? "correction (s)" : "cells");
++      log.Log() << std::setprecision(6) << std::fixed << "DIAG ranks " << name << " min " << lo
++                << " mean " << sum / num_ranks << " max " << hi;
++    }
++    for (int r = 0; r < num_ranks; ++r)
++      log.Log() << std::setprecision(6) << std::fixed << "DIAG rank " << r << " cells "
++                << static_cast<long>(all[3 * r + 2]) << " ray tracing " << all[3 * r]
++                << " correction " << all[3 * r + 1];
++  }
++
+   // Wall time of rank 0 in each phase. The phases are collective, so the other ranks spend
+   // about the same time in them, part of it waiting.
+   log.Log() << std::fixed << std::setprecision(3) << "Uncollided generation time by phase (s):\n"
+@@ -2419,7 +2449,9 @@ UncollidedProblem::ProjectReflectedImageSources(const unsigned int progress_inte
+   }
+ 
+   reflected_removal_ += std::accumulate(thread_removals.begin(), thread_removals.end(), 0.0);
+-  out_flow_ += std::accumulate(thread_outflows.begin(), thread_outflows.end(), 0.0);
++  const double image_outflow = std::accumulate(thread_outflows.begin(), thread_outflows.end(), 0.0);
++  out_flow_ += image_outflow;
++  image_out_flow_ += image_outflow;
+ }
+ 
+ void
+@@ -3376,6 +3408,81 @@ UncollidedProblem::CorrectRayTracedCells(const SourcePoint& source_point,
+           if (face_orientations[k] == FOINCOMING and face_neighbor_cells[k] != no_cell)
+             ++pending_inflows[n];
+ 
++      // DIAGNOSTIC (not upstream, 2026-12-19): the balance of each ray-traced cell before any
++      // correction, R = source + leakage in - leakage out - sigma_t * integral of the projected
++      // flux, with the uncorrected leakage of the upwind cell through each incoming face. At
++      // this point no leakage has been scaled yet.
++      for (size_t g = 0; g < num_owned_groups; ++g)
++      {
++        double max_abs = 0.0, max_rel = 0.0, sum = 0.0, sum_abs = 0.0, entering_total = 0.0;
++        std::uint64_t max_abs_cell = 0, max_rel_cell = 0;
++        size_t above_1_percent = 0, above_10_percent = 0;
++        // DIAGNOSTIC (2026-12-20): with OPENSN_DIAG_RESIDUAL_FILE set, the terms of every cell
++        // are written as records of one uint64 (global id) and five doubles (source emitted
++        // into the cell, incoming leakage, outgoing leakage, collision rate, residual).
++        std::ofstream residual_file;
++        if (const char* residual_name = std::getenv("OPENSN_DIAG_RESIDUAL_FILE"))
++          residual_file.open(std::string(residual_name) + (g == 0 ? "" : "." + std::to_string(g)),
++                             std::ios::binary);
++        for (size_t n = 0; n < total_cells; ++n)
++        {
++          const size_t cell_num_faces = face_begin[n + 1] - face_begin[n];
++          const double* const values = cell_values[n];
++          const double* const per_group = values + cell_num_faces * num_owned_groups;
++          double entering = per_group[2 * num_owned_groups + g];
++          double leaving = 0.0;
++          for (size_t f = 0; f < cell_num_faces; ++f)
++          {
++            const size_t k = face_begin[n] + f;
++            if (face_orientations[k] == FOOUTGOING)
++              leaving += values[f * num_owned_groups + g];
++            else if (face_orientations[k] == FOINCOMING and face_neighbor_cells[k] != no_cell)
++              entering +=
++                cell_values[face_neighbor_cells[k]][face_neighbor_faces[k] * num_owned_groups + g];
++          }
++          const double removal = per_group[num_owned_groups + g] * per_group[g];
++          const double residual = entering - leaving - removal;
++          if (residual_file.is_open())
++          {
++            const std::uint64_t id = global_ids[n];
++            const double cell_source = per_group[2 * num_owned_groups + g];
++            const double record[5] = {cell_source, entering - cell_source, leaving, removal,
++                                      residual};
++            residual_file.write(reinterpret_cast<const char*>(&id), sizeof(id));
++            residual_file.write(reinterpret_cast<const char*>(record), sizeof(record));
++          }
++          sum += residual;
++          sum_abs += std::abs(residual);
++          entering_total += per_group[2 * num_owned_groups + g];
++          if (std::abs(residual) > max_abs)
++          {
++            max_abs = std::abs(residual);
++            max_abs_cell = global_ids[n];
++          }
++          const double relative = entering > 0.0 ? std::abs(residual) / entering : 0.0;
++          if (relative > max_rel)
++          {
++            max_rel = relative;
++            max_rel_cell = global_ids[n];
++          }
++          if (relative > 0.01)
++            ++above_1_percent;
++          if (relative > 0.1)
++            ++above_10_percent;
++        }
++        log.Log() << std::setprecision(9) << std::scientific << "DIAG uncorrected cell balance, group "
++                  << first_group + g << ", " << total_cells << " cells, source strength "
++                  << source_point.strength[first_group + g] << "\n"
++                  << "DIAG  source emitted into the cells = " << entering_total << "\n"
++                  << "DIAG  largest |R| = " << max_abs << " (cell " << max_abs_cell << ")\n"
++                  << "DIAG  largest |R| over what enters the cell = " << max_rel << " (cell "
++                  << max_rel_cell << ")\n"
++                  << "DIAG  cells with |R| over what enters above 1% = " << above_1_percent
++                  << ", above 10% = " << above_10_percent << "\n"
++                  << "DIAG  sum of R = " << sum << "\n"
++                  << "DIAG  sum of |R| = " << sum_abs << "\n";
++      }
++
+       // Correct the cells from the source outward: a cell is ready once the cells upwind of it
+       // are corrected. Among the ready cells the lowest global id goes first, so that the order,
+       // and with it the round-off of the totals, does not depend on the partitioning.
+@@ -5344,7 +5451,12 @@ UncollidedProblem::FinalizeBalance(hid_t file)
+   // Every rank holds its share of the removal and of the outflow.
+   if (opensn::mpi_comm.size() > 1)
+     for (double* rate :
+-         {&production_, &source_strength_, &physical_removal_, &reflected_removal_, &out_flow_})
++         {&production_,
++          &source_strength_,
++          &physical_removal_,
++          &reflected_removal_,
++          &out_flow_,
++          &image_out_flow_})
+       opensn::mpi_comm.all_reduce(*rate, mpi::op::sum<double>());
+ 
+   // Without the correction, the removal of the projected flux can exceed the source.
+@@ -5390,6 +5502,21 @@ UncollidedProblem::FinalizeBalance(hid_t file)
+             << " Out-flow rate               = " << out_flow_ << "\n"
+             << " Balance (Production - Loss) = " << balance << "\n"
+             << " Conservation error          = " << conservation_error << "\n\n";
++  // DIAGNOSTIC (not upstream): the balance split between the physical sources and the images.
++  {
++    const double physical_outflow = out_flow_ - image_out_flow_;
++    const double through_planes = production_ - physical_removal_ - physical_outflow;
++    const double brought_back = reflected_removal_ + image_out_flow_;
++    log.Log() << std::setprecision(9) << std::scientific
++              << "DIAG physical removal = " << physical_removal_ << "\n"
++              << "DIAG physical vacuum outflow = " << physical_outflow << "\n"
++              << "DIAG image removal = " << reflected_removal_ << "\n"
++              << "DIAG image vacuum outflow = " << image_out_flow_ << "\n"
++              << "DIAG physical leakage through reflecting planes (derived) = " << through_planes
++              << "\n"
++              << "DIAG brought back by the images = " << brought_back << "\n"
++              << "DIAG leakage minus brought back = " << through_planes - brought_back << "\n";
++  }
+ 
+   // Write balance parameters to h5. The rates are the totals of all ranks on every rank.
+   WriteFileAttribute<double>(
+diff --git a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
+index 2e870f29c..28f18b621 100644
+--- a/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
++++ b/modules/linear_boltzmann_solvers/uncollided_problem/uncollided_problem.h
+@@ -809,6 +809,8 @@ protected:
+   double physical_removal_ = 0.;
+   double reflected_removal_ = 0.;
+   double out_flow_ = 0.;
++  /// DIAGNOSTIC: vacuum outflow of the image sources, part of out_flow_.
++  double image_out_flow_ = 0.;
+ 
+ public:
+   static InputParameters GetInputParameters();

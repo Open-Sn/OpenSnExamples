@@ -1,0 +1,4 @@
+mesh,excluded_triangles,rays_all_processes,rays_mean_per_process,rays_of_the_process_with_most,that_process,most_over_mean,its_seconds_without_the_check,slowest_process_without_the_check,its_seconds,microseconds_per_check_timed_alone,slowest_process_with_the_check_predicted,its_seconds_predicted,main_seconds_measured,fix_seconds_measured,microseconds_per_ray_that_give_the_time_of_main,ratio_to_the_check_timed_alone
+T1,814,372143062,11629471,33807778,28,2.91,42.3,2,44.1,0.205,28,49.2,51.0,43.9,0.259,1.26
+T2,1614,1038461455,32451920,100285219,18,3.09,127.2,0,144.4,0.399,18,167.2,176.9,144.6,0.495,1.24
+T2r,6456,8257251849,258039120,843751571,15,3.27,1420.5,20,1434.4,1.575,15,2749.4,2920.2,1428.0,1.777,1.13

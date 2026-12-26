@@ -1,0 +1,8 @@
+cubes_side_cm,strategy,ranks,cells,relative_l2_this_routine,relative_l2_of_blocks_csv,relative_difference,negative_nodes,role
+1,C,1,82944,3.1166879819496604e-02,0.0311668798194966,2.22e-16,1362,check of the routine against the checkerboard formula
+1,U,16,82944,3.1124065864202088e-02,0.031124065864202088,0.00e+00,1362,check of the routine against the checkerboard formula
+3,C,1,82944,1.6525653657426798e-02,0.0165256536574268,0.00e+00,0,check of the routine against the checkerboard formula
+0,C,1,82944,3.5784300089795648e-02,,,71,new result
+0,C,16,82944,3.5784300089795648e-02,,,71,new result
+0,U,16,82944,3.5751104615235646e-02,,,71,new result
+0,W,1,82944,3.5784300089794906e-02,,,71,new result

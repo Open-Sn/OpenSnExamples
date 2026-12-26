@@ -1,0 +1,182 @@
+[
+ {
+  "name": "kobayashi3_uncollided_A",
+  "set": "kobayashi3",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "A",
+  "timing_rule_met": true,
+  "solver_seconds": 382.52817,
+  "solver_seconds_quiet": [
+   382.52817,
+   393.96626,
+   392.272286
+  ],
+  "solver_seconds_all": [
+   382.52817,
+   393.96626,
+   392.272286
+  ],
+  "load_before_all": [
+   1.0,
+   27.07,
+   21.71
+  ],
+  "other_processors_during_all": [
+   null,
+   null,
+   null
+  ],
+  "started": null,
+  "flux_sha256": "63bf7b183f59b208c492e946be696d6df91566abbe60ced4e0ec76e9499b4a46",
+  "phase_times": {
+   "Material hull": 0.0,
+   "Cell ordering": 1.246,
+   "Ray tracing": 0.279,
+   "Conservation correction": 0.018,
+   "Bulk sweep": 34.584,
+   "Image sources": 345.501,
+   "Balance and moments": 0.523,
+   "Output": 0.019
+  },
+  "alpha_min": 0.9940223,
+  "alpha_max": 1.004939,
+  "max_cell_residual_logged": 3.783903e-16,
+  "removal_rate": 998.87,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.074117,
+  "conservation_error": 5.583873e-05,
+  "hull_triangles": null,
+  "hull_build_seconds": null,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": null,
+  "peak_memory_gb": 1.46312,
+  "opensn_version": "1.0.1",
+  "solver_execute_seconds": 382.52817,
+  "mode": "uncollided"
+ },
+ {
+  "name": "kobayashi3_uncollided_B",
+  "set": "kobayashi3",
+  "ranks": 1,
+  "threads": 32,
+  "strategy": "B",
+  "timing_rule_met": true,
+  "solver_seconds": 52.08907,
+  "solver_seconds_quiet": [
+   52.248308,
+   52.22661,
+   52.08907
+  ],
+  "solver_seconds_all": [
+   52.248308,
+   52.22661,
+   52.08907
+  ],
+  "load_before_all": [
+   14.91,
+   11.18,
+   12.35
+  ],
+  "other_processors_during_all": [
+   null,
+   null,
+   null
+  ],
+  "started": null,
+  "flux_sha256": "dff4df742925819a15adfc85e419f5681a570f3b378c9a099bbaf9e42156e4e4",
+  "phase_times": {
+   "Material hull": 0.08,
+   "Cell ordering": 1.269,
+   "Ray tracing": 0.086,
+   "Conservation correction": 0.016,
+   "Bulk sweep": 33.762,
+   "Image sources": 16.094,
+   "Balance and moments": 0.482,
+   "Output": 0.02
+  },
+  "alpha_min": 0.9940223,
+  "alpha_max": 1.004939,
+  "max_cell_residual_logged": 3.995056e-16,
+  "removal_rate": 998.87,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.074117,
+  "conservation_error": 5.583873e-05,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.08,
+  "traced_cells": 1232,
+  "cells_corrected_above_1_percent": 0,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 1.48567,
+  "opensn_version": "1.0.1",
+  "solver_execute_seconds": 52.08907,
+  "mode": "uncollided"
+ },
+ {
+  "name": "kobayashi3_uncollided_C",
+  "set": "kobayashi3",
+  "ranks": 32,
+  "threads": 1,
+  "strategy": "C",
+  "timing_rule_met": true,
+  "solver_seconds": 16.869657,
+  "solver_seconds_quiet": [
+   16.869657,
+   16.91607,
+   16.990905
+  ],
+  "solver_seconds_all": [
+   16.869657,
+   16.91607,
+   16.990905
+  ],
+  "load_before_all": [
+   3.94,
+   11.91,
+   17.61
+  ],
+  "other_processors_during_all": [
+   null,
+   null,
+   null
+  ],
+  "started": null,
+  "flux_sha256": "7879037ccad1babb729ac4d0abda2ea80a9a6aab270557dc41f4b5a6d83859e1",
+  "phase_times": {
+   "Material hull": 0.071,
+   "Cell ordering": 0.05,
+   "Ray tracing": 2.091,
+   "Conservation correction": 0.494,
+   "Bulk sweep": 0.0,
+   "Image sources": 13.296,
+   "Balance and moments": 0.009,
+   "Output": 0.04
+  },
+  "alpha_min": 0.9898772,
+  "alpha_max": 1.017335,
+  "max_cell_residual_logged": 4.56736e-16,
+  "removal_rate": 998.9235,
+  "production_rate": 1000.0,
+  "outflow_rate": 1.07644,
+  "conservation_error": 3.139165e-08,
+  "hull_triangles": 17844,
+  "hull_build_seconds": 0.071,
+  "traced_cells": 111272,
+  "cells_corrected_above_1_percent": 7,
+  "exact_neighbor_cells": 64,
+  "leakage_fallback_pairs": 0,
+  "cell_walk_edge_paths": null,
+  "hull_retraced_paths": 0,
+  "peak_memory_gb": 8.52117,
+  "opensn_version": "1.0.1",
+  "solver_execute_seconds": 16.869657,
+  "mode": "uncollided"
+ }
+]

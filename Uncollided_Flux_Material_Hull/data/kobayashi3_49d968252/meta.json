@@ -1,0 +1,20 @@
+{
+ "opensn_commit": "49d968252ab620cee9686d529862650e8139392d",
+ "opensn_branches_with_commit": [
+  "HEAD"
+ ],
+ "opensn_tree_clean": true,
+ "executable": "~/repo/opensn-hull-unfold/build-oneapi/python/opensn",
+ "executable_modified": "2026-12-06T22:35:30",
+ "host": "nuen-class03.engr.tamu.edu",
+ "conditions": "Intel oneAPI 2026.2.0 icpx (module opensn/oneapi/2026.2.0), Release; two AMD EPYC 9115 (32 cores, 64 hardware threads), 250 GB, RHEL 9.8",
+ "timing_rule": "three repetitions of each case, one case at a time, on a machine used by nothing else (idle_timing.py); every repetition counts as quiet; solver_seconds is the shortest wall time of solver.Execute() on rank 0",
+ "log_sha256": {
+  "kobayashi3_uncollided_A.log": "3dadf9cb84d910d523fb054f33e14827edf8756ffd2690bb1bef9c5950bde329",
+  "kobayashi3_uncollided_B.log": "96cee624a3a78d8891532303230a75232377e010f04d20d1902d9f906247dfc9",
+  "kobayashi3_uncollided_C.log": "8102c5647820399162de290c21cb1ecad7b63c4893cf54b0fd3159b0ae908ea8"
+ },
+ "problem": "Kobayashi problem 3, case ii (scattering ratio 0.5), 111,272 tetrahedra, reflecting planes x = y = z = 0 (inputs/kobayashi3.py)",
+ "reference": "REFERENCE_POINTS of test/python/modules/linear_boltzmann_solvers/transport_uncollided/kobayashi_dog_leg_model.py (OpenSn 160aafb71), which quotes Table 4 of OECD/NEA NSC/DOC(2000)4; the 22 values were compared with the report (all mantissas agree). Case ii is a Monte Carlo result (GMVP) with the fractional standard deviations of points.csv",
+ "source": "the uniform source of the benchmark is replaced by eight point sources at the two-point Gauss rule of the source cube, 125 /s each"
+}
