@@ -13,8 +13,7 @@ logs, and compares with
 Statistics over points are over the 20 Table 4 points outside the source cube; the point (5, 5, 5)
 is listed apart. Line statistics skip the samples inside the source cube.
 
-Writes <out>/summary.json and Markdown tables <out>/*.md, plus LaTeX tables (booktabs, as the
-paper's tables/) <out>/*.tex.
+Writes <out>/summary.json and Markdown tables <out>/*.md.
 
 Usage: python3 compare_kobayashi3_real.py --out FOLDER [--runs FOLDER]
        [--detail T3:8:TH] [--detail-ii T3:8:TH:24x96]
@@ -169,15 +168,6 @@ def md_table(header, rows):
     return "\n".join(lines) + "\n"
 
 
-def tex_table(header, rows, align):
-    out = ["% Written by compare_kobayashi3_real.py. Do not edit.",
-           f"\\begin{{tabular}}{{{align}}}",
-           "\\toprule", " & ".join(header) + " \\\\", "\\midrule"]
-    out += [" & ".join(str(c) for c in row) + " \\\\" for row in rows]
-    out += ["\\bottomrule", "\\end{tabular}"]
-    return "\n".join(out) + "\n"
-
-
 def pct(x, digits=2):
     return "--" if x is None else f"{100 * x:.{digits}f}"
 
@@ -219,7 +209,7 @@ def main():
                         "boxes m8 max abs rel"], rows))
 
     # Case i.
-    rows, tex_rows = [], []
+    rows = []
     for (mesh, n, variant), d in sorted(runs["i"].items()):
         pv = np.array(d["points"])
         e = {"mesh": mesh, "n": n, "variant": variant, "ranks": d["meta"]["ranks"],
@@ -258,9 +248,6 @@ def main():
                      pct(e.get("source_box_vs_integrator")),
                      "--" if bal is None else f"{bal:.1e}",
                      f"{e['execute_seconds']:.1f}", e["peak_memory_gb"] or "--"])
-        tex_rows.append([mesh, n, variant, pct(p["max_abs"], 1), pct(p["mean_abs"], 1),
-                         pct(sp and sp["max_abs"], 1), pct(b8["max_abs"], 1),
-                         f"{e['execute_seconds']:.0f}"])
     if rows:
         header = ["mesh", "n", "variant", "max abs rel vs Table 4 (%)", "mean abs rel (%)",
                   "(5,5,5) (%)", "max abs rel vs point sources (%)", "centreline max abs rel (%)",
@@ -270,12 +257,9 @@ def main():
         open(os.path.join(args.out, "case_i.md"), "w").write(
             "Case i (uncollided = total) against Table 4 (analytic) and the integrator\n\n"
             + md_table(header, rows))
-        open(os.path.join(args.out, "case_i.tex"), "w").write(tex_table(
-            ["Mesh", "$n$", "Variant", "largest (\\%)", "mean (\\%)", "spatial (\\%)",
-             "boxes (\\%)", "Solver (s)"], tex_rows, "lrlrrrrr"))
 
     # Case ii.
-    rows, tex_rows = [], []
+    rows = []
     for (mesh, n, variant, quad), d in sorted(runs["ii"].items(),
                                               key=lambda kv: (kv[0][0], kv[0][1], kv[0][2],
                                                               int(kv[0][3].split("x")[0]))):
@@ -298,18 +282,12 @@ def main():
                      pct(e["point_555_vs_gmvp"]), f"{e['max_abs_rel_over_fsd']:.0f}",
                      e["gmres_iterations"] or "--", f"{e['execute_seconds']:.1f}",
                      e["peak_memory_gb"] or "--"])
-        tex_rows.append([mesh, n, variant, quad.replace("x", "$\\times$"), pct(p["max_abs"], 1),
-                         pct(p["mean_abs"], 1), pct(e["point_555_vs_gmvp"], 1),
-                         f"{e['execute_seconds']:.0f}"])
     if rows:
         header = ["mesh", "n", "uncollided", "quadrature", "max abs rel vs GMVP (%)",
                   "mean abs rel (%)", "(5,5,5) (%)", "max abs rel/FSD", "GMRES its", "solver (s)",
                   "peak mem (GB)"]
         open(os.path.join(args.out, "case_ii.md"), "w").write(
             "Case ii (total flux) against Table 4 (GMVP)\n\n" + md_table(header, rows))
-        open(os.path.join(args.out, "case_ii.tex"), "w").write(tex_table(
-            ["Mesh", "$n$", "Uncollided", "Quadrature", "largest (\\%)", "mean (\\%)",
-             "$(5,5,5)$ (\\%)", "Solver (s)"], tex_rows, "lrllrrrr"))
 
     # Per-point tables of one run of each case.
     mesh, n, variant = args.detail.split(":")

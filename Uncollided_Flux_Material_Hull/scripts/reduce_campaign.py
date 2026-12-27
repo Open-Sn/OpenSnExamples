@@ -14,7 +14,7 @@ data/<set>_<OpenSn commit>/:
     *.csv         the series that the figures draw (described where they are written)
 
 All the cases of a set must have been run with the same OpenSn commit. Error norms use the
-degree-8 rule of the PNE paper's code (scripts/tet_rule_degree8.txt). Figure and table
+degree-8 rule of the PNE paper's code (scripts/tet_rule_degree8.txt). The figure
 scripts read data/ only.
 """
 

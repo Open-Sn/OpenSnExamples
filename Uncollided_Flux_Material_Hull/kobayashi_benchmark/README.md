@@ -37,9 +37,8 @@ correction" and "Trace-Hull, volumetric source". Meshes `T1`, `T2`, `T3` are the
 | `point_source_reference.py` | Exact uncollided flux of the same n^3 point sources at the same samples. |
 | `kobayashi_fields.py`, `refine_boxes.py`, `run_reference_checks.sh` | Make the files of `reference/` (see below). |
 | `check_mcnp_source.py`, `check_mcnp_boxes.py` | Checks of the integrator against the MCNP box averages of Hanus et al. (2019), Table 8, whose source is the cube without its corners. |
-| `compare_kobayashi3_real.py` | Reads the runs and writes `summary.json` and tables (Markdown and LaTeX). |
+| `compare_kobayashi3_real.py` | Reads the runs and writes `summary.json` and Markdown tables. |
 | `tu_vs_th_quadratures.py` | Case ii on `T3`, n = 2 and 8: `TU` against `TH` for each angular quadrature. |
-| `paper_tables_real.py` | The three Kobayashi tables of the manuscript and `numbers.md` from `summary.json`. |
 | `kobayashi_figures.py`, `paper_style.py` | Figures of the manuscript (matplotlib). |
 | `kobayashi_visit_figures.py`, `visit_figures_real.sh` | Pictures of the flux on three planes and a cutaway (VisIt 3.5.0). |
 
@@ -96,7 +95,6 @@ SKIP_SW_T3_LARGE=0 MESHES=T3 NS="6 8" VARIANTS=SW VOLUMETRIC=0 ./run_kobayashi3_
 
 $PYTHON compare_kobayashi3_real.py --out ../data/kobayashi3_real_<commit>
 $PYTHON tu_vs_th_quadratures.py --out ../data/kobayashi3_real_<commit>
-$PYTHON paper_tables_real.py --commit <commit>
 $PYTHON kobayashi_figures.py                      # to ../figures/kobayashi
 ./visit_figures_real.sh                           # to ../figures/kobayashi_visit
 ```

@@ -6,8 +6,8 @@ This example holds the calculations of the manuscript
 > in preparation for Annals of Nuclear Energy.
 
 It contains the OpenSn inputs, the mesh generators, and the scripts that run the cases, reduce
-the raw output and write the tables and figures. The raw output, the reduced data, the figures
-and all meshes but one are not stored: the scripts make them.
+the raw output and draw the figures. The raw output, the reduced data, the figures and all
+meshes but one are not stored: the scripts make them.
 
 The uncollided flux of a source is computed by `UncollidedProblem` and `UncollidedSolver`
 in three ways, which the manuscript compares:
@@ -41,10 +41,10 @@ material hull. The manuscript does not report it.
 | `scripts/campaign_cases.py` | the cases, in sets: name, input, arguments, processes, threads |
 | `scripts/campaign.py`, `run_campaign.sh` | run the cases and record how each run was made |
 | `scripts/reduce_campaign.py` | raw runs to `data/<set>_<OpenSn commit>/` (small JSON and CSV files) |
-| `scripts/make_paper_tables.py`, `scripts/make_paper_figures.py` | `data/` to LaTeX tables and figures |
+| `scripts/make_paper_figures.py`, `scripts/style.py` | `data/` to the data figures of the manuscript |
 | `scripts/export_vtk.py`, `scripts/visit_figures.py`, `scripts/make_hull_figures.py` | pictures of the hull and maps of the flux and of the error (VisIt) |
 | `make_meshes.sh`, `meshes/` | mesh generators, the list of the meshes with their SHA-256 |
-| `kobayashi_benchmark/` | Kobayashi problem 3 with the source of the benchmark: input, driver, reference values, tables and figures |
+| `kobayashi_benchmark/` | Kobayashi problem 3 with the source of the benchmark: input, driver, reference values, reduction and figures |
 | `search_counts/` | counts of the work of the searches of the hull (tests per path, size of the tables) |
 | `reference/` | values published for the cube in the earlier paper on the sweep method |
 
@@ -123,7 +123,6 @@ kobayashi_benchmark/run_kobayashi3_real.sh   # Kobayashi problem 3, source of th
 search_counts/run_counts.sh                  # counts of the searches
 
 python3 scripts/reduce_campaign.py cube dogleg blocks kobayashi3 chamber search followup
-python3 scripts/make_paper_tables.py --commit <commit> --out tables
 python3 scripts/make_paper_figures.py --commit <commit> --out figures
 ```
 

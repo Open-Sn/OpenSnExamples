@@ -1,7 +1,6 @@
-# Raw runs, reduced data, tables, figures and VisIt files: written by the scripts, not stored.
+# Raw runs, reduced data, figures and VisIt files: written by the scripts, not stored.
 runs/
 data/
-tables/
 figures/
 vtk/
 # Meshes made by make_meshes.sh; the mesh of the regression test is stored.
