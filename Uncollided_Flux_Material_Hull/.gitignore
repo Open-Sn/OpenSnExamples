@@ -1,0 +1,6 @@
+# Written by run.sh, results.py, pictures.py and visit_maps.py
+*/runs/
+*/meshes/
+*/figures/
+*/vtk/
+visitlog.py
