@@ -1,10 +1,6 @@
-# Raw runs, reduced data, figures and VisIt files: written by the scripts, not stored.
-runs/
-data/
-figures/
-vtk/
-# Meshes made by make_meshes.sh; the mesh of the regression test is stored.
-meshes/*.msh
-meshes/*.obj
-!meshes/kobayashi_dog_leg_xfine.msh
-regression_blocks_th.msh
+# Written by run.sh, results.py, pictures.py and visit_maps.py
+*/runs/
+*/meshes/
+*/figures/
+*/vtk/
+visitlog.py

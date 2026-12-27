@@ -112,11 +112,10 @@ TEST_CASES = [
         None,
     ),
     (
-        # Trace-Hull on Kobayashi problem 3 with eight point sources and image sources for the
-        # three reflecting planes, the case kobayashi3_uncollided_C of the example. The
-        # uncollided flux at six points of the benchmark, printed in scaled units, because the
-        # tolerance is also absolute.
-        os.path.join("Uncollided_Flux_Material_Hull", "regression_kobayashi3_th.py"),
+        # Kobayashi problem 3 with eight point sources and three reflecting planes, by ray tracing
+        # in the material hull. The uncollided flux at six points of the benchmark is printed in
+        # scaled units, because the tolerance is also absolute.
+        os.path.join("Uncollided_Flux_Material_Hull", "kobayashi3", "regression_test.py"),
         {
             "flux-3A-5-x1:": 3.12799716,
             "flux-3A-35-x1e2:": 25.1594094,
@@ -130,9 +129,10 @@ TEST_CASES = [
         None,
     ),
     (
-        # Trace-Hull on the cube made of cubes of 3 cm of two materials. The input writes its
-        # mesh, and checks that the uncollided flux at six points is within 5% of the exact flux.
-        os.path.join("Uncollided_Flux_Material_Hull", "regression_blocks_th.py"),
+        # Cube made of cubes of 3 cm of two materials, by ray tracing in the material hull. The
+        # input writes its mesh, and checks that the uncollided flux at six points is within 5% of
+        # the exact flux.
+        os.path.join("Uncollided_Flux_Material_Hull", "two_materials", "regression_test.py"),
         {
             "error-ok:": "yes",
             "flux-a-x1e2:": 1.42248319,

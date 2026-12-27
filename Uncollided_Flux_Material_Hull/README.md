@@ -1,182 +1,210 @@
-# Uncollided flux of point and volumetric sources by ray tracing in the material hull
+# Uncollided flux by ray tracing in the material hull
 
-This example holds the calculations of the manuscript
+This example computes the uncollided flux of a point source or of a volumetric source with the
+`UncollidedProblem` and `UncollidedSolver` of OpenSn, on five problems. It gives the results of
+the manuscript
 
 > J. C. Ragusa, "Material-hull ray tracing for the uncollided flux on unstructured meshes",
 > in preparation for Annals of Nuclear Energy.
 
-It contains the OpenSn inputs, the mesh generators, and the scripts that run the cases, reduce
-the raw output and draw the figures. The raw output, the reduced data, the figures and all
-meshes but one are not stored: the scripts make them.
+The material hull is the set of mesh faces that separate two materials, or a material and the
+outside. A ray traced in the hull crosses only these faces, and not the faces of every cell on its
+path. Three methods are compared:
 
-The uncollided flux of a source is computed by `UncollidedProblem` and `UncollidedSolver`
-in three ways, which the manuscript compares:
-
-| Name in the manuscript | Key in the files | Method |
+| Name | Method | Processes |
 |---|---|---|
-| Sweep-Walk (SW) | `A` | The cells near the source are ray traced with a walk from cell to cell. The other cells are computed by a sweep that starts from them. |
-| Trace-Walk (TW) | `W` | Every cell is ray traced with the walk from cell to cell. One process only. |
-| Trace-Hull (TH) | `C` | Every cell is ray traced in the material hull: the faces of the mesh that separate two materials, or a material and the outside. A ray crosses only these faces. Any number of processes. |
-| TH without the conservation correction | `U` | As TH, without the scale factor that closes the balance of each cell. |
+| `SW`, Sweep-Walk | Rays walk from cell to cell near the source; a discontinuous Galerkin sweep computes the other cells. | 1 |
+| `TW`, Trace-Walk | Rays walk from cell to cell to every cell. | 1 |
+| `TH`, Trace-Hull | Rays are traced in the material hull to every cell. | any number |
 
-The files also keep the key `B`: the sweep with the cells near the source traced in the
-material hull. The manuscript does not report it.
+TH scales the flux of each cell so that the particle balance of the cell closes. `TH_uncorrected`
+is TH without this conservation correction.
 
 ## Problems
 
-| Problem | Input | Reference solution |
+Each problem has its folder, with the OpenSn input (`<problem>.py`), the list of its cases
+(`run.sh`) and the script that prints its tables and draws its figures (`results.py`).
+
+| Folder | Problem | Results |
 |---|---|---|
-| Homogeneous cube, source at a vertex: tetrahedra, hexahedra and prisms | `inputs/homogeneous_cube.py` | analytic |
-| Dog-leg duct of Kobayashi problem 3 with a point source at the corner; one to 64 groups; 4,826 to 890,176 cells | `inputs/kobayashi_dog_leg.py` | analytic (`scripts/kobayashi.py`) |
-| Cube of two materials in a checkerboard or at random: time against the size of the hull | `inputs/material_blocks.py` | analytic for the checkerboards |
-| Target chamber with 52 ports, one octant, 0.37 to 5.05 million tetrahedra | `inputs/target_chamber.py` | analytic (`scripts/target_chamber.py`) |
-| Kobayashi problem 3 with eight point sources and three reflecting planes, with and without scattering | `inputs/kobayashi3.py` | Table 4 of NEA/NSC/DOC(2000)4 |
-| Kobayashi problem 3 with the source of the benchmark: the cube as 8 to 512 point sources or as a volumetric source, cases i and ii | `kobayashi_benchmark/kobayashi3_real.py` | Table 4, and an integration of the exact flux (`kobayashi_benchmark/kobayashi_reference.py`) |
+| [`cube/`](#homogeneous-cube) | homogeneous cube, point source at a vertex | order of convergence on tetrahedra, hexahedra and prisms |
+| [`duct/`](#dog-leg-duct) | dog-leg duct in a shield, point source | accuracy, time, parallel speed-up, search of the hull |
+| [`kobayashi3/`](#kobayashi-problem-3) | the same duct with the cubic source of the benchmark | point sources and volumetric source, without and with scattering |
+| [`chamber/`](#target-chamber) | spherical chamber with 52 ports, point source | accuracy at the edges of the beams, time |
+| [`two_materials/`](#cube-of-two-materials) | cube of two materials | time against the size of the hull |
 
-## Layout
+`common/` holds what the problems share: the functions of the `run.sh` files, the reading of the
+OpenSn output and the error integrals, and the drawing of the hull and of the error maps.
 
-| Path | Content |
+## Running
+
+The cases need OpenSn, MPI, and a Python with `numpy`, `h5py`, `matplotlib` and `gmsh`.
+
+```sh
+export OPENSN_SRC=/path/to/opensn               # its test suite holds four of the duct meshes
+export OPENSN=$OPENSN_SRC/build/python/opensn
+export HULL_OUTPUT=/path/with/space             # default: the folder of this example
+
+duct/run.sh accuracy                            # one group of cases; without argument, all
+python3 duct/results.py                         # tables, and figures in $HULL_OUTPUT/duct/figures
+```
+
+The first lines of each `run.sh` list its groups of cases, and `common/run_case.sh` lists the other
+settings. A case that has run is not run again. `results.py` shows a dash for a case that has not
+run. The meshes of all cases take 0.7 GB, and the output about 20 GB.
+
+The three published tetrahedral meshes of the cube also need `SWEEP_UNCOLLIDED`, the path of a clone
+of `github.com/ragusa/sweep_uncollided`, branch `reflected`.
+
+`duct/pictures.py` and `chamber/pictures.py` draw the material hull and write the VTK files of the
+error maps, which `common/visit_maps.py` draws with VisIt.
+
+The longest calculations are
+
+| Calculation | Time |
 |---|---|
-| `inputs/` | OpenSn inputs of the point-source cases, and the cross sections of the multigroup cases |
-| `scripts/campaign_cases.py` | the cases, in sets: name, input, arguments, processes, threads |
-| `scripts/campaign.py`, `run_campaign.sh` | run the cases and record how each run was made |
-| `scripts/reduce_campaign.py` | raw runs to `data/<set>_<OpenSn commit>/` (small JSON and CSV files) |
-| `scripts/make_paper_figures.py`, `scripts/style.py` | `data/` to the data figures of the manuscript |
-| `scripts/export_vtk.py`, `scripts/visit_figures.py`, `scripts/make_hull_figures.py` | pictures of the hull and maps of the flux and of the error (VisIt) |
-| `make_meshes.sh`, `meshes/` | mesh generators, the list of the meshes |
-| `kobayashi_benchmark/` | Kobayashi problem 3 with the source of the benchmark: input, driver, reference values, reduction and figures |
-| `search_counts/` | counts of the work of the searches of the hull (tests per path, size of the tables) |
-| `reference/` | values published for the cube in the earlier paper on the sweep method |
-
-The flux files of one pass take about 20 GB and the meshes 733 MB. `meshes/README.md` gives the
-command that makes each mesh.
-
-The names of the meshes in the files differ from those of the manuscript in two places: the
-mesh `T3` of the files is `T2r` in the manuscript, and `T3r` is `T2rr`.
+| `chamber/run.sh walk` | 13 h on one process |
+| `kobayashi3/run.sh`, SW with 216 and 512 point sources on T2r | 3 h and 7 h on 32 threads; `SKIP_LONG=1` leaves them out |
+| `duct/run.sh walk` | 1 h 50 min on one process |
+| meshes of the chamber refined along the beams, made by `chamber/run.sh` before their first case | 25 min for 10(5), 40 min for 10(3), 1 h 20 min for 10(2), 2 h 20 min for 5(2) |
 
 ## Results
 
-OpenSn `51815830b` (`main` of 2026-12-22), Intel oneAPI 2026.2.0, Release, on two AMD EPYC 9115
-(32 cores, 250 GB). The times of the first table are the shorter of two runs on a machine used by
-nothing else. The Kobayashi cases were run once. Times are those of the solver.
+These are the values of the manuscript, computed with OpenSn `49d968252` (tag
+`hull-paper-results` of `github.com/ragusa/opensn`) on two AMD EPYC 9115 processors with 32 cores in
+total. The errors are relative $L^2$ errors against the analytic flux unless stated otherwise. The
+times are wall times of the solver, without the reading and the partitioning of the mesh.
 
-The manuscript reports the runs of OpenSn `49d968252` (tag `hull-paper-results` of
-`github.com/ragusa/opensn`). In the 281 point-source cases run at both commits, the fluxes differ
-by at most 2.7e-15 of the largest flux of the case. The median ratio of the times of Trace-Hull is
-1.00. The time of Sweep-Walk differs: its sweep takes 1.5 to 2.5 times as long at `51815830b` on
-one thread, and is 4.5 to 5.6 times faster on 16 and 32 threads.
+The point-source cases were also run with OpenSn `51815830b`, the `main` branch of 2026-12-22. The
+fluxes differ by at most 2.7e-15 of the largest flux of the case. The median ratio of the times of TH
+is 1.00, and SW on one thread takes 1.6 to 2.5 times as long.
 
-Point source, relative L2 error against the analytic flux, and time:
+### Homogeneous cube
 
-| Mesh | Cells | Hull triangles | Error SW | Error TH | SW, 1 process (s) | TW, 1 process (s) | TH, 1 process (s) | TH, 16 processes (s) |
+A point source at a vertex of a cube of side 1 cm with a total cross section of 1 /cm. The error
+excludes a cube of side 0.1 cm at the source.
+
+| Cells | Number | SW (%) | Order | TH uncorrected (%) | TH (%) | Order |
+|---|---:|---:|---:|---:|---:|---:|
+| tetrahedra | 2,862 | 0.9429 | | 0.6687 | 0.6686 | |
+| | 17,908 | 0.2802 | 1.99 | 0.1945 | 0.1945 | 2.02 |
+| | 135,017 | 0.07332 | 1.99 | 0.05159 | 0.05159 | 1.97 |
+| hexahedra | 999 | 8.354 | | | 6.183 | |
+| | 7,992 | 2.782 | 1.59 | | 1.905 | 1.70 |
+| | 63,936 | 0.7725 | 1.85 | | 0.5067 | 1.91 |
+| | 511,488 | 0.2024 | 1.93 | | 0.129 | 1.97 |
+| prisms | 2,458 | 6.971 | | | 5.211 | |
+| | 18,902 | 2.546 | 1.48 | | 1.68 | 1.67 |
+| | 147,860 | 0.6394 | 2.02 | | 0.4202 | 2.02 |
+
+### Dog-leg duct
+
+The duct of Kobayashi problem 3 (1e-4 /cm) bends three times through a shield (0.1 /cm). A point
+source at the origin replaces the cubic source. T1 and T2 are tetrahedral meshes, each `r` in a name
+is one uniform refinement, and P is a mesh of polyhedra.
+
+Errors (%) outside the source region, SW and uncorrected TH: relative $L^2$ error, median error of a
+cell, and largest error along the centerline of the duct. The last two columns are the global
+imbalance of TH as a fraction of the source.
+
+| Mesh | Cells | $L^2$, SW | $L^2$, TH | Median cell, SW | Median cell, TH | Centerline, SW | Centerline, TH | Uncorrected | Corrected |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1 | 4,826 | 5.03 | 3.96 | 8.78 | 3.23 | 56.2 | 25.4 | 1.1e-6 | 0 |
+| T1r | 38,608 | 2.01 | 1.39 | 2.86 | 0.836 | 34 | 15.8 | 1.6e-6 | 2.3e-16 |
+| T1rr | 308,864 | 0.677 | 0.424 | 0.75 | 0.202 | 21.8 | 8.11 | 3.8e-7 | 0 |
+| T2 | 13,909 | 3.97 | 3.07 | 6 | 1.56 | 36.4 | 16.6 | 3.2e-7 | 2.3e-16 |
+| T2r | 111,272 | 1.52 | 1.04 | 1.97 | 0.387 | 23 | 6.47 | 1.2e-7 | 2.3e-16 |
+| T2rr | 890,176 | 0.505 | 0.314 | 0.503 | 0.0923 | 16.2 | 4.21 | 4.9e-8 | 1.1e-15 |
+| P | 9,024 | 1.86 | 1.24 | 2.56 | 0.558 | 31.4 | 19.6 | 3.5e-6 | 1.1e-16 |
+
+Time (s):
+
+| Mesh | SW, 1 process | TW, 1 | TH uncorrected, 1 | 16 | 32 | TH, 1 | 16 | 32 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| dog-leg `T2` | 13,909 | 4,461 | 3.97e-2 | 3.07e-2 | 1.37 | 62.5 | 0.84 | 0.11 |
-| dog-leg `T3` | 111,272 | 17,844 | 1.52e-2 | 1.04e-2 | 10.6 | 494 | 6.98 | 0.79 |
-| dog-leg `T3r` | 890,176 | 71,376 | 5.05e-3 | 3.14e-3 | 89.6 | not run | 57.7 | 6.48 |
-| chamber `h7` | 1,019,148 | 100,938 | 1.52e-1 | 1.33e-1 | 94.0 | not run | 65.5 | 6.72 |
-| chamber `h5p2` | 5,054,120 | 279,621 | 8.48e-2 | 5.86e-2 | 452 | not run | 418 | 50.3 |
+| T1 | 0.356 | 24.15 | 0.288 | 0.048 | 0.040 | 0.292 | 0.052 | 0.044 |
+| T2 | 0.764 | 61.94 | 0.851 | 0.107 | 0.070 | 0.874 | 0.115 | 0.078 |
+| T2r | 5.82 | 568.21 | 6.76 | 0.733 | 0.390 | 7.04 | 0.802 | 0.464 |
+| T2rr | 50.86 | 5916.71 | 56.62 | 5.92 | 3.12 | 58.87 | 6.47 | 3.70 |
+| P | 29.93 | 135.82 | 3.55 | 0.424 | 0.236 | 3.61 | 0.439 | 0.250 |
 
-The error is taken over the cells outside the source region for the dog-leg, and over the shield
-for the chamber, where the edges of the beams through the ports cross the cells.
+A ray to a point source searches the triangles of the hull by direction, in a table of 128 x 128
+bins for each face of a cube around the source. The search by ray in a hierarchy of bounding boxes
+gives the same flux. On T2r it tests 20.9 triangles per ray, against 2.3 for the search by
+direction, and TH takes 2.7 to 3.0 times as long on the tetrahedral meshes and 2.1 times on P.
 
-Kobayashi problem 3, case i (no scattering), mesh `T3`, Trace-Hull on 32 processes. Relative
-difference to the analytic values at the 20 points of Table 4 of the benchmark outside the source:
+### Kobayashi problem 3
 
-| Source | Largest (%) | Mean (%) | Time (s) |
-|---|---:|---:|---:|
-| 8 points | 3.4 | 0.9 | 17 |
-| 64 points | 1.3 | 0.3 | 137 |
-| 512 points | 1.2 | 0.2 | 1088 |
-| volumetric source | 1.3 | 0.3 | 1436 |
+The benchmark itself (NEA/NSC/DOC(2000)4), on the mesh T2r: the source fills a cube of side 10 cm,
+and the planes x = 0, y = 0 and z = 0 are reflecting. The source is replaced by 8 or 512 point
+sources, or integrated along the rays as a volumetric source, with TH only.
 
-Case ii (scattering ratio 0.5), mesh `T3`. Relative difference to the Monte Carlo values of the
-benchmark at the same points, for discrete ordinates alone and with the uncollided flux of
-Trace-Hull (volumetric source):
+Case i, without scattering. Largest error at the 20 points of the benchmark outside the source,
+error of TH at the center of the source, and time of SW on 32 threads and of TH on 32 processes:
 
-| Quadrature | Alone, largest (%) | Alone, mean (%) | With Trace-Hull, largest (%) | With Trace-Hull, mean (%) |
-|---|---:|---:|---:|---:|
-| 4 x 8 | 539.5 | 70.6 | 156.6 | 22.5 |
-| 8 x 16 | 56.8 | 18.5 | 14.6 | 4.8 |
-| 16 x 32 | 22.8 | 7.5 | 6.7 | 1.7 |
-| 24 x 96 | 8.9 | 1.9 | 1.7 | 0.5 |
+| Source | SW (%) | TH (%) | Center, TH (%) | Time, SW (s) | Time, TH (s) |
+|---|---:|---:|---:|---:|---:|
+| 8 points | 3.4 | 3.4 | -47.5 | 381 | 16.6 |
+| 512 points | 2.1 | 1.2 | -5.9 | 25081 | 1052.8 |
+| volumetric | | 1.3 | +0.5 | | 933.7 |
 
-## Running the cases
+The last two times of TH were measured with OpenSn `32b531923` (tag `hull-paper-volumetric-box` of
+`github.com/ragusa/opensn`), which contains the change of Open-Sn/opensn#1368. Without this change,
+the volumetric source takes 1436 s.
 
-Requirements: OpenSn built with its Python console (`opensn`), MPI, and a Python with
-`numpy` and `h5py` for the scripts (`matplotlib` for the figures, the `gmsh` module for the
-meshes).
+Case ii, with a scattering ratio of 0.5. Largest difference (%) from the Monte Carlo values of the
+benchmark at the same 20 points, for discrete ordinates alone and for discrete ordinates with the
+uncollided flux of TH:
 
-```sh
-export OPENSN_SRC=/path/to/opensn            # source tree: its commit is recorded, and its
-                                             # test suite holds the dog-leg meshes
-export OPENSN=$OPENSN_SRC/build/python/opensn
-export HULL_RUNS=/path/with/space/runs       # raw output, about 20 GB
-export HULL_MESHES=/path/with/space/meshes   # 733 MB
-export SWEEP_UNCOLLIDED=/path/to/sweep_uncollided   # clone of github.com/ragusa/sweep_uncollided,
-                                                    # branch reflected: meshes of the earlier paper
+| Directions | $S_N$ alone | TH, 8 points | TH, 512 points | TH, volumetric |
+|---:|---:|---:|---:|---:|
+| 32 | 539.5 | 159.6 | 156.8 | 156.6 |
+| 128 | 56.8 | 14.0 | 14.4 | 14.6 |
+| 512 | 22.8 | 6.5 | 6.8 | 6.7 |
+| 2,304 | 8.9 | 2.3 | 1.6 | 1.7 |
 
-./make_meshes.sh                             # all meshes; ./make_meshes.sh square blocks for a part
-./run_campaign.sh                            # every point-source case, once
-./run_campaign.sh cube dogleg                # or some sets only
-python3 scripts/campaign.py followup --repeat 1 --no-wait      # cases added for Section 6
-kobayashi_benchmark/run_kobayashi3_real.sh   # Kobayashi problem 3, source of the benchmark
-search_counts/run_counts.sh                  # counts of the searches
+### Target chamber
 
-python3 scripts/reduce_campaign.py cube dogleg blocks kobayashi3 chamber search followup
-python3 scripts/make_paper_figures.py --commit <commit> --out figures
-```
+A point source at the center of a spherical void of radius 5 m, inside a wall of 10 cm (0.10 /cm)
+and a shield of 40 cm (0.12 /cm) with 52 cylindrical ports. Air (1e-4 /cm) extends to a radius of
+8 m. One octant is meshed. The mesh 10(2) has cells of 10 cm in the wall, the shield and the ports,
+and of 2 cm in the air along the edges of the beams; its name in the files is `10_2`.
 
-`<commit>` is the first nine characters of the commit of `OPENSN_SRC`.
+Errors (%) in all the air, and in the air cells that no beam edge cuts:
 
-A set is a function of `scripts/campaign_cases.py`. `python3 scripts/campaign.py SET --list`
-prints its cases.
+| Mesh (cm) | Cells | All air, SW | TH uncorrected | TH | Uncut cells, SW | TH uncorrected | TH | Imbalance, TH uncorrected |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 374,528 | 29.8 | 21.8 | 22.1 | 9.17 | 0.0677 | 0.624 | 6.9e-7 |
+| 7 | 1,019,148 | 25.1 | 17.5 | 17.7 | 6.73 | 0.00842 | 0.464 | 4.6e-6 |
+| 5 | 2,735,658 | 21.6 | 13.8 | 13.9 | 5.62 | 0.00395 | 0.33 | 2.0e-6 |
+| 10(5) | 619,400 | 18.3 | 9.25 | 9.3 | 5.66 | 0.00395 | 0.175 | 7.9e-7 |
+| 10(3) | 1,300,131 | 14.1 | 5.81 | 5.83 | 4.4 | 0.0026 | 0.0837 | 3.8e-7 |
+| 10(2) | 2,927,083 | 11.1 | 3.85 | 3.86 | 3.58 | 0.00212 | 0.0457 | 3.4e-8 |
+| 5(2) | 5,054,120 | 11.1 | 3.84 | 3.85 | 3.55 | 0.00158 | 0.0461 | 2.5e-8 |
 
-| Sets | Cases | Content |
-|---|---:|---|
-| `cube` | 34 | homogeneous cube, accuracy only |
-| `dogleg`, `scaling`, `nested`, `scaling_large`, `multigroup` | 80 | dog-leg: accuracy, time by phase, processes and threads, groups |
-| `blocks` | 26 | cube of two materials |
-| `kobayashi3` | 15 | Kobayashi problem 3 with eight point sources, uncollided and with scattering |
-| `chamber`, `chamber_walk` | 33 | target chamber |
-| `search_dogleg`, `search_scaling`, `search_position`, `search_blocks`, `search_chamber`, `search_reflecting` | 105 | the searches of the hull compared |
-| `followup`, `followup_walk` | 31 | cases added after the campaign: TH with and without the correction on 1 and 32 processes, and TW on larger meshes |
+Time (s):
 
-Times: `run_campaign.sh` runs each case once and does not wait for an idle machine. It
-records the number of processors that other processes used during each run
-(`other_processors_during`), so that a time taken on a busy machine can be recognized.
-`HULL_REPEAT=2 HULL_WAIT=1 ./run_campaign.sh` waits for an idle machine before each run of a
-timed case and keeps the shorter of two undisturbed runs; the times of the first table above
-were taken this way. `python3 scripts/campaign.py SET` without options applies the rule of the
-manuscript: three undisturbed runs of each timed case.
+| Mesh (cm) | SW, 1 process | TW, 1 | TH uncorrected, 1 | 16 | 32 | TH, 1 | 16 | 32 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 20.47 | 1395.58 | 22.74 | 2.31 | 1.21 | 23.73 | 2.60 | 1.48 |
+| 7 | 51.26 | 4567.82 | 63.50 | 5.98 | 3.30 | 67.05 | 6.78 | 4.02 |
+| 5 | 131.74 | 14901.27 | 179.56 | 16.69 | 9.33 | 188.43 | 19.32 | 11.44 |
+| 10(2) | 135.78 | 25722.99 | 265.43 | 30.41 | 16.43 | 276.45 | 33.42 | 18.66 |
+| 5(2) | 243.87 | | 412.84 | 46.59 | 26.60 | 440.12 | 51.81 | 29.57 |
 
-The longest cases are the ones that trace every cell with the walk from cell to cell
-(`chamber_walk`, `followup_walk`, the `W` cases of `dogleg`, `nested` and `blocks`): up to
-7 hours each on one process, 14 hours for the four cases of `followup_walk`. The sweep with
-216 and 512 point sources on the finest Kobayashi mesh (`SKIP_SW_T3_LARGE=0`, see
-`kobayashi_benchmark/README.md`) takes 3 and 7 hours on 32 threads.
+The manuscript also gives the largest residual of a cell before the correction. OpenSn does not
+write this quantity, and it is not computed here.
+
+### Cube of two materials
+
+A cube of side 24 cm of 82,944 tetrahedra, made of cubes of two materials (0.05 and 0.2 /cm) with a
+point source at a vertex. When the side of these cubes decreases from 24 to 1 cm, the hull grows from
+0.08 to 1.04 triangles per cell of the mesh, and the tracing time of TH on one process from 2.8 to
+22.9 s. TW takes 225 to 228 s.
 
 ## Regression tests
 
-`test.py` at the root of the repository runs two cases of Trace-Hull:
-
-| Input | Processes | Time (s) | Case of this example | What is compared |
-|---|---:|---:|---|---|
-| `regression_kobayashi3_th.py` | 32 | 20 | `kobayashi3_uncollided_C`: Kobayashi problem 3 with eight point sources and three reflecting planes, mesh T3 | the uncollided flux at six points of the benchmark |
-| `regression_blocks_th.py` | 16 | 3 | the cube made of cubes of 3 cm of two materials (`blocks_b3`) | the uncollided flux at six points, and its distance to the exact flux |
-
-Each runs the input of the campaign (`inputs/kobayashi3.py`, `inputs/material_blocks.py`) and
-then evaluates the flux. The first reads `meshes/kobayashi_dog_leg_xfine.msh`, a copy of the
-mesh of the OpenSn test suite and the only mesh stored in this example; the second writes its
-mesh with `scripts/make_cube_mesh.py`, which needs numpy. The other cases are run by hand
-with `run_campaign.sh`.
-
-Three of the smallest cases are tests of the OpenSn repository itself, in
-`test/python/modules/linear_boltzmann_solvers/transport_uncollided/`:
-
-| Test | Case of this example |
-|---|---|
-| `uncollided_hull_dog_leg_corner_source.py` | dog-leg duct, mesh T1, Trace-Hull with and without the conservation correction (`dogleg`) |
-| `uncollided_hull_kobayashi_reflecting.py` | Kobayashi problem 3 with eight point sources and three reflecting planes, mesh T1 (`kobayashi3` uses the mesh T3) |
-| `uncollided_hull_checkerboard.py` | checkerboard of two materials in cubes of 3 cm (`blocks_b3`), on 24^3 hexahedra instead of tetrahedra |
-
-Each compares the flux at a few points with the exact flux and checks the balance.
+`test.py` at the root of the repository runs two short cases of TH, `kobayashi3/regression_test.py`
+(mesh T2r with 8 point sources, 32 processes) and `two_materials/regression_test.py` (cubes of 3 cm,
+16 processes), and compares the uncollided flux at six points with stored values.
+`kobayashi3/kobayashi_dog_leg_xfine.msh`, the mesh T2r, is the copy of the OpenSn mesh that the first
+one reads.
