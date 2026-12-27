@@ -43,7 +43,7 @@ material hull. The manuscript does not report it.
 | `scripts/reduce_campaign.py` | raw runs to `data/<set>_<OpenSn commit>/` (small JSON and CSV files) |
 | `scripts/make_paper_figures.py`, `scripts/style.py` | `data/` to the data figures of the manuscript |
 | `scripts/export_vtk.py`, `scripts/visit_figures.py`, `scripts/make_hull_figures.py` | pictures of the hull and maps of the flux and of the error (VisIt) |
-| `make_meshes.sh`, `meshes/` | mesh generators, the list of the meshes with their SHA-256 |
+| `make_meshes.sh`, `meshes/` | mesh generators, the list of the meshes |
 | `kobayashi_benchmark/` | Kobayashi problem 3 with the source of the benchmark: input, driver, reference values, reduction and figures |
 | `search_counts/` | counts of the work of the searches of the hull (tests per path, size of the tables) |
 | `reference/` | values published for the cube in the earlier paper on the sweep method |
