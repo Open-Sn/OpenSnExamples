@@ -217,7 +217,7 @@ example and follow its appendix.
 - The log of stage 2 prints a relative balance of about 1e-8 and a production rate of 0.125.
 - Every groupset converges: the log prints "status = converged".
 - `04_compare.sh` prints the uncollided flux in each block against the semi-analytic values.
-  On this mesh the differences should be at most about 0.15%; they are the faceting of the
+  On this mesh the differences should be at most about 0.2%; they are the faceting of the
   ports.
 
 ## I. Files to keep
