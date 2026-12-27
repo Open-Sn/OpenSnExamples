@@ -57,7 +57,8 @@ The three published tetrahedral meshes of the cube also need `SWEEP_UNCOLLIDED`,
 of `github.com/ragusa/sweep_uncollided`, branch `reflected`.
 
 `duct/pictures.py` and `chamber/pictures.py` draw the material hull and write the VTK files of the
-error maps, which `common/visit_maps.py` draws with VisIt.
+error maps, which `common/visit_maps.py` draws with VisIt. `assets/` holds reduced copies of these
+figures, from the runs with OpenSn `51815830b` (see below).
 
 The longest calculations are
 
@@ -103,6 +104,13 @@ The duct of Kobayashi problem 3 (1e-4 /cm) bends three times through a shield (0
 source at the origin replaces the cubic source. T1 and T2 are tetrahedral meshes, each `r` in a name
 is one uniform refinement, and P is a mesh of polyhedra.
 
+<p align="center">
+  <img src="assets/duct-hull.png" width="520" alt="Triangles of the material hull of the dog-leg duct">
+</p>
+
+Material hull on the mesh T2: the interfaces of the source region (blue) and of the duct (orange) with
+the shield, and the outer boundary (gray).
+
 Errors (%) outside the source region, SW and uncorrected TH: relative $L^2$ error, median error of a
 cell, and largest error along the centerline of the duct. The last two columns are the global
 imbalance of TH as a fraction of the source.
@@ -116,6 +124,12 @@ imbalance of TH as a fraction of the source.
 | T2r | 111,272 | 1.52 | 1.04 | 1.97 | 0.387 | 23 | 6.47 | 1.2e-7 | 2.3e-16 |
 | T2rr | 890,176 | 0.505 | 0.314 | 0.503 | 0.0923 | 16.2 | 4.21 | 4.9e-8 | 1.1e-15 |
 | P | 9,024 | 1.86 | 1.24 | 2.56 | 0.558 | 31.4 | 19.6 | 3.5e-6 | 1.1e-16 |
+
+Relative $L^2$ error of each cell on the plane z = 5 cm of the mesh T2r:
+
+| SW | TH uncorrected |
+|:---:|:---:|
+| <img src="assets/duct-error-sw.png" width="380" alt="Cell error of SW in the duct"> | <img src="assets/duct-error-th-uncorrected.png" width="380" alt="Cell error of uncorrected TH in the duct"> |
 
 Time (s):
 
@@ -169,6 +183,13 @@ and a shield of 40 cm (0.12 /cm) with 52 cylindrical ports. Air (1e-4 /cm) exten
 8 m. One octant is meshed. The mesh 10(2) has cells of 10 cm in the wall, the shield and the ports,
 and of 2 cm in the air along the edges of the beams; its name in the files is `10_2`.
 
+Material hull on the mesh of 7 cm, without the outer boundary: inner face of the wall (blue), ports
+(orange) and shield (gray).
+
+| Meshed octant | Whole chamber, by symmetry | One port |
+|:---:|:---:|:---:|
+| <img src="assets/chamber-hull-octant.png" width="270" alt="Material hull of the octant of the chamber"> | <img src="assets/chamber-hull-whole.png" width="270" alt="Material hull of the whole chamber"> | <img src="assets/chamber-hull-port.png" width="270" alt="Triangles of the hull around a port"> |
+
 Errors (%) in all the air, and in the air cells that no beam edge cuts:
 
 | Mesh (cm) | Cells | All air, SW | TH uncorrected | TH | Uncut cells, SW | TH uncorrected | TH | Imbalance, TH uncorrected |
@@ -180,6 +201,15 @@ Errors (%) in all the air, and in the air cells that no beam edge cuts:
 | 10(3) | 1,300,131 | 14.1 | 5.81 | 5.83 | 4.4 | 0.0026 | 0.0837 | 3.8e-7 |
 | 10(2) | 2,927,083 | 11.1 | 3.85 | 3.86 | 3.58 | 0.00212 | 0.0457 | 3.4e-8 |
 | 5(2) | 5,054,120 | 11.1 | 3.84 | 3.85 | 3.55 | 0.00158 | 0.0461 | 2.5e-8 |
+
+Relative $L^2$ error of each cell of the mesh 5(2), on a plane that contains the z axis and the axes of
+three ports, and change of the flux by the conservation correction (distance of the scale factor to 1):
+
+| SW | TH |
+|:---:|:---:|
+| <img src="assets/chamber-error-sw.png" width="410" alt="Cell error of SW in the chamber"> | <img src="assets/chamber-error-th.png" width="410" alt="Cell error of TH in the chamber"> |
+| **TH uncorrected** | **Change by the correction** |
+| <img src="assets/chamber-error-th-uncorrected.png" width="410" alt="Cell error of uncorrected TH in the chamber"> | <img src="assets/chamber-scale-change.png" width="410" alt="Distance of the scale factor to 1"> |
 
 Time (s):
 

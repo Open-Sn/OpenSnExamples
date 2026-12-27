@@ -16,7 +16,7 @@ OUTPUT = os.path.join(os.environ.get("HULL_OUTPUT", os.getcwd()), PROBLEM)
 
 def draw(name, variable, low, high, colors):
     """Map of a field on the plane z = 5 cm of the duct, or on the plane through the z axis of the
-    chamber that contains the axes of two ports (azimuth 45 degrees)."""
+    chamber that contains the axes of three ports (azimuth 45 degrees)."""
     duct = PROBLEM == "duct"
     DeleteAllPlots()
     OpenDatabase(os.path.join(OUTPUT, "vtk", name + ".vtk"))
@@ -56,7 +56,7 @@ def draw(name, variable, low, high, colors):
     legend.drawTitle = legend.drawMinMax = legend.managePosition = 0
     legend.numberFormat, legend.fontFamily = "%.0e", legend.Times
     legend.fontBold = legend.fontItalic = 0
-    legend.position = (0.80, 0.90) if duct else (0.86, 0.92)
+    legend.position = (0.80, 0.90) if duct else (0.84, 0.92)
     legend.xScale, legend.yScale = 1.0, 2.6 if duct else 2.4
     legend.fontHeight = 0.035 if duct else 0.03
     ResetView()
@@ -67,7 +67,7 @@ def draw(name, variable, low, high, colors):
     else:
         side = (-800.0, 0.0) if view.windowCoords[1] <= 1.0 else (0.0, 800.0)
         view.windowCoords = side + (0.0, 800.0)
-        view.viewportCoords = (0.13, 0.84, 0.10, 0.97)
+        view.viewportCoords = (0.13, 0.82, 0.10, 0.97)
     SetView2D(view)
 
     window = SaveWindowAttributes()
