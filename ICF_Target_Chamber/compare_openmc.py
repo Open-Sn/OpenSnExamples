@@ -31,8 +31,9 @@ the uncollided flux) is compared with the first OpenSn result given: the block i
 the flux beyond the shield along the port axis and across the beam.
 
 With --check TOL the script exits with an error if a total flux in a block or the leakage
-differs from OpenMC by more than TOL (relative), or an uncollided block integral differs from
-the semi-analytic value by more than TOL. For example:
+differs from OpenMC by more than TOL (relative), if an uncollided block integral differs from
+the semi-analytic value by more than TOL, if one of these differences is not finite, or if an
+OpenSn result is not marked as converged. For example:
 
     python3 compare_openmc.py --openmc openmc_seed20261113/results.json \\
         --opensn chamber_medium --check 0.05
@@ -242,16 +243,22 @@ def main():
         opensn = load(f"{prefix}_results.json")
         uncollided = load(f"{prefix}_uncollided.json")
         checked = compare(prefix, openmc, opensn, uncollided, exact)
-        failures += [f"{prefix}: {k} {v:+.2%}" for k, v in checked.items()
-                     if args.check is not None and abs(v) > args.check]
+        if args.check is not None:
+            if not opensn.get("converged", False):
+                failures.append(f"{prefix}: not marked as converged")
+            failures += [f"{prefix}: {k} {v:+.2%}" for k, v in checked.items()
+                         if not math.isfinite(v) or abs(v) > args.check]
     if args.sn_only:
-        compare_sn_only(args.opensn[0], load(f"{args.opensn[0]}_results.json"),
-                        load(args.sn_only))
+        sn_only = load(args.sn_only)
+        compare_sn_only(args.opensn[0], load(f"{args.opensn[0]}_results.json"), sn_only)
+        if args.check is not None and not sn_only.get("converged", False):
+            failures.append(f"{args.sn_only}: not marked as converged")
     if args.check is not None:
         if failures:
             print("\nCheck failed:\n  " + "\n  ".join(failures))
             sys.exit(1)
-        print(f"\nCheck passed: every checked difference is below {args.check:.1%}.")
+        print("\nCheck passed: every result is converged and every checked difference is at most "
+              f"{args.check:.1%}.")
 
 
 if __name__ == "__main__":

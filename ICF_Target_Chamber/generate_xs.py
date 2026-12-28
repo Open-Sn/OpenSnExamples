@@ -28,7 +28,10 @@ Set OPENMC_CROSS_SECTIONS to the cross_sections.xml file of the ENDF/B-VIII.0 li
 
     python3 generate_xs.py --particles 4000000 --batches 50 --threads 24
 
-A run that is interrupted restarts from its last statepoint.
+A run that is interrupted restarts from its last statepoint, and a finished run is not
+repeated. The script does this only if the inputs of OpenMC, its version and the nuclear data
+are those of the run in xs_generation/, recorded there in run_inputs.json; otherwise it stops
+with an error, and xs_generation/ must be moved or deleted to start a new run.
 """
 
 import argparse
@@ -38,6 +41,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 
@@ -57,6 +62,8 @@ CHECKPOINT_BATCHES = 10
 # provenance file.
 HERE = Path(__file__).resolve().parent
 RUN_DIR = HERE / "xs_generation"
+RUN_INPUTS = RUN_DIR / "run_inputs.json"
+INPUT_FILES = ("geometry.xml", "materials.xml", "settings.xml", "tallies.xml")
 LIBRARY = HERE / "materials_64g_p3.h5"
 PROVENANCE = HERE / "provenance" / "materials.json"
 
@@ -91,17 +98,51 @@ def build_model(particles, batches, seed):
     return model, library
 
 
+def openmc_version():
+    """Return the version that the OpenMC executable prints."""
+    version = subprocess.run(["openmc", "--version"], capture_output=True, text=True, check=True)
+    return version.stdout.strip()
+
+
+def run_inputs(model):
+    """Return what determines the results of a run of the model: the SHA-256 of the input files
+    of OpenMC and of the nuclear data files, and the version of OpenMC."""
+    with tempfile.TemporaryDirectory() as directory:
+        model.export_to_xml(directory=directory)
+        inputs = {name: sha256(Path(directory) / name) for name in INPUT_FILES}
+        inputs.update(nuclear_data_record(Path(directory) / "materials.xml")["files_sha256"])
+    inputs["OpenMC version"] = openmc_version()
+    return inputs
+
+
 def run(model, threads, processes=1):
-    """Run the model, or restart it from its last statepoint; return the final statepoint."""
+    """Run the model, or restart it from its last statepoint; return the final statepoint.
+
+    OpenMC restarts with the seed and the number of particles of the statepoint, whatever its
+    input files say, so the statepoints of a run with other inputs are refused.
+    """
     batches = model.settings.batches
+    model.settings.statepoint = {"batches": list(range(CHECKPOINT_BATCHES, batches + 1,
+                                                       CHECKPOINT_BATCHES)) + [batches]}
+    inputs = run_inputs(model)
+    checkpoints = sorted(RUN_DIR.glob("statepoint.*.h5"), key=lambda p: int(p.suffixes[0][1:]))
+    if checkpoints:
+        advice = "Move or delete this directory to start a new run."
+        if not RUN_INPUTS.exists():
+            sys.exit(f"{RUN_DIR} has statepoints but no {RUN_INPUTS.name}, so the inputs of that "
+                     f"run are not known. {advice}")
+        recorded = json.loads(RUN_INPUTS.read_text())
+        changed = [name for name in sorted(inputs.keys() | recorded.keys())
+                   if inputs.get(name) != recorded.get(name)]
+        if changed:
+            sys.exit(f"The statepoints in {RUN_DIR} come from a run with other inputs "
+                     f"({', '.join(changed)}). {advice}")
     final = RUN_DIR / f"statepoint.{batches}.h5"
     if final.exists():
         return final, None
     RUN_DIR.mkdir(exist_ok=True)
-    model.settings.statepoint = {"batches": list(range(CHECKPOINT_BATCHES, batches + 1,
-                                                       CHECKPOINT_BATCHES)) + [batches]}
     model.export_to_xml(directory=RUN_DIR)
-    checkpoints = sorted(RUN_DIR.glob("statepoint.*.h5"), key=lambda p: int(p.suffixes[0][1:]))
+    RUN_INPUTS.write_text(json.dumps(inputs, indent=2) + "\n")
     restart = checkpoints[-1].name if checkpoints else None
     start = time.perf_counter()
     mpi_args = ["mpiexec", "-n", str(processes)] if processes > 1 else None
@@ -203,14 +244,13 @@ def main():
 
     data = export(library, LIBRARY)
 
-    version = subprocess.run(["openmc", "--version"], capture_output=True, text=True)
     record = {
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "libraries_sha256": {"64g_p3": sha256(LIBRARY)},
         "generator_sha256": {name: sha256(HERE / name) for name in
                              ("generate_xs.py", "openmc_reference.py", "chamber_geometry.py")},
         "openmc_python_version": openmc.__version__,
-        "openmc_executable_version": version.stdout.strip(),
+        "openmc_executable_version": openmc_version(),
         "nuclear_data": nuclear_data_record(RUN_DIR / "materials.xml"),
         "settings": {
             "mgxs_types": MGXS_TYPES, "reactions": REACTIONS,
@@ -220,8 +260,7 @@ def main():
             "source_energy_eV": reference.SOURCE_ENERGY,
             "particles_per_batch": args.particles, "batches": args.batches,
             "seed": args.seed, "threads": args.threads, "openmc_seconds": seconds},
-        "inputs_sha256": {name: sha256(RUN_DIR / name) for name in
-                          ("geometry.xml", "materials.xml", "settings.xml", "tallies.xml")},
+        "inputs_sha256": {name: sha256(RUN_DIR / name) for name in INPUT_FILES},
         "statepoint_sha256": sha256(statepoint),
         "materials_64g": statistics(library, data),
     }

@@ -580,7 +580,8 @@ minutes on 32 ranks and needs 36 GB:
 The first command prints the numbers of the tables of this README. `--sn-only` compares the
 discrete-ordinates calculation without the uncollided flux with the first run given. `--check`
 fails if the total flux of a block, the leakage, or an uncollided block integral differs from
-its reference by more than the tolerance; the medium-mesh run passes at 5%.
+its reference by more than the tolerance or is not finite, or if a result is not marked as
+converged; the medium-mesh run passes at 5%.
 
 The figures, in `assets/`:
 
@@ -607,7 +608,10 @@ built with MPI, `--processes` runs it on several processes.
 
     python3 generate_xs.py --particles 4000000 --batches 50 --threads 24
 
-It took 27 minutes on 24 threads (125,000 histories per second).
+It took 27 minutes on 24 threads (125,000 histories per second). An interrupted run restarts
+from its last statepoint in `xs_generation/`. If the settings, the model, the nuclear data or the
+version of OpenMC have changed since that run, the script stops with an error; move or delete
+`xs_generation/` to start a new run.
 
 ### Regenerating the semi-analytic uncollided flux
 
