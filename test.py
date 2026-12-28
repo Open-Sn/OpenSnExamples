@@ -112,6 +112,28 @@ TEST_CASES = [
         None,
     ),
     (
+        # Low-resolution version of the target chamber example, both stages on 32 ranks. Values
+        # much smaller than 1 are printed in scaled units, because the tolerance is also absolute.
+        # The iteration tolerance of the collided flux is 1e-8.
+        os.path.join("ICF_Target_Chamber", "chamber_coarse.py"),
+        {
+            "converged:": "yes",
+            "balance-ok:": "yes",
+            "cavity-flux-x1e-2:": 11.2290842,
+            "wall-flux:": 43.8305737,
+            "shield-flux:": 50.8901377,
+            "air-flux:": 32.6894253,
+            "air-uncollided-flux:": 7.68338916,
+            "wall-absorption-x10:": 1.25683189,
+            "shield-absorption:": 0.774771117,
+            "wall-n2n-x1e3:": 6.37749918,
+            "leakage-x10:": 1.10050026,
+        },
+        32,
+        1.0e-4,
+        None,
+    ),
+    (
         os.path.join("Six_1g_spherical_benchmarks", "Problem_1.py"),
         {"end-radius:": 1.00, "avg-value:": 8.212354},
         12,
