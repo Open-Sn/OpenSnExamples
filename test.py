@@ -18,6 +18,13 @@ TEST_CASES = [
         None,                                                     # Extra check command or None
     ),
     (
+        os.path.join("Nine_Pebble_Lattice", "nine_pebbles.py"),
+        {"converged:": "yes", "k-eigenvalue:": 0.9380576},
+        8,
+        1.0e-6,
+        None,
+    ),
+    (
         os.path.join("OpenSn_Logo_CAD", "opensn.py"),
         None,
         8,

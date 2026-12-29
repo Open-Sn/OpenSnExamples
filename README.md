@@ -12,6 +12,8 @@ A short description of each example is given below:
     compared with continuous-energy OpenMC
 - [HEU_MET_FAST_003](./HEU_MET_FAST_003/README.md):  
     3D criticality benchmark problem
+- [Nine-Pebble Lattice](./Nine_Pebble_Lattice/README.md):  
+    3D nine-group k-eigenvalue problem of an infinite lattice of pebbles
 - [Time-Dependent Kobayashi Dog-Leg](./Kobayashi_Time_Dependent/README.md):  
     3D time-dependent fixed-source benchmark with a void duct, compared with Monte Carlo
 - [Six 1-g Spherical Benchmarks](./Six_1g_spherical_benchmarks/README.md):  
