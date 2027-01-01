@@ -120,6 +120,8 @@ def compute_uncollided():
         groupsets=[{"groups_from_to": (0, num_groups - 1)}],
         xs_map=xs_map,
         point_sources=[source],
+        method="sweep",
+        ray_tracer="cell_walk",
         near_source=[near_source],
         exact_near_source_leakage=True,
         scattering_order=scattering_order,
